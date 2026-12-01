@@ -476,6 +476,12 @@ Kiro CLI 3.0.0 以降、`kiro-cli acp` は、`--agent-engine` フラグも `acp.
 
 エンジンを明示すると、それが常に優先されます。`--agent-engine v3` と V2 専用フラグは同時に使えません。V3 の ACP への移行は公式 [Migrate an ACP client to CLI V3](https://kiro.dev/docs/cli/v3/acp-migration/) を参照してください（→ [55. v3.0 新機能](55_v30NewFeatures.md)）。v3.2.0 では、`kiro-cli acp` を通して動かすエディタとツールが、Kiro CLI のセッションと同じ OS と作業ディレクトリのコンテキストをエージェントに渡すようになり、認識しない `acp.agentEngine` の値を無視するときは stderr に警告します。
 
+## v3.5.0・v3.6.0 での変更点（既定のエージェントとモデル・自動アップグレード）
+
+- **V3 の `session/new` の既定（v3.5.0、2026-11-17）**: 上の `--agent`・`--model` は **V2 のエンジンだけ**に効きます。V3 のセッションをクライアントが `session/new` で作ると、`chat.defaultAgent` と `chat.defaultModel` の設定で始まります。クライアントが `session/new` で選んだモード・モデル（`_meta.kiro.modeId`・`_meta.kiro.modelId`）はそのまま保たれ、`session/load` は影響を受けません。セッションが提供しない既定は読み飛ばされ、セッションは続きます。標準エラーに `warning: chat.defaultModel "<id>" is not available, so the session keeps its default model` などの警告が出ます（公式 [ACP](https://kiro.dev/docs/cli/acp/)、Page updated: 2026-11-24）。上の「v1.26.0での変更点」の `--agent`・`--model` の説明は、V2 のエンジンの場合です
+- **V2 エージェント設定の自動アップグレード（v3.6.0、2026-11-23）**: V3 のエージェントで動く `kiro-cli acp` は、起動前に、対象の V2 エージェント設定をアップグレードします。`chat.enableAutoAgentUpgrade` を `false` にすると、自動のアップグレードを行いません（同公式ページ、公式 [Changelog v3.6](https://kiro.dev/changelog/cli/3-6/)）
+- **`kiro-cli acp --login`**: 実機 3.8.0 の `kiro-cli acp --help` に、`--login`（「Log in interactively and exit, for ACP clients that run terminal authentication」）があります。ターミナル認証を行う ACP クライアント向けのオプションです。上の「ターミナルでのサインイン（v2.37.0）」は `--login` に触れておらず、両者の関係は未確認です。導入版は、公式 Changelog 3-4〜3-7 に記載がなく、**公式に記載がありません**。`--effort`・`--trust-all-tools`・`--trust-tools` も V2 のエンジンだけに効きます（実機の `--help`）
+
 ## 関連リンク
 
 ### 公式ドキュメント
@@ -509,5 +515,5 @@ Kiro CLI 3.0.0 以降、`kiro-cli acp` は、`--agent-engine` フラグも `acp.
 
 ---
 
-**最終更新**: 2026-11-17
-**対象バージョン**: Kiro CLI v1.25.0+（v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）
+**最終更新**: 2026-12-01（v3.5.0・v3.6.0 の変更と `acp --login` を追記）
+**対象バージョン**: Kiro CLI v1.25.0+（v3.5.0 V3 の `session/new` の既定・v3.6.0 自動アップグレード、v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）

@@ -2,7 +2,7 @@
 
 # Kiro CLI 機能詳細ガイド
 
-> Kiro CLI の 56 機能を、それぞれ独立したページで詳細解説します。**目的から探すなら下のカテゴリ別ナビゲーション**、リリース時期・バージョンから探すなら[機能一覧表](#-機能一覧リリース情報付き)をどうぞ。リファレンス（辞書的・網羅的）は [04_reference/](../04_reference/README.md) にあります。
+> Kiro CLI の 57 機能を、それぞれ独立したページで詳細解説します。**目的から探すなら下のカテゴリ別ナビゲーション**、リリース時期・バージョンから探すなら[機能一覧表](#-機能一覧リリース情報付き)をどうぞ。リファレンス（辞書的・網羅的）は [04_reference/](../04_reference/README.md) にあります。
 
 ## 🗂️ カテゴリ別ナビゲーション
 
@@ -43,6 +43,7 @@
 - [54. v2.35〜v2.37 新機能](54_v237NewFeatures.md) 🆕 — [V3] Approve for me・⚠ V2 エージェントの起動時の自動アップグレードが既定で有効（v2.36.0・v2.37.0）
 - [55. v3.0 新機能](55_v30NewFeatures.md) 🆕 — ⚠ V3 が対話型の既定のハーネスに・Classic インターフェース／デスクトップアプリ／オートコンプリートの廃止（v3.0.0）
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — `PreCompact`・`PostCompact` Hook・セッションのクレジット表示・Output details・`/diagram`・`/copy N`・自動 compaction の閾値（v3.1.0〜v3.3.0）
+- [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook・`/recap`・`/compact` への指示・MCP のスキル・Approve for me の有効化・V3 のヘッドレス実行（v3.4.0〜v3.8.0）
 
 ### 📁 コンテキスト・知識管理
 - [07. Skills](07_Skills.md) — Progressive Context Loading
@@ -86,6 +87,7 @@
 - [51. v2.32 新機能](51_v232NewFeatures.md) 🆕 — [V3] 出力スタイル 3 種・OSC 7501 による端末のプログラム状態（v2.32.0）
 - [55. v3.0 新機能](55_v30NewFeatures.md) 🆕 — ⚠ Classic インターフェースの廃止（起動時に V3 を提案）・インラインのオートコンプリートの廃止（v3.0.0）
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — Output details・Mermaid 図の全画面ビューア（`/diagram`）・`/copy N`・Session recap（v3.1.0〜v3.3.0）
+- [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `/recap`・通知の設定（Notifications）・ツール呼び出しの台帳・保持される fullscreen・端末の再起動後の再開（OSC 7577）（v3.6.0・v3.7.0）
 
 ### 🔒 セキュリティ・権限
 - [11. URL Permissions](11_URLPermissions.md) — `web_fetch` の URL 権限細粒度制御
@@ -99,6 +101,7 @@
 - [53. v2.34 新機能](53_v234NewFeatures.md) 🆕 — [V3] `--trust-workspace`（信頼確認を 1 回の起動だけ省略）・ツール承認の選択肢の並び・解析できない shell コマンドの拒否（v2.34.0）
 - [54. v2.35〜v2.37 新機能](54_v237NewFeatures.md) 🆕 — [V3] Approve for me（`/permissions` の Policies）・サブコマンド単位の承認ルール（`git stash *`）・root／Administrator 起動の警告・`kiro-cli agent upgrade` の権限の警告（v2.35.0・v2.36.0）
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — アップグレード時の許可ルールの縮小（`unconvertible-pattern`）・MCP の状態を所有者のみに（v3.1.0・v3.3.0）
+- [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `PermissionRequest` Hook・`UserPromptSubmit` Hook によるプロンプトの拒否・`/sandbox` の `fsMode` と組織の設定・`cli_v2.enabled`・Approve for me の有効化（v3.4.0〜v3.7.0）
 
 ### 🔌 統合（IDE/MCP/CI/CD/認証）
 - [12. Remote Authentication](12_RemoteAuth.md) — SSH/SSM/コンテナ認証
@@ -115,6 +118,7 @@
 - [54. v2.35〜v2.37 新機能](54_v237NewFeatures.md) 🆕 — ACP クライアントのターミナルでのサインイン（v2.37.0）・`acp.agentEngine`（v2.36.0）・[V3] 組織の MCP と Web ツールの設定への追従と、レジストリが隠した MCP サーバーの表示（v2.35.0）
 - [55. v3.0 新機能](55_v30NewFeatures.md) 🆕 — ⚠ ACP が既定で V3 で始まる（例外あり）・`kiro-cli doctor` などの廃止・デスクトップアプリからの移行（v3.0.0）
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — クライアント登録なしの MCP サインイン（CIMD）・`KIRO_DEFAULT_SETTINGS`（v3.1.0〜v3.3.0）
+- [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — MCP の組織サインイン（`kiro-cli mcp idp`）・`auth.portalUrl`・VPC のクラウドセッション・MCP サーバーのスキル・`.agents/skills`（v3.4.0〜v3.7.1）
 
 ### 💰 使用量・課金
 - [06. /usage コマンド](06_UsageCommand.md) — 契約プラン・月間使用量
@@ -181,6 +185,7 @@
 | **[v2.35〜v2.37 新機能](54_v237NewFeatures.md)** 🆕 | v2.37.0<br/>（2026-10-30）<br/>v2.35.0・v2.36.0<br/>v2.34.1〜v2.37.1のパッチ含む | [V3] Approve for me、V2 エージェントの起動時の自動アップグレード（既定で有効）、ACP のサインインとエンジン選択、root／Administrator 起動の警告 | [V3] `/permissions` の Policies で **approve for me**（`evaluate` 効果・ワークスペース単位）、[V3] サブコマンド単位の承認ルール（`git stash *`）、`kiro-cli agent upgrade` の権限の警告、⚠ [V3] `chat.enableAutoAgentUpgrade` 未設定でも V3 の起動時に V2 エージェントをアップグレード（`.json.bak` を作成）、`acp.agentEngine`（`v1`／`v2`／`v3`）、ACP クライアントのターミナルでのサインイン（**Log in to Kiro**）、`app.warnOnElevatedPrivileges`、`KIRO_RUNTIME_DIR`、Mermaid のノードの形状と入れ子の subgraph、fullscreen で長い回答の上端のプロンプト行から戻る、[V3] レジストリが隠した MCP サーバーを `/mcp` に表示 |
 | **[v3.0 新機能](55_v30NewFeatures.md)** 🆕 | v3.0.0<br/>（2026-11-03） | ⚠ V3 が対話型の既定のハーネスに、Classic インターフェース・デスクトップアプリ・オートコンプリートの廃止 | V3 が対話型の既定（ヘッドレスは `--trust-all-tools` のとき V3、ACP は新しいクライアントが V3）、初回起動の選択プロンプト（**Continue with V3**／**Stay on V2**）、`--v2`・`--v3`・`chat.agentEngine`、Classic を選ぶ起動への **Continue with V3** の提案、`kiro-cli` 単一バイナリ、`autocomplete`・`inline`・`translate`・`theme`・`dashboard` の廃止と `doctor` の案内 |
 | **[v3.1〜v3.3 新機能](56_v33NewFeatures.md)** 🆕 | v3.3.0<br/>（2026-11-12）<br/>v3.1.0・v3.2.0<br/>v3.2.1のパッチ含む | `PreCompact`・`PostCompact` Hook、セッションのクレジット表示、Output details、Mermaid 図の全画面ビューア、`/copy N`、自動 compaction の閾値 | `PreCompact`／`PostCompact` Hook、`/usage` と Session credits、`KIRO_DEFAULT_SETTINGS`、Session recap（`chat.enableSessionRecap`）、サブエージェントによる親の Memory の読み取り、`/diagram`（`Ctrl+]`・`chat.keybindings.viewDiagram`）、クライアント登録なしの MCP サインイン（CIMD）、ワークフローのループの上限での選択、**Output details**（`collapsed`・`lean`・`default`・`full`）、`/copy N`・`/copy last N`、`compaction.autoCompactionThreshold`、アップグレード時の許可ルールの縮小 |
+| **[v3.4〜v3.8 新機能](57_v34NewFeatures.md)** 🆕 | v3.8.0<br/>（2026-11-30。公式未掲載）<br/>v3.4.0〜v3.7.0<br/>v3.6.1・v3.6.2・v3.7.1のパッチ含む | `PreToolUse` の `updatedInput` と `PermissionRequest` Hook、MCP の組織サインイン、VPC のクラウドセッション、`SubagentStop`・`UserPromptSubmit` Hook、MCP サーバーのスキル、`/recap` | `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook、`kiro-cli mcp idp`（`--oauth-mode`・`--oauth-client-id`）、`auth.portalUrl`、クラウドセッションの VPC 接続、`/compact <指示>`、`/recap`、**Notifications**（`chat.notificationSound`）、`cli_v2.enabled`、MCP サーバーのスキル（`mcp/<server>::<skill>`）、`.agents/skills`、`/sandbox` の `fsMode`、Approve for me の有効化、`/memories` の同期・取り込み・書き出し（v3.8.0。公式未掲載） |
 
 ## 🔗 機能間の連携
 
@@ -367,6 +372,6 @@ sequenceDiagram
 
 ---
 
-**最終更新**: 2026-11-17
-**対象バージョン**: Kiro CLI v3.3.0+（v3.0.0 で V3 が対話型の既定）
-**機能数**: 56 + Reference集約 ([04_reference/](../04_reference/README.md))
+**最終更新**: 2026-12-01
+**対象バージョン**: Kiro CLI v3.8.0+（v3.0.0 で V3 が対話型の既定）
+**機能数**: 57 + Reference集約 ([04_reference/](../04_reference/README.md))

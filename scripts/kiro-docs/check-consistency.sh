@@ -10,6 +10,8 @@
 #   (c) 出典日書式: リファレンス文書に「公式ページ最終更新/ Page updated: YYYY-MM-DD」が存在するか
 #   (d) 更新日書式: フッターの「最終更新/Page updated」は ISO（YYYY-MM-DD）に統一（YYYY年M月D日 は禁止）
 #   (e) 裸URL直後の全角文字: GitHub autolink が全角文字まで URL に含めてリンク切れになるため禁止
+#   (f) 変更したファイルのフッター: HEAD から変更した kiro-docs/・README.md の文書は、フッター（末尾 12 行の `**ラベル**: 日付` 行）の日付集合が HEAD の値から変わっているか
+#       （HEAD の値が当日なら同じでよい）。`**対象バージョン**` の最初の版が changelog 最新版を超えていないか
 #
 # 設計メモ:
 #   - 用語の表記揺れ検出は誤検知を避けるため初版では最小限（明確な違反のみ）。
@@ -98,6 +100,43 @@ if [ -n "$autolink" ]; then
     echo "$autolink" | sed 's/^/     /'
     echo "   → [URL](URL) の明示リンク、<URL>、または \`URL\` に修正してください"
     errors=$((errors + 1))
+fi
+
+# ---- (f) 変更したファイルのフッター（最終更新・対象バージョン） ----
+echo "🔍 (f) 変更したファイルのフッター（最終更新が更新されている・対象バージョンが最新版を超えない）を検証中..."
+if git rev-parse --verify -q HEAD >/dev/null 2>&1; then
+    TODAY=$(date +%F)
+    changed=$( { git diff --name-only HEAD -- kiro-docs README.md; git ls-files -o --exclude-standard -- kiro-docs README.md; } \
+        | grep '\.md$' | exclude_paths | sort -u || true)
+    footer_bad=""
+    while IFS= read -r f; do
+        [ -z "$f" ] && continue
+        [ -f "$f" ] || continue
+        # フッターの日付集合（末尾 12 行のうち `**ラベル**:` で始まる行の ISO 日付）が HEAD から変わっていること。
+        # 「初版」の日付を残して `**…対応の追記**: 日付` 行を足す書式も更新として扱う。
+        new_dates=$(tail -n 12 "$f" | grep -E '^\*\*[^*]+\*\*[:：]' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u || true)
+        if [ -n "$new_dates" ] && git cat-file -e "HEAD:$f" 2>/dev/null; then
+            old_dates=$(git show "HEAD:$f" | tail -n 12 | grep -E '^\*\*[^*]+\*\*[:：]' | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u || true)
+            if [ "$new_dates" = "$old_dates" ] && ! grep -qx "$TODAY" <<< "$old_dates"; then
+                footer_bad+="$f: 変更済みだがフッターの日付が HEAD のまま"$'\n'
+            fi
+        fi
+        tv=$(grep -E '^\*\*対象バージョン\*\*' "$f" | tail -1 | grep -oE 'v?[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
+        if [ -n "$tv" ]; then
+            tv_n=${tv#v}; latest_n=${LATEST#v}
+            top=$(printf '%s\n%s\n' "$tv_n" "$latest_n" | sort -V | tail -1)
+            if [ "$top" != "$latest_n" ]; then
+                footer_bad+="$f: 対象バージョン（$tv）が changelog 最新版（$LATEST）より新しい"$'\n'
+            fi
+        fi
+    done <<< "$changed"
+    if [ -n "$footer_bad" ]; then
+        echo "❌ フッターの不整合:"
+        echo "$footer_bad" | sed '/^$/d' | sed 's/^/     /'
+        errors=$((errors + 1))
+    fi
+else
+    echo "   （git の HEAD がないためスキップ）"
 fi
 
 echo ""

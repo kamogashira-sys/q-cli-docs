@@ -60,7 +60,7 @@ v2.20.0（2026-08-26）  Preserve scrollbackトグル
 - [プラットフォームサポート](#プラットフォームサポート)
 - [制限事項](#制限事項)
 - [トラブルシューティング](#トラブルシューティング)
-- [v2.22.0〜v3.3.0での進化](#v2220v330での進化)
+- [v2.22.0〜v3.8.0での進化](#v2220v380での進化)
 - [関連リンク](#関連リンク)
 
 ---
@@ -341,7 +341,7 @@ kiro-cli settings chat.preserveScrollback true
 
 ### クラシックインターフェースの使用
 
-> ⚠ **Kiro CLI 3.0.0（2026-11-03）で、Classic インターフェースは廃止されました。** 対話型のチャットは、V3・V2 のどちらのハーネスでもターミナル UI で動きます。以下の `chat.ui`・`KIRO_CHAT_UI`・`--classic`（および root の旧 UI フラグ）は、Classic を選ぶ起動として扱われ、**Continue with V3** または **Exit** を選ぶメッセージが表示されます（V3 を動かせない環境では **Switch to the terminal UI and launch**）。スクリプトでは、選択が無視されます。詳細は [55. v3.0 新機能](55_v30NewFeatures.md) と公式 [If a launch still selects Classic](https://kiro.dev/docs/cli/agent-harness/#if-a-launch-still-selects-classic) を参照してください。以降の Classic に関する記述は、3.0.0 より前の版のものです。
+> ⚠ **Kiro CLI 3.0.0（2026-11-03）で、Classic インターフェースは廃止されました。** 対話型のチャットは、V3・V2 のどちらのハーネスでもターミナル UI で動きます。以下の `chat.ui`・`KIRO_CHAT_UI`・`--legacy-ui`（別名 `--classic`）は、Classic を選ぶ起動として扱われ、**Continue with V3** または **Exit** を選ぶメッセージが表示されます（V3 を動かせない環境では **Switch to the terminal UI and launch**）。スクリプトでは、選択が無視されます。詳細は [55. v3.0 新機能](55_v30NewFeatures.md) と公式 [If a launch still selects Classic](https://kiro.dev/docs/cli/agent-harness/#if-a-launch-still-selects-classic) を参照してください。以降の Classic に関する記述は、3.0.0 より前の版のものです。
 
 > ⚠️ **v2.26.0（2026-09-30）以降、Classic インターフェースは非推奨です。** Classic セッションの起動時に、Classic を選んだ要因（フラグ・環境変数・設定）を示す通知が表示されます。ターミナル UI へ戻すには、`--classic` をコマンドから外す、`KIRO_CHAT_UI` を unset する、または `kiro-cli settings chat.ui "tui"` を実行してから Kiro CLI を再起動します（公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#using-the-classic-interface)、→ [45. v2.26 新機能](45_v226NewFeatures.md)）。
 
@@ -447,7 +447,7 @@ kiro-cli settings list | grep chat.ui
 
 ---
 
-## v2.22.0〜v3.3.0での進化
+## v2.22.0〜v3.8.0での進化
 
 ### v2.22.0（2026-09-16リリース）: `/fullscreen`
 
@@ -505,6 +505,18 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 
 出典: 公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/)（Page updated: 2026-11-16）、公式 Changelog [v3.1](https://kiro.dev/changelog/cli/3-1/)〜[v3.3](https://kiro.dev/changelog/cli/3-3/)。詳細は [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) を参照してください。
 
+### v3.6.0〜v3.7.1（2026-11-23〜11-27リリース）: ツール呼び出しの台帳・通知の設定・fullscreen の保持・端末の再開
+
+- **ツール呼び出しの台帳（v3.6.0）**: ツール呼び出しが返答の下に短い台帳として並び、エージェントが次へ進むと、手順の数を数える 1 行にたたまれる。失敗した呼び出しは個別の行を保ち、`Ctrl+O` で手順のツリーが開く。テキスト欄が使える編集のショートカットが増え、タブ・絵文字・キャリッジリターンが正しく表示される（公式 [Terminal UI の Tool display](https://kiro.dev/docs/cli/terminal-ui/#tool-display)、Page updated: 2026-11-30）
+- **承認カードの制御文字（v3.6.0・v3.6.2）**: 承認カードは、コマンドや URL の制御文字を隠さずエスケープとして表示する。v3.6.2 以降は、一覧する MCP の引数も同じ（公式 Terminal UI の Approval UX）
+- **Lean の理由・`Ctrl+O`（v3.6.2）**: `/settings output-details` の `lean` プリセットが各ツール呼び出しを実行する理由を示し、`Ctrl+O` がツール出力を展開・折りたたむ（`Esc` は折りたたまない）
+- **Notifications（v3.6.0）**: `/settings` の **Notifications** で、アラートのオン・オフ、方法（`auto`・`bell`・`OSC 9`）、音を選ぶ。端末自身のアラート音は残る。書き込む設定は `chat.enableNotifications`・`chat.notificationMethod`・`chat.notificationSound`（公式 [In-session settings](https://kiro.dev/docs/cli/chat/settings/)、Page updated: 2026-11-30）
+- **fullscreen の保持（v3.6.0）**: `/fullscreen` が切り替えのたびに `chat.startFullscreen` を保存し、新しい対話型の TUI・Lite セッションは最後に使ったモードで始まる。保存できないときは、現在のセッションにだけ適用されると警告する（公式 [Fullscreen](https://kiro.dev/docs/cli/fullscreen/)、Page updated: 2026-11-24）
+- **端末の再起動後に会話を開き直す（v3.7.0）**: Program Resume Protocol（OSC 7577）のトークンを渡す端末では、対話型の V2・V3 の起動が、表示中のローカルのセッションを再開するコマンドを報告できる。Kiro は、既定でない Kiro のホーム、手動で設定したエージェントのエンドポイント、未対応の場所には報告しない。OSC 7501 の状態報告と同じく、起動前に `KIRO_NO_PROGRAM_STATUS=1` を設定すると無効にできる（公式 Terminal UI）
+- **大きな書き込みの差分（v3.7.0）**: 非常に大きな書き込みは、正確な差分の代わりに行ごとの簡易な比較を示すことがあり、長い差分は描画量が制限される
+
+詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。v3.8.0 の内蔵 changelog 3 項目に、端末 UI の変更はありません。
+
 ---
 
 ## 関連リンク
@@ -523,10 +535,10 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 ### 本サイトの関連文書
 - [25. Auto Complete](25_AutoComplete.md) 🆕 — Terminal UI と統合された AI 補完機能
 - [21. v2.4 New Commands](21_v24NewCommands.md) — `/theme`、`/settings` の TUI 統合メニュー
-- [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) — TUI で使える全スラッシュコマンド42種の正規仕様
+- [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) — TUI で使える全スラッシュコマンド53種の正規仕様
 - [04_reference/01_settings.md](../04_reference/01_settings.md) — TUI 用 keybindings、`chat.ui` 設定
 
 ---
 
-**最終更新**: 2026-11-17
-**対象バージョン**: Kiro CLI v1.28.0+（v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）
+**最終更新**: 2026-12-01（v3.6.0〜v3.7.1 のツール呼び出しの台帳・Notifications・fullscreen の保持・OSC 7577 を追記）
+**対象バージョン**: Kiro CLI v1.28.0+（v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）

@@ -951,6 +951,21 @@ Conversation Compaction機能は、以下の4つのアプローチと組み合�
 - [Kiro CLI v1.24.0 Changelog](https://kiro.dev/changelog/cli/1-24/)
 - [Context Management - Conversation Compaction](https://kiro.dev/docs/cli/chat/context/#conversation-compaction)
 
+## v3.6.0での進化（2026-11-23リリース）
+
+### `/compact <指示>`: 要約に残す内容を伝える
+
+V3 のセッション（Kiro CLI 3.6 以降）で、`/compact` の後に最大 4,000 文字の指示を書くと、その 1 回の手動 compaction の要約を導けます。
+
+```bash
+/compact Keep the migration decisions and the remaining validation steps.
+```
+
+- 指示は、そのコマンドが要求した要約にだけ適用される。自動の compaction と、指示なしの次の `/compact` は標準の要約を使う
+- V2 のセッションは `/compact` の後のテキストを無視し、標準の compaction を行う
+
+出典: 公式 [Compaction](https://kiro.dev/docs/compaction/)（Page updated: 2026-11-24）、公式 [Changelog v3.6](https://kiro.dev/changelog/cli/3-6/)。関連: v3.7.0 で、モデルに収まらない会話は次のリクエストの前に compaction され、空の要約を返した compaction は `Compacting conversation...` のまま止まらず失敗になる（公式 [Changelog v3.7](https://kiro.dev/changelog/cli/3-7/)。→ [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md)）。
+
 ---
 
 ## 関連リンク
@@ -966,5 +981,5 @@ Conversation Compaction機能は、以下の4つのアプローチと組み合�
 
 ---
 
-**最終更新**: 2026-07-04
-**対象バージョン**: Kiro CLI v1.24.0+
+**最終更新**: 2026-12-01（v3.6.0 の `/compact <指示>` を追記）
+**対象バージョン**: Kiro CLI v1.24.0+（v3.6.0 の `/compact <指示>` を含む）

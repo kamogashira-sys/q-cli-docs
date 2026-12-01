@@ -169,7 +169,7 @@ V2 エージェントを V3 へアップグレードするとき、`allowedComma
 
 ## 注意点・制限事項
 
-- **V3 専用**: `/upgrade-agent` は V3 セッション（`kiro-cli --v3`）内でのみ利用できます（v2.29.0 で追加された `kiro-cli agent upgrade <dir>` は、V3 セッションの外でディレクトリ単位に実行するコマンドです）。V2 安定版のスラッシュコマンド一覧（[04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md)）には含めていません。
+- **V3 専用**: `/upgrade-agent` は V3 セッション（`kiro-cli --v3`）内でのみ利用できます（v2.29.0 で追加された `kiro-cli agent upgrade <dir>` は、V3 セッションの外でディレクトリ単位に実行するコマンドです）。[04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（53）に含まれます（以前の「含めない」方針から変更）。
 - **V3 の破壊的変更・Known gaps**: v2.14 当時は Early Access で、Known gaps に Amazon Linux 2 非対応・非 TUI モード非対応・セッション非互換を挙げていました。現行の Known gaps（セッションの再開は V2 → V3 のみ、`/checkpoint` なし、glibc が古い Linux では V2、Classic は廃止）は [09_v3/](../09_v3/README.md) を参照してください。
 - 変換は「universal（V2 + V3）」形式であり、元のフィールドを残したまま新しい権限ルールを追加します。V2 に戻して使う場合も設定は機能します。
 - 変換後は `/upgrade-agent diagnostics` で警告を確認し、`regex-*` 系の近似変換は意図どおりか目視で確認してください。
@@ -188,5 +188,5 @@ V2 エージェントを V3 へアップグレードするとき、`allowedComma
 
 ---
 
-**最終更新**: 2026-11-17  
+**最終更新**: 2026-12-01（V3 専用コマンドのコマンド数の扱いの注記を更新）  
 **対象バージョン**: Kiro CLI v2.14.0+（V3 は v3.0.0 で既定。v3.3.0 で許可ルールを広げない動作。v2.29.0 `kiro-cli agent upgrade <dir>`、v2.30.0 権限の更新、v2.36.0 権限の警告、v2.37.0 起動時の自動アップグレードの既定化を含む）

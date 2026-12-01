@@ -2,7 +2,7 @@
 
 # 公式インストール手順（Kiro CLI）
 
-**出典**: [Installation - Kiro CLI Documentation](https://kiro.dev/docs/getting-started/installation/)（公式ページ最終更新: 2026-08-04）
+**出典**: [Installation - Kiro CLI Documentation](https://kiro.dev/docs/getting-started/installation/)（公式ページの現在の Page updated: 2026-11-24。本ページの既存の節は 2026-08-04 の版に基づき、Amazon Linux 2027 の記述だけを 2026-11-24 の版と照合しました）
 
 > **⚠ Kiro CLI 3.0.0 で、インストール形態が変わりました**: Kiro CLI は、デスクトップアプリを同梱しない単一のスタンドアロンの `kiro-cli` バイナリになりました。デスクトップアプリの機能（インラインのオートコンプリートと提案、`kiro-cli translate`、ダッシュボード、`kiro-cli doctor`）は廃止されました。デスクトップアプリからの移行（macOS の DMG と Homebrew、Linux の AppImage・zip・Ubuntu .deb、Amazon Linux の RPM リポジトリ）の手順は、[55. v3.0 新機能](../01_features/55_v30NewFeatures.md) と公式 [Installation の Moving from the Kiro CLI desktop app](https://kiro.dev/docs/getting-started/installation/#moving-from-the-kiro-cli-desktop-app)（公式更新日 2026-11-12）にあります。以下のインストール手順は 3.0.0 より前の公式ページ（2026-08-04 時点）をもとにしており、現行の公式ページの手順と異なる箇所があります。現行の手順は公式ページで確認してください。
 
@@ -153,7 +153,7 @@ zip ファイルから手動でインストールする方式。AppImage が使�
 
 ### サポート対象ディストリビューション
 
-最新の Fedora / Ubuntu / Amazon Linux 2023（64bit x86_64 および ARM aarch64）
+最新の Fedora / Ubuntu / Amazon Linux 2023 / Amazon Linux 2027（64bit x86_64 および ARM aarch64）。Amazon Linux 2023 と 2027 は公式の RPM リポジトリから `dnf` でインストール・更新・削除します（公式 [Installation](https://kiro.dev/docs/getting-started/installation/)、Page updated: 2026-11-24。Amazon Linux 2027 の追加は、公式 Changelog 3-4〜3-7 に記載がなく、**導入版は公式に記載がありません**）
 
 ### glibc バージョンの確認
 
@@ -448,6 +448,11 @@ GitHub Actions の Windows runner で Kiro CLI を導入：
 
 ---
 
+## v3.5.0・v3.6.0での進化
+
+- **Windows の全ユーザー向けインストーラー（v3.6.0、2026-11-23）**: Windows の stable リリースに全ユーザー向けのインストーラーが加わり、管理者が端末ごとに 1 回インストールできます（公式 [Changelog v3.6](https://kiro.dev/changelog/cli/3-6/)）
+- **全ユーザー向けのインストールの更新（v3.5.0、2026-11-17）**: Windows で、全ユーザー向けにインストールした Kiro CLI の上に、非表示のユーザーごとのコピーを入れなくなりました。そのインストールでは、`kiro-cli update` は何もインストールせず、管理者が更新する旨の案内を出して 0 以外で終了し、バックグラウンドの更新確認も動きません（公式 [CLI commands の update](https://kiro.dev/docs/reference/cli-commands/)、Page updated: 2026-11-18。→ [03_cli-commands.md](../04_reference/03_cli-commands.md)）
+
 ## 関連リンク
 
 ### 関連機能（本サイト）
@@ -474,7 +479,7 @@ GitHub Actions の Windows runner で Kiro CLI を導入：
 
 ### 公式情報源
 
-- [Installation - Kiro CLI Documentation](https://kiro.dev/docs/getting-started/installation/)（公式ページ最終更新: 2026-08-04）
+- [Installation - Kiro CLI Documentation](https://kiro.dev/docs/getting-started/installation/)（公式ページの現在の Page updated: 2026-11-24。本ページの既存の節は 2026-08-04 の版に基づき、Amazon Linux 2027 の記述だけを 2026-11-24 の版と照合しました）
 - [Quick start](https://kiro.dev/docs/cli/setup/) — インストール後の最初のステップ
 - [Authentication](https://kiro.dev/docs/getting-started/authentication/) — 認証方法
 - [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/) — TUI 詳細
@@ -485,3 +490,4 @@ GitHub Actions の Windows runner で Kiro CLI を導入：
 **Page updated**: 2026-05-24（本サイト初版）  
 **公式ページ最終更新**: 2026-04-24（本文）／ 2026-11-12（3.0.0 の注記と診断コマンドの節）
 **3.0.0 対応の追記**: 2026-11-17
+**3.5.0〜3.6.0 対応の追記**: 2026-12-01（Amazon Linux 2027 の RPM リポジトリ、Windows の全ユーザー向けインストーラー）

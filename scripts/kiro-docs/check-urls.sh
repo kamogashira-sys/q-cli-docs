@@ -53,6 +53,10 @@ check_moved_stub() {
 if [ "$MODE" = "important" ]; then
     IMPORTANT_URLS=(
         "https://kiro.dev/changelog/cli/"
+        "https://kiro.dev/changelog/cli/3-7/"
+        "https://kiro.dev/changelog/cli/3-6/"
+        "https://kiro.dev/changelog/cli/3-5/"
+        "https://kiro.dev/changelog/cli/3-4/"
         "https://kiro.dev/changelog/cli/3-3/"
         "https://kiro.dev/changelog/cli/3-2-1/"
         "https://kiro.dev/changelog/cli/3-2/"
@@ -113,6 +117,17 @@ if [ "$MODE" = "important" ]; then
         "https://kiro.dev/docs/steering/"
         "https://kiro.dev/docs/cli/chat/manage-prompts/"
         "https://kiro.dev/docs/reference/exit-codes/"
+        "https://kiro.dev/docs/hooks/types/"
+        "https://kiro.dev/docs/memory/"
+        "https://kiro.dev/docs/cloud-sessions/"
+        "https://kiro.dev/docs/cloud-sessions/vpc/"
+        "https://kiro.dev/docs/reference/cli-commands/"
+        "https://kiro.dev/docs/permissions/"
+        "https://kiro.dev/docs/sandbox/"
+        "https://kiro.dev/docs/skills/"
+        "https://kiro.dev/docs/compaction/"
+        "https://kiro.dev/docs/cli/headless/"
+        "https://kiro.dev/docs/cli/terminal-ui/"
     )
     errors=0
     for url in "${IMPORTANT_URLS[@]}"; do

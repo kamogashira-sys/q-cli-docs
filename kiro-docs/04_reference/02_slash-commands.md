@@ -2,14 +2,15 @@
 
 # Kiro CLI Slash Commands リファレンス
 
-**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（公式ページ最終更新: 2026-11-16。見出しの一覧と `/copy` の節は 2026-11-16 版と照合済み。`/model` の節は 2026-10-24 版、ほかの節は 2026-10-20 版と照合）
+**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（公式ページ最終更新: 2026-11-24。見出しの一覧と、今回追加・更新した節（V3 のコマンド 11 件、`/compact`・`/chat`・`/mcp`・`/theme`・`/settings`・`/fullscreen`、キーボードショートカット）は 2026-11-24 版と照合済み。`/copy` の節は 2026-11-16 版、`/model` の節は 2026-10-24 版、ほかの節は 2026-10-20 版との照合のままで、2026-11-24 版との再照合はしていない）
 
 Kiro CLI のインタラクティブチャットセッション内で使用できるすべてのスラッシュコマンドを網羅する辞書的リファレンスです。
 
-> 📌 **V3 コマンドについて**: 本リファレンスは、見出し数をコマンド数の正準値とする既存の方針のまま、**V2 でも使えるスラッシュコマンド**を対象としています。V3 専用のコマンド — `/spec` 系は [09_v3/01. 仕様駆動開発](../09_v3/01_spec-driven-development.md)、`/upgrade-agent`（V2 → V2/V3 両対応のエージェント設定移行、v2.14.0 追加）は [01_features/34. v2.14 /upgrade-agent](../01_features/34_v214UpgradeAgent.md)、インストール済み Powers を表示する `/powers`（v2.20.1 追加。v2.25.0 で `install`・`uninstall`）は [39. v2.20 新機能](../01_features/39_v220NewFeatures.md)・[44. v2.25 新機能](../01_features/44_v225NewFeatures.md)、セッションダッシュボード `/sessions`・設定パネル `/config`（v2.21.0 追加）は [40. v2.21 新機能](../01_features/40_v221NewFeatures.md)、Workflows の `/workflow`（v2.26.0 追加）は [45. v2.26 新機能](../01_features/45_v226NewFeatures.md)、保存済みプロンプトのスラッシュコマンド化（v2.27.0）は [46. v2.27 新機能](../01_features/46_v227NewFeatures.md)、Memory の `/memories`（v2.29.0 追加）は [48. v2.29 新機能](../01_features/48_v229NewFeatures.md)、対話型 V3 セッションの `/permissions`（**Policies** の **approve for me**・**ask for approval**、v2.36.0 追加）は [54. v2.35〜v2.37 新機能](../01_features/54_v237NewFeatures.md)、ローカルコマンドサンドボックスの `/sandbox` とローカル autonomous モードの `/autonomous`（いずれも v2.31.0 追加）は [50. v2.31 新機能](../01_features/50_v231NewFeatures.md) 、V3 の画面で幅広い Mermaid 図を開く `/diagram`（v3.2.0 追加）は [56. v3.1〜v3.3 新機能](../01_features/56_v33NewFeatures.md) を参照してください（本リファレンスでは安定版のコマンド数に含めていません。V3 の追加・変更の一覧は [09_v3/](../09_v3/README.md)）。
+> 📌 **V3 コマンドについて**: 本リファレンスは、`### /` 見出しの数をコマンド数の正準値とします（現在 **53**）。V2 でも使えるコマンドに加え、公式 Slash commands に節がある V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）も本ページに節を持ちます。各節の冒頭に「**V3 のみ**」と導入版を書いています（導入版が公式 Changelog・本サイトの changelog で確認できないコマンドは、その旨を節に書いています）。V3 の追加・変更の一覧は [09_v3/](../09_v3/README.md) を参照してください。
 >
-> ⚠ **3.0.0 以降の注記**: 公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（公式更新日 2026-11-16）は、`/permissions`・`/sessions`・`/config`・`/powers`・`/diagram`・`/autonomous`・`/sandbox`・`/workflow`・`/spec`・`/upgrade-agent` を、V3 専用の別枠ではなく通常のコマンドとして掲載しています。V3 が対話型の既定になった（3.0.0）ため、これらを V3 専用として別扱いする本サイトの方針は、見直しの余地があります（コマンド数の記述が連動するため、今回は変更していません）。公式の一覧に `/feedback`・`/stats`・`/voice` の見出しはありません。
-
+> ⚠ **本ページの数に含めないもの**: 公式の Slash commands に見出しがない `/memories`（v2.29.0 追加。公式 [Memory](https://kiro.dev/docs/memory/)（公式更新日 2026-11-18）に記載。→ [48. v2.29 新機能](../01_features/48_v229NewFeatures.md)）は、本ページの数に含めていません。また、`/feedback`・`/stats`・`/voice`（`/voice` は公式 Voice ページが出典）は、公式の Slash commands に見出しがなく、本サイトだけが節を持ちます（出典は各節の注記）。
+>
+> 3.0.0 で V3 が対話型の既定になりました。公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（公式更新日 2026-11-24）は V3 のコマンドも同じ一覧に載せています。
 ---
 
 ## 📋 目次
@@ -41,7 +42,7 @@ kiro-cli chat
 
 ## スラッシュコマンド一覧
 
-公式ページに記載されている V2 安定版のコマンドに加え、`/voice`（v2.18.0+、公式Voiceページを出典）を掲載しています。**本ページには全 42 コマンドを掲載**しています（`/help`〜`/fullscreen` の見出し数。`/save` / `/load` は 1 見出しに集約。v2.22.0 の `/fullscreen` で 41 → 42）。公式ページに掲載されている V3 専用のコマンド（`/autonomous`・`/config`・`/powers`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）と、公式の Slash commands に見出しはなく公式 [Memory](https://kiro.dev/docs/memory/) に記載がある `/memories` は、冒頭の注記のとおり本ページの数に含めていません。v2.28.0〜v2.33.0 の changelog に、V2 に適用される新しいスラッシュコマンドはありません（既存コマンドの `/model`・`/knowledge`・`/fullscreen` の記述を更新しました）。
+公式ページに記載されているコマンドに加え、`/voice`（v2.18.0+、公式 Voice ページを出典）を掲載しています。**本ページには全 53 コマンドを掲載**しています（`### /` 見出しの数。`/save` / `/load` は 1 見出しに集約。v2.22.0 の `/fullscreen` で 41 → 42、v3.4.0〜v3.8.0 対応で V3 のコマンド 11 件を加えて 42 → 53）。V3 のコマンド 11 件は `/fullscreen` の後にまとめています。公式の Slash commands に見出しがない `/memories` は数に含めていません。v2.28.0〜v2.33.0 の changelog に、V2 に適用される新しいスラッシュコマンドはありません（既存コマンドの `/model`・`/knowledge`・`/fullscreen` の記述を更新しました）。
 
 ### `/help`
 
@@ -184,13 +185,17 @@ Help Agent に切り替えて Kiro CLI 機能について質問、または clas
 > /chat new                          # 新規会話開始
 > /chat new how do I set up React    # 初期プロンプト付き
 > /chat resume                       # セッションピッカーで再開
-> /chat save /path/to/session.json   # 現在のセッションを保存
+> /chat save /path/to/session.json   # 現在のセッションを保存（V2: JSON）
+> /chat save /myproject/codereview.zip     # V3: zip アーカイブ
+> /chat save -f /myproject/codereview.zip  # V3: 既存のアーカイブを上書き（--force も可）
 > /chat load /path/to/session.json   # セッション読込
 > /chat save-via-script ./save.sh    # カスタムスクリプト保存
 > /chat load-via-script ./load.sh    # カスタムスクリプト読込
 ```
 
 **カスタムセッションストレージ**: バージョン管理、クラウド、データベース等、任意の場所に保存可能。
+
+**V3 と V2 の違い（`save`・`load`）**: `save` は V3 では zip アーカイブを、CLI 2.x では JSON を書きます。V3 では `--force` またはその短縮形 `-f` で、その場所の既存のアーカイブを上書きできます。引用符で囲んだパスの中の `-f` の形のトークン（例: `"a -f b".zip`）は、フラグではなくパスの一部として扱われます。`load` は V3 では zip アーカイブを読み、CLI 2.x は JSON ファイルを受け付けて、省略した `.json` 拡張子を補います（公式 Slash commands、公式更新日 2026-11-24。これらの記述に導入版は書かれていない）。
 
 詳細: [04. MultiSession](../01_features/04_MultiSession.md)
 
@@ -314,7 +319,10 @@ Help Agent に切り替えて Kiro CLI 機能について質問、または clas
 
 ```bash
 > /compact
+> /compact Keep the migration decisions and remaining validation steps   # [V3] 要約に残す内容を指示（v3.6.0+）
 ```
+
+**[V3] 指示つきの `/compact`（v3.6.0+）**: V3 のセッションで `/compact` の後に最大 4,000 文字の指示を付けると、その 1 回の手動の圧縮の要約に使われます。指示は、そのコマンドが求めた要約にだけ適用されます。自動の圧縮と、指示なしの次の `/compact` は標準の要約を使います。V2 のセッションは `/compact` の後のテキストを無視し、標準の圧縮を実行します（公式 [Compaction](https://kiro.dev/docs/compaction/)（公式更新日 2026-11-24）と公式 Changelog v3.6.0）。
 
 → 詳細: [10. Conversation Compaction](../01_features/10_ConversationCompaction.md)
 
@@ -414,6 +422,8 @@ MCP サーバーとレジストリ状態を表示・管理。
 > **MCP ガバナンス**: 組織管理者が無効化している場合、メッセージが表示される（IAM Identity Center および API key ユーザーに適用）。
 > **公式**: [`/mcp auth`（スラッシュコマンドリファレンス）](https://kiro.dev/docs/reference/slash-commands/#mcp-auth)
 
+**組織のサインイン（v3.5.0+）**: `kiro-cli mcp idp setup` で組織のサインインを設定すると、V3 のセッションの MCP パネルの先頭に `org sign-in` の行が出ます。行にはプロバイダー名が表示され、サインイン後はかっこ内にアカウントが表示されます。サインイン前は `not signed in`・`session expired`・`signing in` のいずれかです。行を選んでいる間、サインアウトまたは期限切れのときは `Enter to sign in` が加わります。`Enter` でサインインし（Kiro がサインインの URL を表示してクリップボードにコピーする）、`^R` でサインアウトします（サインインの途中ではキャンセル）。サインアウトすると、それを使ったすべてのサーバーが再接続してもう一度サインインを求めます。`oauth.mode` が `enterprise` または `auto` のサーバーは、サーバーの状態の文言（`via <provider>`・`Needs organization sign-in`・`Organization sign-in expired`・`Not granted by your organization`・`Does not accept organization sign-in`・`Organization sign-in failed` など）で、組織のサインインをどう使っているかを示します。設定しただけでは何も接続されず、`enterprise` または `auto` のサーバーは、ここでサインインするまで切断されたままです（公式 Slash commands の `/mcp` の節、公式更新日 2026-11-24。設定の手順は [CLI コマンド `mcp idp`](03_cli-commands.md)、→ [32. MCP OAuth 管理](../01_features/32_MCPOAuthManagement.md)）。
+
 ### `/theme`
 
 > **V2 TUI で追加**: このコマンドは V2 TUI モード（v2.0.0+ デフォルト）で追加されました。macOS・Windows（PowerShell）・Linux で動作します。Legacy UI（`--classic`）では利用できません。
@@ -422,7 +432,12 @@ MCP サーバーとレジストリ状態を表示・管理。
 
 ```bash
 > /theme
+> /theme auto     # v3.7.1+: テーマを直接適用（auto・dark・light）
+> /theme dark
+> /theme light
 ```
+
+v3.7.1 で、`/theme` がオートコンプリートに出るようになり、`/theme auto`・`/theme dark`・`/theme light` がそのテーマを直接適用するようになりました（公式 Changelog v3.7.1、Patches 節）。公式 Slash commands の `/theme` の節（公式更新日 2026-11-24）に、この引数の記載はありません。
 
 ### `/copy`
 
@@ -617,6 +632,8 @@ To-do リストの表示・管理・再開。
 > /settings keybindings               # キーボードショートカット
 > /settings terminal                  # マルチライン入力
 > /settings display                   # 表示オプション
+> /settings output-details            # ツール呼び出しの詳細度（v3.2.1+）
+> /settings features                  # アカウントで使える機能の切替
 > /settings history                   # プロンプト履歴のスコープ（v2.5.0+）
 ```
 
@@ -625,10 +642,14 @@ To-do リストの表示・管理・再開。
 - `keybindings` — 設定可能なキーボードショートカットを表示（読み取り専用）
 - `terminal` — `Shift+Enter`/`Option+Enter` のマルチライン入力（VS Code、Alacritty、Zed、Apple Terminal 等を自動設定）
 - `display` — アニメーション、ASCII アート、アイコン表示、**Show thinking（推論のリアルタイム表示、v2.5.0+）**、Terminal title（端末タイトル、v2.6.0+）、**Preserve scrollback（v2.20.0+）**を切替
+- `output-details` — **（v3.2.1+）** ツール呼び出しの詳細度を選ぶ。`collapsed`・`lean`・`default`・`full` のプリセットを選ぶか、ツールの引数・推論・サブエージェントの詳細・thinking の表示・出力フィルター・切り詰めを 1 つずつ設定する。`/settings verbosity` も同じメニューを開く（公式 [Output details](https://kiro.dev/docs/cli/chat/settings/#settings-output-details)）。3.2.1 より前は、thinking の表示（`Show thinking`）は `display` にあった
+- `features` — アカウントで使える機能を有効にする。宣言的な Workflows を有効にすると `chat.enableWorkflows` に書き込まれ、反映には Kiro CLI の再起動が必要
 - `history` — プロンプト履歴のスコープを `session`（既定）/ `global` で切替（v2.5.0+、設定キー `chat.historyMode`）
 
 > `terminal` サブコマンドはターミナル設定ファイル変更前に `.bak` を作成。
-> アニメーション/ASCII/アイコンは即時反映。Show thinking と history は次回セッションから反映。
+> アニメーション/ASCII/アイコンとステータスラインの変更は即時反映。history は次回セッションから反映。Show thinking は、3.2.1 より前は次回セッションから反映（公式 Slash commands、公式更新日 2026-11-24）。
+>
+> **`/settings` のメニュー（v3.3.0〜v3.6.0 で追加）**: `/settings` を開くと、**Compaction**（`compaction.autoCompactionThreshold`、v3.3.0+）と **Notifications**（通知のオン・オフ、**Method** の `auto`・`bell`・`OSC 9`、**Sound**。v3.6 以降。`chat.enableNotifications`・`chat.notificationMethod`・`chat.notificationSound` に書き込む）の項目があります（公式 [In-session settings](https://kiro.dev/docs/cli/chat/settings/)、公式更新日 2026-11-30。`/settings notifications` というサブコマンドは公式に記載がありません）。
 
 > **v2.7.0 での進化**:
 > - 全サブコマンド（theme/keybindings/terminal/display/history）で**統一された overlay frame、footer hints、ESC で戻るナビゲーション**を採用
@@ -789,11 +810,204 @@ fullscreen は会話専用のターミナル画面（alternate screen）で、�
 
 - モード切替のキーボードショートカットはありません
 - 切り替えても会話はリセットされず、新しいセッションも始まりません
-- 今後の対話 TUI セッションを fullscreen で始めるには、`/settings` → **Display** → **Full Screen** → **Start fullscreen** を on にします（実機 2.27.1 の設定キー `chat.startFullscreen`。公式 Settings リファレンス未掲載）
+- 今後の対話 TUI セッションを fullscreen で始めるには、`/settings` → **Display** → **Full Screen** → **Start fullscreen** を on にします（設定キー `chat.startFullscreen`。公式 Settings リファレンス（公式更新日 2026-11-30）に掲載済み。既定 `false`、グローバルのみ）。**3.6 以降は、`/fullscreen` でモードを切り替えるたびに、この設定が保存されます**。保存できないときは、変更が現在のセッションだけに効くという警告が出ます（公式 [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)（公式更新日 2026-11-24））
 - **Scroll speed**（v2.25.0+）でマウスホイール 1 回あたり 1・2・3 行を選べます（既定 2、実機 2.27.1 の設定キー `chat.fullscreenWheelRows`。公式 Settings リファレンス未掲載）
 - **Copy on select**（v2.28.0+）を off にすると、fullscreen モードがテキスト選択を取り込まなくなり、コピーを端末や tmux に任せられます（実機 2.33.0 の設定キー `chat.fullscreenCopyOnSelect`、既定 `true`。公式 Settings リファレンス・公式 Fullscreen mode 未掲載）
 
 → 詳細: [41. v2.22 新機能](../01_features/41_v222NewFeatures.md)
+
+以下の 11 コマンドは **V3 のみ**です。出典は、特に記載がない限り、公式 Slash commands の各節（公式更新日 2026-11-24）です。導入版は、公式 Changelog、または本サイトの changelog で確認できたものだけを書いています。
+
+### `/autonomous`
+
+> **V3 のみ（ローカルセッション）**。導入版: **v2.31.0**（公式 Changelog v2.31「Run local tasks in autonomous mode」）。
+
+ローカルの V3 セッションで autonomous モードを管理します。引数なしで実行すると **on**／**off** を選べます。on にすると、shell コマンドごとの承認なしで、Kiro がタスクを進めます。Kiro はまず Default エージェントに切り替え、ローカルのコマンドサンドボックスを有効にします。サンドボックスの保護を確認できないときは、autonomous モードを始めません。off にすると autonomous モードが終わり、サンドボックスは有効のままです。Workflows は autonomous モードでは動きません（3.2.0 以降は、Workflow を頼むとその旨を知らせます）。
+
+```bash
+> /autonomous            # on/off のピッカー
+> /autonomous on
+> /autonomous off
+```
+
+保護の規則と回復の挙動は公式 [Local command sandbox](https://kiro.dev/docs/sandbox/) を参照。→ [50. v2.31 新機能](../01_features/50_v231NewFeatures.md)
+
+### `/config`
+
+> **V3 のみ（ローカル・クラウドのセッション）**。導入版: **v2.21.0**（公式 Changelog v2.21「Configuration panel (V3)」）。
+
+現在の V3 セッションで設定されている agents・MCP サーバー・Powers・Steering・Skills・Hooks を確認します。
+
+```bash
+> /config            # 設定の一覧
+> /config skills     # カテゴリを直接開く
+```
+
+ローカルとクラウドのどちらの V3 セッションでも使えます。出所の情報があるとき、パネルは設定がローカルかクラウドかを示します（公式 [Configuration scopes](https://kiro.dev/docs/configuration/)）。→ [40. v2.21 新機能](../01_features/40_v221NewFeatures.md)
+
+### `/diagram`
+
+> **V3 のみ**。導入版: **v3.2.0**（公式 Slash commands の記載「Kiro CLI 3.2.0 or later」）。
+
+端末に収まらない幅の最新の Mermaid 図を、専用の画面で開きます。
+
+```bash
+> /diagram
+```
+
+図は全幅で描かれます。矢印キーまたはマウスホイールで動かし、`Tab` で古い図へ進み、`Esc` または `q` でチャットに戻ります。`Ctrl+]` も同じ動作で、キーは `chat.keybindings.viewDiagram` で変更できます。最新の応答にそのような図がないときは、通知が出ます（インラインでの描画は公式 [Mermaid diagrams](https://kiro.dev/docs/cli/terminal-ui/#mermaid-diagrams)）。→ [56. v3.1〜v3.3 新機能](../01_features/56_v33NewFeatures.md)
+
+### `/permissions`
+
+> **V3 のみ（対話型セッション。クラウドセッションでは使えない）**。導入版: コマンド自体の導入版は**公式 Changelog（1.20〜3.7）に記載がありません**。公式 Changelog の最初の言及は v2.36 で、**Policies** ページ（**approve for me**）は Kiro CLI 2.36 以降です（公式 Slash commands の記載）。
+
+ワークスペースで、権限ルールが決めない操作を Kiro がどう扱うかを選びます。**Policies** ページで、**ask for approval** と **approve for me** のどちらかを選びます。
+
+```bash
+> /permissions                                   # 権限のメニュー
+> /permissions policies                          # Policies ページ
+> /permissions policies ask-for-approval         # ルールが決めない操作は毎回確認
+> /permissions policies approve-for-me           # 定型の操作は Kiro が承認、危険な操作はブロック、迷うときは確認
+```
+
+**サブコマンド**:
+- `policies` — **Policies** ページを開く。現在の選択に `[active]` が付く
+- `policies ask-for-approval` — ワークスペースの権限ファイルから `approve-for-me` のプリセットを外し、ルールが決めない操作を毎回確認する
+- `policies approve-for-me` — ワークスペースの権限ファイル（`~/.kiro/workspace-roots/<hash>/permissions.yaml`）に `approve-for-me` のポリシープリセットを加える。選択はそのリポジトリに残る
+
+**注意**: **approve for me** は、Approve for me が使えるセッションでだけ選べます。使えないときは **Policies** ページがその旨を示し、Kiro は確認を続けます。自分の deny・ask・allow の各ルールが先に判断し、Approve for me はどのルールも決めない操作だけを扱います（公式 [Approve for me](https://kiro.dev/docs/permissions/)）。→ [54. v2.35〜v2.37 新機能](../01_features/54_v237NewFeatures.md)
+
+### `/powers`
+
+> **V3 のみ（`install`・`uninstall` はローカルの V3 セッション）**。導入版: 一覧は **v2.20.1**（本サイトの changelog）、`install`・`uninstall` は **v2.25.0**（公式 Changelog v2.25）。
+
+Powers の一覧表示、インストール、アンインストール。
+
+```bash
+> /powers                                # インストール済みの一覧
+> /powers install <name|path>            # カタログ名またはローカルパスから
+> /powers uninstall <name>
+```
+
+プロンプトで `/` を入力すると、インストール済みの Powers が組み込みコマンドと並んで出ます。インタラクティブとチャットなしのインストール手順は公式 [Install powers](https://kiro.dev/docs/powers/installation/) を参照。→ [39. v2.20 新機能](../01_features/39_v220NewFeatures.md)・[44. v2.25 新機能](../01_features/44_v225NewFeatures.md)
+
+### `/recap`
+
+> **V3 のみ**。導入版: **v3.6.0**（公式 Slash commands の記載「Kiro CLI 3.6 or later」、公式 Changelog v3.6.0）。
+
+会話のここまでの短い recap（要約）を表示します。
+
+```bash
+> /recap
+```
+
+`/settings` の **Features** で **Session recap** を on にすると、3.6 以降は、端末のフォーカスが 3 分失われたあとに自動の recap が生成されます（`chat.enableSessionRecap`。→ [設定リファレンス](01_settings.md)）。`/recap` はこの設定に関係なく使えます。→ [57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md)
+
+### `/sandbox`
+
+> **V3 のみ（ローカルセッション。クラウドセッションでは使えない）**。導入版: **v2.31.0**（公式 Slash commands の記載「Kiro CLI 2.31 and later」）。
+
+ローカルのコマンドサンドボックスを管理します。
+
+```bash
+> /sandbox                    # サンドボックスの設定
+> /sandbox network            # ネットワークモードを選ぶ
+> /sandbox on                 # グローバル設定で有効化
+> /sandbox off                # グローバル設定で無効化
+> /sandbox project on         # このプロジェクトの設定で有効化
+> /sandbox project off        # このプロジェクトの設定に enabled:false を書く（有効なグローバルのポリシーは有効のまま）
+> /sandbox setup              # Windows のみ: 1 回限りの管理者セットアップ
+```
+
+変更は `sandbox.json` に保存され、実行中のセッションに適用されます。設定・ネットワークモード・回復は公式 [Local command sandbox](https://kiro.dev/docs/sandbox/) を参照。→ [50. v2.31 新機能](../01_features/50_v231NewFeatures.md)
+
+### `/sessions`
+
+> **V3 のみ**。導入版: **v2.21.0**（公式 Changelog v2.21「Session dashboard (V3)」）。`/sessions rename` のクラウドセッション対応は **v3.5.0**。
+
+V3 のセッションダッシュボードを開き、ローカルとクラウドのセッションを閲覧・検索・再開・整理します。
+
+```bash
+> /sessions                       # ダッシュボードを開く
+> /sessions clean                 # 空のローカルセッションの整理をプレビュー
+> /sessions clean --yes           # 整理を確定（完全に削除）
+> /sessions rename <name>         # 現在のセッション名を変更
+```
+
+`/sessions rename <name>` は、現在のローカルセッションの名前を変えます。3.5.0 以降はクラウドセッションの名前も変えられます（それより前の版は、クラウドセッションでは未知のサブコマンドとして拒否した）。名前はこのマシンに保存され、クラウドセッションではセッションにも送られます。成功すると `Session renamed to "<name>"` と表示され、クラウドセッションが確認しないときは `Session renamed on this machine; the cloud session did not confirm the new title` と表示されます。確認は `kiro-cli chat --list-sessions` で、新しい名前が表示されます。ダッシュボードは V3 だけで使え、チャットの前に開くには `kiro-cli chat --sessions` を実行します（検索の対象、整理の安全策、エンジンの選択の挙動は公式 [Session management](https://kiro.dev/docs/cli/chat/session-management/)）。→ [40. v2.21 新機能](../01_features/40_v221NewFeatures.md)・[36. Cloud Sessions](../01_features/36_CloudSessions.md)
+
+### `/spec`
+
+> **V3 のみ**。**クラウドセッションでは使えない**。導入版: **公式 Changelog（1.20〜3.7）に記載がありません**。公式 Changelog の最初の言及は v2.15.0 の `/spec new` の改善（ガイド付きの説明の手順）です。
+
+仕様の一覧、仕様モードへの切り替え、仕様のタスクの実行、要件の分析。
+
+```bash
+> /spec                                         # 仕様の一覧と仕様モードへの切り替え
+> /spec new my-feature                          # 新しい仕様を始める
+> /spec run my-feature                          # 仕様のタスクを実行
+> /spec view my-feature requirements            # 仕様の文書を開く
+> /spec analyze_requirements my-feature         # 要件のあいまいさと欠落を分析
+```
+
+**サブコマンド**:
+- `new <feature-name>` — 新しい仕様を始め、仕様モードに切り替える
+- `run <feature-name>` — 仕様のタスクを実行する
+- `view <feature-name> [requirements|design|tasks]` — 仕様の文書の 1 つを開く
+- `analyze_requirements [feature-name]` — 仕様の要件について、あいまいさ・矛盾・受け入れ基準の欠落を分析する。機能名を省くと、`requirements.md` を持つ仕様の検索ピッカーが出る
+
+詳細は公式 [Specs](https://kiro.dev/docs/specs/)。→ [09_v3/01. 仕様駆動開発](../09_v3/01_spec-driven-development.md)
+
+### `/upgrade-agent`
+
+> **V3 のみ**。導入版: **v2.14.0**（公式 Changelog v2.14「This release introduces /upgrade-agent」）。
+
+古い形式のエージェント設定を、現在のエージェント設定の形式に移行します。
+
+```bash
+> /upgrade-agent                   # エージェントをスキャンして選択メニューを開く
+> /upgrade-agent diagnostics       # アップグレード済みのエージェントと変換の警告を確認
+```
+
+**サブコマンド**: `run`（エージェントをスキャンして選択メニューを開く。既定）、`diagnostics`（アップグレード済みのエージェントと変換の警告を確認）。
+
+**注意**:
+- ワークスペースの `.kiro/agents/` とグローバルの `~/.kiro/agents/` をスキャンする。ない場合は、ワークスペースの `.amazonq/cli-agents/` とグローバルの `~/.aws/amazonq/cli-agents/` を確認する。`KIRO_AGENT_CONFIG_DIR` が設定されているときは、そのディレクトリでグローバルのスキャンを行い、ワークスペースのスキャンは省く
+- 変更の前に、元のファイルを `.json.bak` にバックアップする
+- シンボリックリンクの設定は、リンクを置き換えずに、リンク先を更新する
+- アップグレードが必要なエージェントだけが選択メニューに出る
+
+詳細は公式 [Upgrading agent configs](https://kiro.dev/docs/cli/v3/upgrade-agent/)。→ [34. v2.14 /upgrade-agent](../01_features/34_v214UpgradeAgent.md)
+
+### `/workflow`
+
+> **V3 のみ**。導入版: Workflows は **v2.26.0**（公式 Changelog v2.26 が `/workflow run` に最初に言及）。コマンド自体の導入版は、公式 Changelog にそれ以上の記載がありません。
+
+Workflow の履歴を開く、または宣言的な Workflow の実行を開始・管理します。Workflows がアカウントで使え、`/settings features` で有効にしている必要があります（設定を変えたら Kiro CLI を再起動する）。
+
+```bash
+> /workflow                                                # 履歴を開き、実行を選ぶ
+> /workflow run                                            # ピッカーでレシピを開始
+> /workflow run investigate --brief "Trace timeout configuration" --report_path /path/to/report.md
+> /workflow status <workflowId>
+> /workflow pause <workflowId>
+> /workflow resume <workflowId>
+> /workflow cancel <workflowId>
+> /workflow retry <workflowId> [nodeId]
+```
+
+| サブコマンド | 用途 |
+|---|---|
+| `run [recipe] [inputs]` | 同梱・同期・ユーザー・プロジェクトのレシピを選ぶ、または開始する |
+| `new <description>` | 目的の説明から、再利用できる Workflow のレシピを作る |
+| `list` | 既知の Workflow の実行を一覧する |
+| `status <workflowId>` | 既知の実行の現在の状態を表示する |
+| `pause <workflowId>` | 次のノードの境界で、協調的な一時停止を要求する |
+| `resume <workflowId>` | 一時停止した実行を続ける。3.2.0 以降、反復の上限で止まったループは、通知を表示し、モニターの「もう 1 回反復する」「ループを完了にする」の選択へ案内する |
+| `cancel <workflowId>` | 実行をすぐに止める（ファイルの変更は残る） |
+| `retry <workflowId> [nodeId]` | 失敗または中断した作業をやり直す |
+
+レシピの入力は `--key=value`、`--key value`、または対話形式で渡せます。完了した実行は retry できず、レシピをもう一度開始して新しい実行を作ります。Workflow モニターでは、`p` で一時停止、状態により `r` で再開または retry、`s` で一時停止中のステップへ応答、`Ctrl+X` で停止します（公式 [Run and manage workflows](https://kiro.dev/docs/workflows/manage/)）。→ [45. v2.26 新機能](../01_features/45_v226NewFeatures.md)
 
 ---
 
@@ -834,6 +1048,7 @@ fullscreen は会話専用のターミナル画面（alternate screen）で、�
 | `Ctrl+R` | リバースインクリメンタル履歴検索 |
 | `Ctrl+S` | コマンドとコンテキストファイルのファジー検索（Tab で複数選択） / **Queue Steering の steer/queue モード切替（v2.7.0+）** ※ |
 | `Ctrl+T` | tangent モード切替（有効時） |
+| `Ctrl+]` | 端末に収まらない最新の幅広い Mermaid 図を専用の画面で開く（v3.2.0+。キーは `chat.keybindings.viewDiagram` で変更） |
 | `Alt+Enter` | 改行挿入（Terminal.app、Ghostty） |
 | `Alt+Backspace` | 直前の単語削除 |
 | `Shift+Enter` | 改行挿入（iTerm2、Ghostty、Kitty、Warp、Zed） |
@@ -842,10 +1057,11 @@ fullscreen は会話専用のターミナル画面（alternate screen）で、�
 | `Tab` | 承認オプション展開 / ファイル参照自動補完 |
 | `Esc` | パネルを閉じる、エージェント実行キャンセル、プロンプトキューをクリア |
 
-> ※ **Ctrl+S の機能について公式に矛盾あり（2026-06-21 取得時点）**: 公式 [Slash commands リファレンス](https://kiro.dev/docs/reference/slash-commands/)（Page updated 2026-06-12）の Keyboard shortcuts 表は「Fuzzy search commands and context files」と既存記述のまま。一方、公式 [Queue Steering ページ](https://kiro.dev/docs/cli/chat/queue-steering/)（同 2026-06-12）は「Press Ctrl+S to toggle between modes at any time」と明記し、設定キー `chat.keybindings.toggleInterruptBehavior`（既定 `ctrl+s`）でカスタマイズ可能と記載。同日更新だが両者の整合は未確認。**本サイトは v2.7.0 で Queue Steering モード切替が追加されたことを CLI 内蔵 changelog で確認済のため、両機能を併記**。
->
-> **現在の公式（再確認）**: Slash commands リファレンスの更新日は 2026-10-24、Queue Steering ページの更新日は 2026-08-04 です。Slash commands の Keyboard shortcuts 表は現在も `Ctrl+S` を「Fuzzy search commands and context files, use tab to select multiple items」と記載しています。同じページの `/goal` の節には、「queue steering（Ctrl+S）で、ループを止めずにエージェントへ指示を出せる」とあり、同一ページ内でも `Ctrl+S` の説明が一致していません。更新日の新しい Slash commands の表に従えば `Ctrl+S` はファジー検索ですが、Queue Steering ページと `/goal` の節は切り替えとして記載しており、食い違いは解消されていません。実機 2.35.1 での `Ctrl+S` の挙動は確認しておらず**未確認**です。
-
+> ※ **Ctrl+S の機能について、公式のページどうしの記述が一致しません**（`Ctrl+S` を表で「ファジー検索」とする公式 Slash commands と、steer/queue の切り替えとする公式 Queue steering・`/goal` の記述）。
+> - 公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（公式更新日 2026-11-24）の Keyboard shortcuts は、`Ctrl+S` を「Fuzzy search commands and context files, use tab to select multiple items」と記載しています。
+> - 公式 [Queue steering](https://kiro.dev/docs/cli/chat/queue-steering/)（公式更新日 2026-08-04）は、「Press **Ctrl+S** to switch between steer and queue modes」と記載し、起動時の既定は `/settings` → `terminal` → `interrupt behaviour` で選ぶと書いています。公式 [`/goal`](https://kiro.dev/docs/cli/chat/goal/)（公式更新日 2026-08-04）と、公式 Slash commands の `/goal` の節も、queue steering（Ctrl+S）でループを止めずに指示を出せると記載しています。
+> - キー設定 `chat.keybindings.toggleInterruptBehavior` は、公式ドキュメント 306 ページのどこにも記載がありません。実機 3.8.0 の `kiro-cli settings list --all` には存在し、説明は「Key binding to toggle follow-up delivery mode (string, default: ctrl+s)」です（実機 3.8.0 で確認）。
+> - 本サイトは、v2.7.0 の Queue Steering の切り替えを CLI 内蔵 changelog で確認しているため、両方の機能を併記しています。実機 3.8.0 での `Ctrl+S` の実際の挙動は**未確認**です。
 ---
 
 ## 関連リンク
@@ -874,14 +1090,15 @@ fullscreen は会話専用のターミナル画面（alternate screen）で、�
 
 ### 公式情報源
 
-- [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（公式ページ最終更新: 2026-11-16。見出しの一覧と `/copy` の節は 2026-11-16 版と照合済み。`/model` の節は 2026-10-24 版、ほかの節は 2026-10-20 版と照合）
+- [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（公式ページ最終更新: 2026-11-24。照合した範囲は冒頭の出典のとおり）
 - [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)
 
 ---
 
-**Page updated**: 2026-11-17（v3.0.0〜v3.3.0 対応: コマンド数は 42 のまま変更なし。`/copy` に `/copy N`・`/copy last N`（v3.3.0）を追記し、V3 コマンドの注記を 3.0.0 の既定化に合わせて更新、`/diagram`（v3.2.0）の参照を追加。公式 Slash commands（公式更新日 2026-11-16）の見出し一覧と照合）
-**前回更新**: 2026-11-03（v2.34.1〜v2.37.1 対応: コマンド数は 42 のまま変更なし。V3 専用の `/permissions`（v2.36.0）への参照を V3 専用コマンドの注記に追加。公式 Slash commands の `/permissions` の節（公式更新日 2026-10-30）と照合。ほかの節は 2026-10-20 版との照合のまま）
-**前々回更新**: 2026-10-25（v2.33.1・v2.34.0 対応: コマンド数は 42 のまま変更なし。`/model` に `edit`（v2.34.0）と V3 のモデルフォールバック（v2.33.0。公式 Slash commands の更新日 2026-10-24）を追記し、`/model ` の Tab 補完（v2.33.0）の出典を公式 Changelog に更新）
-**3 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: コマンド数は 42 のまま変更なし。`/model` に V1・V2 の `fallback` サブコマンドと公式のフォールバックの説明、`/knowledge` に V3 の既定有効と Classic・V2 の検索修正、`/fullscreen` に Copy on select、V3 の `/tangent` に `merge`（v2.27.1。公式 Slash commands・Tangent に掲載済み）を追記。V3 専用の `/autonomous`・`/sandbox`・`/memories` を除外注記に追加）
-**4 回前の更新**: 2026-10-04（v2.22.0 の `/fullscreen` を追加しコマンド数を 42 に更新。v2.23.0 の `/model` の推論設定と `/effort` のレガシー化、v2.24.0 の `/tools trust-all` の確認、v2.27.0 の V3 `todo_list` 廃止、v2.27.1 の `/model fallback`（CLI 内蔵 changelog のみ）を反映。V3 専用コマンド `/sessions`・`/config`・`/workflow` の案内を冒頭注記に追加）。2026-08-29（V3 専用 `/powers`（v2.20.1）を除外注記から案内し、安定版41コマンドの SSoT を維持。`/settings display` の Preserve scrollback（v2.20.0）を反映。前回 2026-08-16: `/voice` を追加しコマンド数を41に更新）
-**公式ページ最終更新**: 2026-11-16（`/copy` の節は 2026-11-16 版と照合。それ以外の節は 2026-10-20 版）
+**Page updated**: 2026-12-01（v3.4.0〜v3.8.0 対応: コマンド数を 42 → 53 に更新。公式 Slash commands（公式更新日 2026-11-24）に節があり本サイトになかった V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）の節を「V3 のみ」と導入版つきで追加し、冒頭の注記を改めた。`/compact` の指示（v3.6.0）、`/chat save` の V3 の zip、`/mcp` の組織のサインイン（v3.5.0）、`/theme` の引数（v3.7.1）、`/settings` の `output-details`・`features`・Notifications、`/fullscreen` の設定（`chat.startFullscreen` は公式に掲載済み）、Ctrl+S の公式どうしの記述の併記、`Ctrl+]` を追記）
+**前回更新**: 2026-11-17（v3.0.0〜v3.3.0 対応: コマンド数は 42 のまま変更なし。`/copy` に `/copy N`・`/copy last N`（v3.3.0）を追記し、V3 コマンドの注記を 3.0.0 の既定化に合わせて更新、`/diagram`（v3.2.0）の参照を追加。公式 Slash commands（公式更新日 2026-11-16）の見出し一覧と照合）
+**前々回更新**: 2026-11-03（v2.34.1〜v2.37.1 対応: コマンド数は 42 のまま変更なし。V3 専用の `/permissions`（v2.36.0）への参照を V3 専用コマンドの注記に追加。公式 Slash commands の `/permissions` の節（公式更新日 2026-10-30）と照合。ほかの節は 2026-10-20 版との照合のまま）
+**3 回前の更新**: 2026-10-25（v2.33.1・v2.34.0 対応: コマンド数は 42 のまま変更なし。`/model` に `edit`（v2.34.0）と V3 のモデルフォールバック（v2.33.0。公式 Slash commands の更新日 2026-10-24）を追記し、`/model ` の Tab 補完（v2.33.0）の出典を公式 Changelog に更新）
+**4 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: コマンド数は 42 のまま変更なし。`/model` に V1・V2 の `fallback` サブコマンドと公式のフォールバックの説明、`/knowledge` に V3 の既定有効と Classic・V2 の検索修正、`/fullscreen` に Copy on select、V3 の `/tangent` に `merge`（v2.27.1。公式 Slash commands・Tangent に掲載済み）を追記。V3 専用の `/autonomous`・`/sandbox`・`/memories` を除外注記に追加）
+**5 回前の更新**: 2026-10-04（v2.22.0 の `/fullscreen` を追加しコマンド数を 42 に更新。v2.23.0 の `/model` の推論設定と `/effort` のレガシー化、v2.24.0 の `/tools trust-all` の確認、v2.27.0 の V3 `todo_list` 廃止、v2.27.1 の `/model fallback`（CLI 内蔵 changelog のみ）を反映。V3 専用コマンド `/sessions`・`/config`・`/workflow` の案内を冒頭注記に追加）。2026-08-29（V3 専用 `/powers`（v2.20.1）を除外注記から案内し、安定版41コマンドの SSoT を維持。`/settings display` の Preserve scrollback（v2.20.0）を反映。前回 2026-08-16: `/voice` を追加しコマンド数を41に更新）
+**公式ページ最終更新**: 2026-11-24（V3 のコマンド 11 件の節・`/compact`・`/chat`・`/mcp`・`/theme`・`/settings`・`/fullscreen`・キーボードショートカットは 2026-11-24 版と照合。`/copy` は 2026-11-16 版、`/model` は 2026-10-24 版、それ以外の節は 2026-10-20 版との照合のまま）

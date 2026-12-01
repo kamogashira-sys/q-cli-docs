@@ -4,7 +4,7 @@
 
 **出典**: [CLI 2.x reference - Hooks](https://kiro.dev/docs/cli/2x-reference/#hooks)、[公式Changelog v1.29.0](https://kiro.dev/changelog/cli/1-29/)、CLI changelog v1.29.6
 
-> **⚠️ 本ページはCLI 2.x仕様を解説しています**。公式サイトはCLI 3.0（`.kiro/hooks/*.json`の独立ファイル形式、PascalCaseトリガー名）へ移行済みで、本ページの2.x仕様は[CLI 2.x reference](https://kiro.dev/docs/cli/2x-reference/#hooks)に要約が残るのみです。3.0の新仕様は本サイトでは未対応（今後の調査課題）。CLI 2.x系（v1.20.0〜v2.x、v3未移行環境）を使用中の方は本ページの内容がそのまま有効です。
+> **⚠️ 本ページはCLI 2.x仕様を解説しています**。公式サイトはCLI 3.0（`.kiro/hooks/*.json`の独立ファイル形式、PascalCaseトリガー名）へ移行済みで、本ページの2.x仕様は[CLI 2.x reference](https://kiro.dev/docs/cli/2x-reference/#hooks)に要約が残るのみです。3.0 の Hook のうち、`PreCompact`・`PostCompact`（v3.1.0）、`updatedInput`・`permissionDecision`・`PermissionRequest`（v3.4.0）、`SubagentStop`（v3.6.0）、`UserPromptSubmit` によるプロンプトの拒否（v3.7.0）は、末尾の節と [56](56_v33NewFeatures.md)・[57](57_v34NewFeatures.md) で扱います。ほかの 3.0 の仕様は本サイトでは未対応です（今後の調査課題）。CLI 2.x系（v1.20.0〜v2.x、v3未移行環境）を使用中の方は本ページの内容がそのまま有効です。
 
 ## 概要
 
@@ -18,7 +18,7 @@ Hooks の概念は **Amazon Q Developer CLI 時代から存在し**（本サイ�
 
 1. **5種類のフックポイント** — `agentSpawn` / `userPromptSubmit` / `preToolUse` / `postToolUse` / `stop`
 2. **JSON ベースの入出力** — STDIN（標準入力）で hook event を JSON 受信、STDOUT/STDERR（標準出力/標準エラー出力）で結果返却
-3. **Exit Code による制御** — `0` 成功 / `2` ブロック（PreToolUse のみ）/ その他 警告
+3. **Exit Code による制御** — `0` 成功 / `2` ブロック（CLI 2.x では PreToolUse のみ。V3 は末尾の節を参照）/ その他 警告
 4. **Tool Matching** — canonical 名（`fs_write`）と alias 名（`write`）の両対応
 5. **タイムアウトとキャッシュ** — `timeout_ms`（既定 30,000ms）、`cache_ttl_seconds`
 
@@ -45,13 +45,15 @@ Smart Hooks は、これらの要求を **エージェント設定ファイル�
 - [Hook Event（STDIN）](#hook-eventstdin)
 - [Hook Output（Exit Code）](#hook-outputexit-code)
 - [Tool Matching](#tool-matching)
-- [Hook Types（5種類）](#hook-types5種類)
+- [Hook Types（CLI 2.x の 5 種類）](#hook-typescli-2x-の-5-種類)
 - [MCP ツールでの例](#mcp-ツールでの例)
 - [タイムアウト](#タイムアウト)
 - [キャッシュ](#キャッシュ)
 - [ユースケース](#ユースケース)
 - [トラブルシューティング](#トラブルシューティング)
 - [v2.28.0・v2.29.0での進化](#v2280v2290での進化)
+- [v3.1.0 での進化](#v310-での進化precompactpostcompact)
+- [v3.4.0〜v3.8.0での進化](#v340v380での進化2026-11-162026-11-30リリース)
 - [関連リンク](#関連リンク)
 
 ---
@@ -162,6 +164,8 @@ Hook 実行時、Kiro CLI は **JSON 形式の Hook Event を STDIN 経由で渡
 
 **出典**: [CLI 2.x reference - Hook communication](https://kiro.dev/docs/cli/2x-reference/#hook-communication)
 
+> 本節の 2 つの表は **V2（CLI 2.x）** の終了コードの扱いです。V3 の `Stop`・`SubagentStop`・`UserPromptSubmit`・`PermissionRequest` の終了コードは異なります。末尾の「v3.4.0〜v3.8.0での進化」と公式 [Hook types](https://kiro.dev/docs/hooks/types/) を参照してください。
+
 Kiro CLI は Hook の **Exit Code** で動作を分岐します。
 
 | Exit Code | 適用フック | 動作 |
@@ -170,7 +174,7 @@ Kiro CLI は Hook の **Exit Code** で動作を分岐します。
 | `2` | **PreToolUse のみ** | **ツール実行をブロック**。STDERR が LLM に返される |
 | その他 | 全種 | フック失敗。STDERR が警告としてユーザーに表示される |
 
-### Exit Code の意味（フック種別ごと）
+### Exit Code の意味（フック種別ごと、V2）
 
 | フック | Exit 0 | Exit 2 | その他 |
 |------|-------|-------|------|
@@ -210,9 +214,11 @@ Kiro CLI は Hook の **Exit Code** で動作を分岐します。
 
 ---
 
-## Hook Types（5種類）
+## Hook Types（CLI 2.x の 5 種類）
 
 **出典**: [CLI 2.x reference - Available triggers](https://kiro.dev/docs/cli/2x-reference/#available-triggers)
+
+> 以下の 5 種類は CLI 2.x のトリガーです。V3（`.kiro/hooks/*.json` の独立ファイル形式）のトリガーは、末尾の「v3.4.0〜v3.8.0での進化」の一覧を参照してください。
 
 ### ライフサイクル全体像（どのタイミングでどの hook が動くか）
 
@@ -237,7 +243,7 @@ sequenceDiagram
 ```
 
 - ①は**セッション中1回だけ**、②〜⑤は**ターンのたび**に繰り返されます。
-- ツール実行を止められるのは **③ PreToolUse（exit code 2）だけ**です。詳細は各節を参照してください。
+- CLI 2.x でツール実行を止められるのは **③ PreToolUse（exit code 2）だけ**です。V3 では、`PermissionRequest`（終了コード 2 で拒否）や `UserPromptSubmit`（3.7 以降。プロンプトを拒否）なども判断できます（末尾の節）。詳細は各節を参照してください。
 
 ### 1. AgentSpawn
 
@@ -620,12 +626,156 @@ V3 では、Hook がツールのカテゴリ（shell、read、write、特定の 
 
 ## v3.1.0 での進化（`PreCompact`・`PostCompact`）
 
-CLI V3 のセッションで、会話の compaction の前後に動く 2 つのトリガーが加わりました（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-12。V3 の Hook 形式で、本ページが解説する CLI 2.x の Hook とは別系統です）。
+CLI V3 のセッションで、会話の compaction の前後に動く 2 つのトリガーが加わりました（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-30。V3 の Hook 形式で、本ページが解説する CLI 2.x の Hook とは別系統です）。
 
 - **`PreCompact`**: 手動（`/compact`）、自動、コンテキストの溢れからの回復、別のモデルへの引き継ぎの compaction の前に動く。終了コード 0 は compaction を続け、標準出力（3,000 文字まで）をエージェントのコンテキストに加える。終了コード 2 は compaction を取り消し、会話はそのまま残る
 - **`PostCompact`**: 要約が古い履歴に置き換わったあとに動く。標準入力の JSON に `summary`（3,000 文字まで）と `summary_path`（要約全体のファイル）が入る。compaction を取り消せず、要約も変えられず、マッチャーを取らない
 
 詳細は [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) を参照してください。
+
+## v3.4.0〜v3.8.0での進化（2026-11-16〜2026-11-30リリース）
+
+CLI V3 のセッションで、Hook でできることが次のとおり増えました（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-30。公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)）。上の「Exit Code による制御」は CLI 2.x の説明で、V3 の終了コードの扱いはトリガーごとに次のとおりです。v3.8.0 には Hook の変更はありません（内蔵 changelog の 3 項目に該当なし）。
+
+### V3 で使えるトリガーの一覧
+
+公式 Hook types の表のうち CLI の列に記載があるものです。File・Task 系の導入版は、公式 Changelog 3-1〜3-7 に追加の記載がなく、未確認です。
+
+| トリガー | CLI での対応 | 備考 |
+|---------|-------------|------|
+| Prompt Submit（`UserPromptSubmit`） | ✓ | 3.7 以降、プロンプトを拒否できる |
+| Agent Stop（`Stop`） | ✓ | 終了コード 1 などで次のターンを始められる |
+| Subagent Stop（`SubagentStop`） | V3 | v3.6.0 |
+| Session Start | V3 | |
+| Agent Spawn（`agentSpawn`） | 2.x / V3 の別名 | |
+| Session End（`SessionEnd`） | V3 | 出力はエージェントに渡らず、保存もされない |
+| Pre Compaction（`PreCompact`） | V3（3.1.0 以降） | 上の「v3.1.0 での進化」 |
+| Post Compaction（`PostCompact`） | V3（3.1.0 以降） | 同上 |
+| Pre Tool Use（`PreToolUse`） | ✓ | 3.4.0 から構造化された判断と `updatedInput` |
+| Permission Request（`PermissionRequest`） | V3（3.4.0 以降） | v3.4.0 |
+| Post Tool Use（`PostToolUse`） | ✓ | |
+| File Create・File Save・File Delete | V3 | 導入版は未確認 |
+| Pre Task Execution・Post Task Execution | V3 | 導入版は未確認 |
+| Manual | V3 で一覧に表示 | |
+
+各トリガーの詳細は公式 Hook types の該当節を参照してください。
+
+### `PreToolUse` の構造化された判断（`permissionDecision`・`updatedInput`、v3.4.0）
+
+3.4.0 以降、終了コード 0 の V3 の Hook は、標準出力に JSON の判断を書けます。3.4.0 より前は、終了コードだけが CLI の Hook の判断でした。
+
+```json
+{
+  "hookSpecificOutput": {
+    "permissionDecision": "allow",
+    "permissionDecisionReason": "Reads stay inside docs/",
+    "updatedInput": {
+      "path": "/current/working/directory/docs/README.md"
+    }
+  }
+}
+```
+
+- `permissionDecision` は `allow`・`ask`・`deny`。`allow` は、その 1 回の呼び出しが出すはずの権限プロンプトを省き、`ask` はプロンプトを保ち、`deny` は呼び出しを止めて `permissionDecisionReason` をエージェントに返す
+- `updatedInput` は `tool_input` オブジェクト全体を置き換える。マージされず、あとの `PreToolUse` Hook は置き換え後の入力を受け取る
+- 複数の Hook が動くとき、どの Hook の `deny`（または終了コード 2）も `allow` に優先し、`ask` も `allow` に優先する。書き換えは、先行する Hook の `allow` を取り消す（その Hook か後続の Hook が新しい入力を許可した場合を除く）
+- `allow` が対象にするのは、本来プロンプトが出る権限だけで、その 1 回の呼び出しだけに効く。ポリシーの `deny`、保護されたパスや組織のプロンプトは越えられず、ルールとしても保存されない
+- オブジェクトでない `updatedInput` や形が合わない置き換えは、呼び出しを拒否する。プレーンテキスト、空の標準出力、不正な JSON、`hookSpecificOutput` が null かオブジェクトでないもの、未知の `permissionDecision` の値は、判断とみなされず、終了コードだけが適用される
+- 確認方法は、マッチャー `^read_file$` の `PreToolUse` Hook に上の JSON を出力させ、V3 のセッションで別のファイルの読み取りを頼む。ツール呼び出しに置き換え後のパスが表示される（公式の手順。実機では未確認）
+
+### `PermissionRequest`（v3.4.0）
+
+Kiro が権限のポリシーを評価したあと、ツール呼び出しが利用者に尋ねる直前に動きます。コマンドのアクションだけが動き、`matcher` は `PreToolUse` と同じです。ポリシーがすでに許可・拒否した呼び出しや、`PreToolUse` Hook が許可した呼び出しでは動きません。標準入力は次の形です。`tool_input` は、`PreToolUse` の書き換え後の実効の入力です。
+
+```json
+{
+  "hook_event_name": "PermissionRequest",
+  "cwd": "/current/working/directory",
+  "session_id": "abc123-def456-789",
+  "tool_name": "read_file",
+  "tool_input": {
+    "path": "/home/user/notes/todo.md"
+  },
+  "permission": {
+    "capability": "fs_read",
+    "paths": ["/home/user/notes/todo.md"]
+  }
+}
+```
+
+標準出力に次のどちらかを書いて答えます。
+
+```json
+{"hookSpecificOutput": {"decision": {"behavior": "allow"}}}
+```
+
+```json
+{"hookSpecificOutput": {"decision": {"behavior": "deny", "message": "Reads outside the workspace need a person."}}}
+```
+
+- 終了コード 0 と `allow`: プロンプトなしで実行する。0 と `deny`: 呼び出しを止め、`message` をエージェントに返す。2: 拒否。0 で有効な判断がないとき、またはそれ以外の終了コード: Kiro がプロンプトをそのまま出す
+- `decision.behavior` は `allow` と `deny` だけを受け付ける。`PreToolUse` の `permissionDecision` は判断とみなされず、プロンプトが保たれる
+- どの Hook の `deny`（または終了コード 2）も `allow` に優先する。答えはその 1 回の呼び出しにだけ適用され、ルールとして保存されない
+- ポリシーの `deny` は越えられない。入力も変えられない。保護されたパス、組織、管理のプロンプトや、人が答える必要のあるプロンプトにも答えられない
+
+### `Stop` の継続の判断（V3）
+
+`Stop` Hook は、エージェントがターンを終えて応答し終えたときに動きます。標準入力は `hook_event_name`・`cwd`・`session_id` です。
+
+- 終了コード 0 で継続の判断がない: 応答は終わったまま
+- 終了コード 0 で `decision: "block"`: 渡された理由で、Kiro が次のエージェントのターンを始める
+- 終了コード 1: Kiro が次のターンを始める。理由は標準エラー、空なら標準出力
+- 終了コード 2 とそのほか: 応答は終わったまま（このトリガーでは参考情報だけ）
+
+```json
+{"decision": "block", "reason": "You haven't run the tests yet."}
+```
+
+```json
+{"hookSpecificOutput": {"decision": "block", "reason": "You haven't run the tests yet."}}
+```
+
+`reason` は省略できます。両方の形に判断があるときは `hookSpecificOutput.decision` が優先されます。`"block"` という名前は互換性のために残っており、`Stop` では「作業を続ける」ことを求めます。`Stop` はマッチャーを取りません。継続の判断が入った版は公式 Changelog 3-1〜3-7 に記載がなく、**導入版は公式に記載がありません**（v3.7.0 は、`hookSpecificOutput` と一緒にブロックの判断を出す `Stop`・`SubagentStop` Hook が作業を続けさせるように修正したとだけ書いています）。
+
+### `SubagentStop`（v3.6.0）
+
+派遣したサブエージェントが 1 ターンを終えたあと、結果が親に戻る前に動きます（タイムアウト・失敗・キャンセルのときは動きません）。`matcher` はエージェント名に一致する正規表現です。標準入力は次の形です。
+
+```json
+{
+  "hook_event_name": "SubagentStop",
+  "cwd": "/current/working/directory",
+  "session_id": "abc123-def456-789",
+  "agent_id": "subagent-run-id",
+  "agent_name": "code-reviewer",
+  "last_assistant_message": "The subagent's final reply."
+}
+```
+
+終了コード 1 で指示を標準エラーに書くか、終了コード 0 で `{"decision": "block", "reason": "Check the test failure before returning."}`（または `hookSpecificOutput` 内の同じ形）を標準出力に書くと、サブエージェントにもう 1 ターン、その指示だけで作業させます。終了コード 2 とそのほかの終了コードは、このトリガーでは参考情報だけです。
+
+### 長い出力の保存（v3.6.0）
+
+V3 では、Hook の出力が 3,000 文字を超えると、Kiro が全文をファイルに保存し、エージェントには先頭部分とそのパスを渡します。v3.7.0 で、失敗した Hook・`Stop` Hook・`SubagentStop` Hook の長い出力も全文保存されるようになりました。
+
+### `UserPromptSubmit` によるプロンプトの拒否（v3.7.0）
+
+標準入力は `hook_event_name`・`cwd`・`session_id`・`prompt` です。
+
+- 終了コード 0 で判断がない: 標準出力がエージェントのコンテキストに加わる
+- 終了コード 0 で `block` の判断: プロンプトはモデルに届く前に拒否される。次のどちらの形でもよい
+- 終了コード 2: 拒否され、標準エラーが Hook の出力に出る
+- ほかの終了コード: プロンプトは送られ、Hook の出力はエージェントのコンテキストに加わらない
+
+```json
+{"decision": "block", "reason": "Ask for the deployment target first."}
+```
+
+```json
+{"hookSpecificOutput": {"decision": "block", "reason": "Ask for the deployment target first."}}
+```
+
+詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。
 
 ## 関連リンク
 
@@ -660,6 +810,7 @@ CLI V3 のセッションで、会話の compaction の前後に動く 2 つの�
 
 ### 公式情報源
 
+- [Hook types](https://kiro.dev/docs/hooks/types/)（Page updated: 2026-11-30。V3 の Hook の現行仕様。末尾の「v3.1.0 での進化」「v3.4.0〜v3.8.0での進化」の出典）
 - [CLI 2.x reference - Hooks](https://kiro.dev/docs/cli/2x-reference/#hooks)（公式ページ最終更新: 2026-08-04。本ページが解説するCLI 2.x仕様の要約が残る唯一の公式ページ）
 - [Agent Configuration Reference - hooks field](https://kiro.dev/docs/custom-agents/configuration-reference#hooks-field)（CLI 3.0 / IDE 1.0向けの現行仕様。参考として掲載）
 - [Agent Configuration Reference - tools field](https://kiro.dev/docs/custom-agents/configuration-reference#tools-field)（同上）
@@ -667,5 +818,5 @@ CLI V3 のセッションで、会話の compaction の前後に動く 2 つの�
 
 ---
 
-**Page updated**: 2026-10-21（v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
-**公式ページ最終更新**: 2026-04-13
+**Page updated**: 2026-12-01（v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
+**公式ページ最終更新**: 2026-04-13（本ページが解説する CLI 2.x の出典の日付。末尾の V3 の節の出典 Hook types は 2026-11-30、CLI 2.x reference は 2026-08-04）

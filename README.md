@@ -9,7 +9,7 @@
 
 1. **[📖 猫でもわかるKiro CLI アップデート情報](kiro-docs/README.md)** ← ⭐まずここから！
 2. **[💻 公式インストール手順](kiro-docs/03_deployment/03_official-installation.md)** - macOS / Windows 11 / Linux 別のインストール方法
-3. **[📚 機能詳細ガイド](kiro-docs/01_features/README.md)** - 56機能をカテゴリ別に解説
+3. **[📚 機能詳細ガイド](kiro-docs/01_features/README.md)** - 57機能をカテゴリ別に解説
 4. **[🔍 リファレンス](kiro-docs/04_reference/README.md)** - Settings / Slashコマンド / CLIコマンド / Built-in Tools の辞書
 5. **[📋 変更履歴](kiro-docs/02_update/01_changelog.md)** - 全バージョンの詳細な変更内容
 
@@ -68,7 +68,7 @@ Amazon Q Developer CLIは、**[Kiro CLI](https://kiro.dev/cli/)** として生�
 ```
 kiro-docs/
 ├── 00_information/   # 基本情報・公式サイト情報
-├── 01_features/      # 機能詳細ガイド（v3.3.0対応）
+├── 01_features/      # 機能詳細ガイド（v3.8.0対応）
 ├── 02_update/        # アップデート情報
 ├── 03_deployment/    # デプロイメント・環境構築
 ├── 04_reference/     # リファレンス（Settings/Slash/CLI/Tools）
@@ -78,7 +78,7 @@ kiro-docs/
 ```
 
 **主要ドキュメント**:
-- **[機能詳細ガイド](kiro-docs/01_features/README.md)** - 56機能の詳細解説
+- **[機能詳細ガイド](kiro-docs/01_features/README.md)** - 57機能の詳細解説
 - **[アップデート情報](kiro-docs/02_update/README.md)** - バージョン履歴
 - **[環境構築ガイド](kiro-docs/03_deployment/README.md)** - デプロイメント手順
 
@@ -298,9 +298,9 @@ Q CLIのセキュリティとプライバシーについて理解することは
 #### エンタープライズ採用への障壁
 
 1. **~~Windows未対応~~（v2.0.0で対応済み）** - Kiro CLI v2.0.0でWindows 11ネイティブ対応
-2. **リモートMCP + OAuth未完成** - エンタープライズツールとの統合困難
+2. **~~リモートMCP + OAuth未完成~~（対応済み）** - MCP の OAuth は v2.11.0・v2.12.0 で対応し、v3.5.0 で組織の ID プロバイダーでの 1 回のサインインを共有する組織サインイン（`kiro-cli mcp idp`）が加わった（→ [変更履歴](kiro-docs/02_update/01_changelog.md)、[32. MCP OAuth Management](kiro-docs/01_features/32_MCPOAuthManagement.md)）
 3. **ADC未対応** - エンタープライズネットワーク環境での制限
-4. **管理機能の不足** - 使用状況の可視化、管理者ダッシュボード
+4. **~~管理機能の不足~~（公式ドキュメントに管理者向けのページあり）** - 公式に、管理者向けの使用状況ダッシュボード（[Viewing Kiro usage on the dashboard](https://kiro.dev/docs/enterprise/monitor-and-track/dashboard/)）と、MCP・Web ツール・サインイン・権限などの Governance のページがある（導入規模の判断は各ページの対象プランを参照。本サイトでは個別の再検証は行っていない）
 
 **詳細**: [エンタープライズ展開ガイド](docs/01_for-users/05_deployment/01_enterprise-deployment.md)、[セキュリティチェックリスト](docs/01_for-users/05_deployment/03_security-checklist.md)
 
@@ -337,6 +337,7 @@ Q CLIのセキュリティとプライバシーについて理解することは
 
 | 日付 | 内容 |
 |------|------|
+| 2026-12-01 | v3.4.0、v3.5.0、v3.6.0、v3.6.1、v3.6.2、v3.7.0、v3.7.1、v3.8.0対応（Hook の `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit`、MCP の組織サインイン、VPC のクラウドセッション、MCP サーバーのスキル。v3.8.0 は公式 Changelog 未掲載） |
 | 2026-11-17 | v3.0.0、v3.1.0、v3.2.0、v3.2.1、v3.3.0対応（V3 が対話型の既定、Classic・デスクトップアプリ・オートコンプリートの廃止） |
 | 2026-11-03 | v2.34.1、v2.34.2、v2.35.0、v2.35.1、v2.35.2、v2.36.0、v2.37.0、v2.37.1対応（前回までの反映で漏れていた v2.19.2、v2.20.2 を履歴に追加） |
 | 2026-10-25 | v2.33.1、v2.34.0対応（v2.33.0 の出典を公式 Changelog に更新） |

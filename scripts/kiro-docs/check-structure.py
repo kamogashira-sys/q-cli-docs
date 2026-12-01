@@ -15,6 +15,8 @@
        当該文書へのリンク（../01_features/NN_*.md）を含むか、リンク先が実在するか
     6. 更新履歴先頭行: 02_update/README.md「主要なアップデート」表の先頭データ行の
        **vX.Y.Z** == changelog 最新版（完全一致。表は新しい順のため先頭＝最新）
+    7. 更新履歴の版集合: changelog の全 `### vX.Y.Z`（major >= 2）が 02_update/README.md「主要なアップデート」表に
+       `| **vX.Y.Z** |` 行として存在するか（先頭行だけでなく全版。v1.x は既存の未掲載があるため対象外）
 """
 import os
 import re
@@ -46,6 +48,14 @@ CROSS_REF = {
 # リンクが必要な 01_features 配下のファイル名。新バージョンで機能文書を追加したら
 # ここにも対応を追加すること。
 CHANGELOG_FEATURE_LINKS = {
+    "v3.8.0": ["57_v34NewFeatures.md"],
+    "v3.7.1": ["57_v34NewFeatures.md"],
+    "v3.7.0": ["57_v34NewFeatures.md"],
+    "v3.6.2": ["57_v34NewFeatures.md"],
+    "v3.6.1": ["57_v34NewFeatures.md"],
+    "v3.6.0": ["57_v34NewFeatures.md"],
+    "v3.5.0": ["57_v34NewFeatures.md"],
+    "v3.4.0": ["57_v34NewFeatures.md"],
     "v3.3.0": ["56_v33NewFeatures.md"],
     "v3.2.1": ["56_v33NewFeatures.md"],
     "v3.2.0": ["56_v33NewFeatures.md"],
@@ -174,6 +184,28 @@ def update_readme_first_version():
     return None
 
 
+def update_readme_versions():
+    """02_update/README.md の表の `| **vX.Y.Z** |` 行の版集合を返す。"""
+    row_re = re.compile(r'^\| \*\*(v[0-9]+\.[0-9]+\.[0-9]+)\*\* \|')
+    vers = set()
+    with open(UPDATE_README, encoding="utf-8") as f:
+        for line in f:
+            m = row_re.match(line)
+            if m:
+                vers.add(m.group(1))
+    return vers
+
+
+def changelog_versions():
+    vers = []
+    with open(CHANGELOG, encoding="utf-8") as f:
+        for line in f:
+            m = CL_HEAD_RE.match(line)
+            if m:
+                vers.append(m.group(1))
+    return vers
+
+
 def feature_numbers():
     nums = []
     for p in glob.glob(os.path.join(FEATURES_DIR, "[0-9][0-9]_*.md")):
@@ -273,6 +305,16 @@ def main():
         errors += 1
     elif first_ver != latest:
         print(f"❌ 更新履歴表の先頭行（{first_ver}）が changelog 最新版（{latest}）と不一致")
+        errors += 1
+
+    # 7. 更新履歴の版集合
+    print("🔍 7. 更新履歴の版集合（changelog の全版（major >= 2）が 02_update/README 表にある）を検証中...")
+    in_table = update_readme_versions()
+    targets = [v for v in changelog_versions() if int(v[1:].split(".")[0]) >= 2]
+    missing_rows = [v for v in targets if v not in in_table]
+    print(f"   changelog の対象版 = {len(targets)} 版 / README 表の版 = {len(in_table)} 版")
+    if missing_rows:
+        print(f"❌ {UPDATE_README} の表に行がない版: {', '.join(missing_rows)}")
         errors += 1
 
     print("")

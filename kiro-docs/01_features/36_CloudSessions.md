@@ -12,7 +12,7 @@ Kiro CLI **v2.17.0**（2026-08-11）で、マネージドクラウドサンド�
 
 **対応バージョン**: セッションの作成・アタッチは **Kiro CLI v2.17.0 以降**が必須。「Open with Kiro CLI」操作自体は **v2.16.2 以降**で先行対応済みです。
 
-**出典**: [Cloud sessions - Kiro CLI Documentation](https://kiro.dev/docs/cloud-sessions/)（公式ページの現在の Page updated: 2026-10-20。本ページの既存の節は Page updated 2026-08-14 の版に基づき、「非対話実行でのクラウドセッション（V3）」の節は 2026-10-20 の版に基づきます）、[公式Changelog v2.17](https://kiro.dev/changelog/cli/2-17/)、[公式Changelog v2.18](https://kiro.dev/changelog/cli/2-18/)
+**出典**: [Cloud sessions - Kiro CLI Documentation](https://kiro.dev/docs/cloud-sessions/)（公式ページの現在の Page updated: 2026-11-20。本ページの既存の節は Page updated 2026-08-14 の版に基づき、「非対話実行でのクラウドセッション（V3）」の節は 2026-10-20 の版に基づきます。v3.4.0・v3.5.0 の節と前提条件のリージョンの記述は 2026-11-20 の版と照合しました）、[公式Changelog v2.17](https://kiro.dev/changelog/cli/2-17/)、[公式Changelog v2.18](https://kiro.dev/changelog/cli/2-18/)
 
 ---
 
@@ -70,7 +70,7 @@ Kiro CLI **v2.18.0**（2026-08-12）で、Cloud Sessions は**既定で opt-in�
 
 - 有料 Kiro サブスクリプション（**Pro 以上**）
 - リポジトリを使った作業を行う場合は **GitHub または GitLab** への接続
-- プレビュー期間中は **`us-east-1`** リージョン限定
+- クラウドセッションは、Kiro プロファイルの AWS リージョンで動く。**US East（N. Virginia）（`us-east-1`）** または **Europe（Frankfurt）（`eu-central-1`）**。Frankfurt のプロファイルは Kiro CLI v3.4.0 以降が必要（公式 [Cloud sessions](https://kiro.dev/docs/cloud-sessions/)、Page updated: 2026-11-20。v2.18.0 当時の「プレビュー期間中は `us-east-1` 限定」は、現行の公式に記載がない。「プレビュー」の表記が現行ページに残るかは未確認）
 
 ---
 
@@ -134,7 +134,7 @@ kiro-cli --cloud
 
 ### 非対話実行でのクラウドセッション（V3）
 
-公式 [Cloud sessions](https://kiro.dev/docs/cloud-sessions/)（Page updated: 2026-10-20）と公式 [Headless mode の Cloud sessions in V3](https://kiro.dev/docs/cli/headless/#cloud-sessions-in-v3)（Page updated: 2026-10-20）は、V3 の非対話実行について次のように説明しています。
+公式 [Cloud sessions](https://kiro.dev/docs/cloud-sessions/)（本節の記述を確認したときの Page updated は 2026-10-20、現在は 2026-11-20）と公式 [Headless mode の Cloud sessions in V3](https://kiro.dev/docs/cli/headless/#cloud-sessions-in-v3)（Page updated: 2026-10-20）は、V3 の非対話実行について次のように説明しています。
 
 - `--cloud` を付けると、V3 の非対話タスクをクラウドセッションで実行する。`--repo` で 1 つ以上のリポジトリから始められる（複数はカンマ区切り）
 - 指示は引数でもパイプ（stdin）でも渡せる。パイプで渡した指示は両方のフラグで使える
@@ -156,6 +156,15 @@ kiro-cli chat --delete-session <SESSION_ID>
 
 詳細は [42. v2.23 新機能](42_v223NewFeatures.md) を参照してください。
 
+## v3.4.0・v3.5.0での進化
+
+| 版 | 変更 |
+|----|------|
+| v3.4.0（2026-11-16） | Europe（Frankfurt）の Kiro プロファイルが、クラウドセッションを作成して接続できる（公式 [Cloud sessions](https://kiro.dev/docs/cloud-sessions/)、Page updated: 2026-11-20）。`--cloud --resume` は `--no-interactive` でも最新のクラウドセッションを続け、ないときは終了コード 1 で終わる。クラウドセッションが実行できないコマンド（例: `/permissions`・`/chat save`）を `/` メニュー・Tab 補完・`/help` から外す。`--no-interactive --cloud` がローカルの `mcp.json` の使われないサーバーの数を伝え、クラウドの `/knowledge add`・`/knowledge update` が、索引するパスがサンドボックスの中だと伝える |
+| v3.5.0（2026-11-17） | 組織が、クラウドセッションを Amazon VPC のプライベートなリソースに接続できる。管理者が Kiro コンソールで接続を作り、Controls でプロファイルの既定にして publish する。Enterprise プランの IAM Identity Center プロファイル、`us-east-1` が対象（公式 [VPC の接続](https://kiro.dev/docs/cloud-sessions/vpc/)、Page updated: 2026-11-20。「プレビュー」は公式 [Changelog v3.5](https://kiro.dev/changelog/cli/3-5/) の本文の表現）。接続したセッションは、`kiro-cli --cloud` で入力欄の下の行と `/session-id` に接続名・VPC ID・リージョンを示し、プレーンテキストの `--no-interactive --cloud` は stderr に `[cloud] vpc <name> · <vpc-id> · <region>` を出す |
+
+公式 Cloud sessions は、`/spec`・`/rewind`・`!command` がローカルのマシンを指し、`/upgrade-agent`・`/permissions`・`/sandbox` などがクラウドセッションで使えないと説明しています。詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。
+
 ---
 
 ## 関連リンク
@@ -173,11 +182,11 @@ kiro-cli chat --delete-session <SESSION_ID>
 
 ### 公式情報源
 
-- [Cloud sessions - Kiro CLI Documentation](https://kiro.dev/docs/cloud-sessions/)（公式ページの現在の Page updated: 2026-10-20）
+- [Cloud sessions - Kiro CLI Documentation](https://kiro.dev/docs/cloud-sessions/)（公式ページの現在の Page updated: 2026-11-20）
 - [公式Changelog v2.17](https://kiro.dev/changelog/cli/2-17/)
 - [公式Changelog v2.18](https://kiro.dev/changelog/cli/2-18/)
 
 ---
 
-**Page updated**: 2026-10-25（v2.33.0 の出典を公式 Changelog に更新）／ 2026-10-21（v2.31.0〜v2.33.0 のクラウドセッションの `/code`・非対話実行の `--cloud`／`--repo` を追記。2026-10-04 に v2.23.0〜v2.27.0 のリポジトリ接続前の開始・Windows のフラグ・`--resume-id`／`--resume` の挙動を追記）  
+**Page updated**: 2026-12-01（v3.4.0・v3.5.0 の進化を追記。前提条件のリージョンの記述を現行の公式に合わせた）／ 2026-10-25（v2.33.0 の出典を公式 Changelog に更新）／ 2026-10-21（v2.31.0〜v2.33.0 のクラウドセッションの `/code`・非対話実行の `--cloud`／`--repo` を追記。2026-10-04 に v2.23.0〜v2.27.0 のリポジトリ接続前の開始・Windows のフラグ・`--resume-id`／`--resume` の挙動を追記）  
 **前回更新**: 2026-08-16（本サイト初版）

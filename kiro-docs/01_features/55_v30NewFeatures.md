@@ -35,7 +35,7 @@ Kiro CLI **v3.0.0**（2026-11-03）は、**V3 を、動作する環境の対話�
 4. 保存済みの `chat.agentEngine` 設定
 5. 上の表の既定
 
-`--v2` と `--v3` は同時に指定できず、`--agent-engine`・root の旧 UI フラグとも組み合わせられません。保存する場合は、グローバル設定の `chat.agentEngine` に `v3` または `v2` を保存します（ワークスペースでは上書きできません）。
+`--v2` と `--v3` は同時に指定できず、`--agent-engine`・`--legacy-ui`（別名 `--classic`）とも組み合わせられません。保存する場合は、グローバル設定の `chat.agentEngine` に `v3` または `v2` を保存します（ワークスペースでは上書きできません）。
 
 ```bash
 # この 1 回だけ V3／V2 で起動
@@ -95,7 +95,7 @@ glibc が V3 に必要な版より古い Linux では、ハーネスを指定し
 
 Classic（V1）の対話型の体験は、どちらのハーネスでも動かなくなりました。Classic を選ぶ次のいずれかが残っていると、**Kiro CLI 3.0 のメッセージが表示され、2 つの選択肢**が出ます（公式 [If a launch still selects Classic](https://kiro.dev/docs/cli/agent-harness/#if-a-launch-still-selects-classic)）。
 
-- `--classic` または root の旧 UI フラグ
+- `--legacy-ui`（別名 `--classic`）
 - `--agent-engine v1`
 - 環境変数 `KIRO_CHAT_UI`
 - `chat.ui` 設定
@@ -103,7 +103,7 @@ Classic（V1）の対話型の体験は、どちらのハーネスでも動か�
 
 選択肢は、**Continue with V3**（`chat.agentEngine` を保存し、ターミナル UI で再実行する）と **Exit**（ハーネスを変えず、起動を終える）です。V3 が動かない環境では、ボタンが **Switch to the terminal UI and launch** になり、`chat.agentEngine` を `v2` に保存します。保存済みの `v2` または `v3` の値は、シェルのエイリアスに残った Classic のフラグより優先されるため、一度 **Continue with V3** を選べばエイリアスは動き続けます。ヘッドレスの実行が Classic を選んでいるときは、ヘッドレスの既定へ移され、通知が出ます。
 
-実機 `kiro-cli 3.3.0` の `kiro-cli chat --help` は、`--agent-engine` の説明で「Classic (v1) no longer runs」と述べ、`v1` と Classic の UI の選択（root の旧 UI フラグ、`KIRO_CHAT_UI` など）を、V1 は動かないものとして扱います。root の旧 UI フラグ（別名 `--classic`）自体は、`kiro-cli --help` に「Launch chat in legacy UI mode」、`kiro-cli chat --help` に「Use the legacy harness」の説明で残っています。
+実機 `kiro-cli 3.3.0` の `kiro-cli chat --help` は、`--agent-engine` の説明で「Classic (v1) no longer runs」と述べ、`v1` と Classic の UI の選択（`--legacy-ui`（別名 `--classic`）、`KIRO_CHAT_UI` など）を、V1 は動かないものとして扱います。`--legacy-ui`（別名 `--classic`）自体は、実機 3.3.0 の `kiro-cli --help` に「Launch chat in legacy UI mode」、`kiro-cli chat --help` に「Use the legacy harness」の説明で残っていました。実機 3.8.0 では、ルートの `kiro-cli --help` に「Launch chat in legacy UI mode [aliases: --classic]」、`kiro-cli chat --help` に「Show the Classic upgrade prompt (Classic no longer runs)」とあり、このフラグは Classic の移行画面を出すだけです（→ [03_cli-commands.md](../04_reference/03_cli-commands.md)）。
 
 ## デスクトップアプリとオートコンプリートの廃止（Breaking changes）
 
@@ -160,7 +160,7 @@ Changelog の本文は、V2 にない V3 の機能を次のように紹介して
 | Hook の形式・トリガー名 | camelCase のオブジェクト（`agentSpawn`） | PascalCase の配列（`SessionStart`） |
 | 永続的な信頼の設定 | ツール単位の `toolsSettings` | capability ベースの `permissions.yaml` |
 | サブエージェントのツール呼び出し | サブエージェント自身の承認済みツールが、親が許可しなくてもプロンプトなしで動いた | 親のセッションのポリシーも許可するときだけプロンプトなしで動く。ヘッドレスでは拒否される |
-| Classic インターフェース | `--classic`・root の旧 UI フラグで非 TUI | 起動すると V3 を提案される |
+| Classic インターフェース | `--legacy-ui`（別名 `--classic`）で非 TUI | 起動すると V3 を提案される |
 | デスクトップアプリ・インラインのオートコンプリート | デスクトップアプリ | スタンドアロンの `kiro-cli` |
 | デスクトップアプリのコマンド | `autocomplete`・`inline`・`translate`・`theme`・`dashboard`・`doctor` | `autocomplete`・`inline`・`translate`・`theme`・`dashboard` は使えない。`doctor` は `diagnostic` か `issue` を案内 |
 | 「Vibe」の概念 | （CLI にはない） | 「Default」モードが標準の名前 |
@@ -201,5 +201,5 @@ Changelog の本文は、V2 にない V3 の機能を次のように紹介して
 - [Migrate an ACP client to CLI V3](https://kiro.dev/docs/cli/v3/acp-migration/)
 - `kiro-cli --help` / `kiro-cli chat --help` / `kiro-cli doctor`（実機 3.3.0）
 
-**最終更新**: 2026-11-17
+**最終更新**: 2026-12-01（`--legacy-ui`（別名 `--classic`）の表記を実機 3.8.0 に合わせた）
 **対象バージョン**: Kiro CLI v3.0.0（v3.3.0 時点の公式ドキュメントと実機で確認）

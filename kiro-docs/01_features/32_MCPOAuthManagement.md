@@ -86,6 +86,35 @@ MCP サーバーごとの OAuth 設定（`~/.kiro/settings/mcp.json` のサー�
 
 公式 [MCP Registry の OAuth for remote registry servers](https://kiro.dev/docs/mcp/registry/#oauth-for-remote-registry-servers)（公式更新日 2026-10-20）は、Kiro CLI V3 が、組織のレジストリが提供するリモートサーバーの `oauth` と `oauthScopes` の設定を使うこと、一致するレジストリの上書きでローカル用にこれらの値を置き換えられること、これらのフィールドは `mcp.json` のリモートサーバーと同じ形式であることを説明しています。公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/)（公式更新日 2026-10-07）は、認可サーバーの `issuer` が RFC 8414 に従って完全に一致する必要があること（「OAuth issuer mismatch」）を説明していますが、v2.29.1 の修正との対応関係は記載がなく**未確認**です。認可 URL の表示（v2.29.0）と OAuth リンクの消去（v2.32.0）に対応する記述も、公式の MCP configuration・MCP Registry・Slash commands には確認できず、**未確認**です。詳細は [48. v2.29 新機能](48_v229NewFeatures.md)・[51. v2.32 新機能](51_v232NewFeatures.md) を参照してください。
 
+## v3.4.0〜v3.7.1での進化
+
+### v3.5.0（2026-11-17リリース）: 組織サインイン
+
+V3 のセッションで、組織の ID プロバイダーでの 1 回のサインインを、組織サインインを使うよう設定した HTTP の MCP サーバーすべてで共有できます。V2 は `identityProvider` と `oauth.mode` を無視します（公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/#organization-sign-in)、Page updated: 2026-11-27）。
+
+```bash
+kiro-cli mcp idp setup --issuer <URL> --client-id <ID> [--name <NAME>] [--authorization-endpoint <URL>] [--token-endpoint <URL>] [--force]
+kiro-cli mcp idp show
+kiro-cli mcp idp remove
+```
+
+- `mcp.json` のトップレベルの `identityProvider`（issuer の URL とクライアント ID）と、サーバーごとの `oauth.mode`（`browser`・`enterprise`・`auto`）で設定する。`enterprise` は組織のサインインだけを使い、`identityProvider` が未設定の間は失敗する。`auto` は、サーバーが対応するときは組織のサインイン、対応しないときはブラウザのサインインを使う。既定は `browser`
+- `identityProvider` は、ユーザーレベルの `~/.kiro/settings/mcp.json` からだけ読まれ、ワークスペースの `mcp.json` にある写しは無視される
+- `/mcp` の **Organization sign-in** の行で 1 回サインインする。サインイン後、行は `<name> · Signed in`、各サーバーは `Connected · via <name>` と表示される
+- `kiro-cli mcp add --url ... --oauth-mode <browser|enterprise|auto>` と、所有者が Kiro にクライアント ID を発行したサーバー向けの `--oauth-client-id <ID>` が使える（`oauth.mode`・`oauth.clientId` として保存される）。レジストリが管理するサーバーは、レジストリが OAuth の設定を供給するため `oauth.mode` を設定しない
+
+詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。
+
+### そのほかの OAuth の変更
+
+| 版 | 変更（出典: 公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)） |
+|----|---------------------------|
+| v3.4.0（2026-11-16） | エージェント設定の `oauth` 設定が保たれ、`oauth.oauthScopes`・`oauth.scopes` の入れ子のスコープと `timeoutMs` の接続タイムアウトが守られる |
+| v3.5.0（2026-11-17） | コンテナ型の MCP サーバーの接続、トークン更新の 307・308 リダイレクト、コールバックのパスの検証が修正された |
+| v3.6.0（2026-11-23） | リクエストの途中の追加の OAuth スコープの要求に再認可して再試行する。複数の端末からの同時のサインインを保つ |
+| v3.6.1（2026-11-25） | リダイレクトのパスとして `/oauth/callback` だけを許可する ID プロバイダーのサインインが直った（一部のサーバーは、もう一度のサインインが必要） |
+| v3.7.1（2026-11-27） | 別のセッションが先にトークンを更新しても、MCP サーバーのサインインが取り消されない |
+
 ## 関連リンク
 
 - [MCP OAuth 設定（公式リファレンス）](https://kiro.dev/docs/mcp/configuration/#oauth-configuration)
@@ -96,5 +125,5 @@ MCP サーバーごとの OAuth 設定（`~/.kiro/settings/mcp.json` のサー�
 
 ---
 
-**最終更新**: 2026-10-25  
-**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更を追記）
+**最終更新**: 2026-12-01  
+**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更と、v3.4.0〜v3.7.1 の組織サインイン・OAuth の変更を追記）

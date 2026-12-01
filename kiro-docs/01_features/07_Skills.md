@@ -161,6 +161,8 @@ v1.26.0以降、以下のディレクトリに配置されたSkillファイル�
 | `.kiro/skills/` | プロジェクト | プロジェクト固有のSkills |
 | `~/.kiro/skills/` | グローバル | 全プロジェクト共通のSkills |
 
+Kiro CLI 3.7.1 以降は、`.agents/skills/`（ワークスペース）と `~/.agents/skills/`（ホームディレクトリ）からも読み込みます（→ 末尾の「v3.7.0・v3.7.1での進化」）。
+
 ```bash
 # プロジェクト固有のSkillを配置するだけで自動的に利用可能
 mkdir -p .kiro/skills/my-skill
@@ -1101,6 +1103,23 @@ Kiroが対応する`SKILL.md`形式は、[Agent Skills標準（agentskills.io）
 
 > 💡 MCP統合には、通常**Powers**の方が適しています。ツールと組み込みガイダンスをバンドルし、作業内容に応じて自動起動するためです（公式Tip）。
 
+## v3.7.0・v3.7.1での進化
+
+### `.agents/skills/` からの読み込み（v3.7.1、2026-11-27リリース）
+
+Kiro CLI 3.7.1 以降は、ホームディレクトリの `~/.agents/skills/` と各ワークスペースの `.agents/skills/` からも、`.kiro/skills/` と並べてスキルを読み込みます。同じスコープで同名のスキルがあるときは `.kiro/skills/` のスキルが優先されます（公式 [Skills](https://kiro.dev/docs/skills/)、Page updated: 2026-11-30）。
+
+| ディレクトリ | スコープ |
+|-------------|---------|
+| `.kiro/skills/`・`.agents/skills/`（3.7.1 以降） | ワークスペース |
+| `~/.kiro/skills/`・`~/.agents/skills/`（3.7.1 以降） | グローバル |
+
+次の 3 点は、公式 [Changelog v3.7](https://kiro.dev/changelog/cli/3-7/) の Patches 節（v3.7.1）の記述で、Skills ページには記載がありません。信頼していないワークスペースでは、`.kiro/skills/` と同様に、`.agents/skills/` への書き込みの前に確認します。フロントマターの値が不正な YAML（例: `argument-hint: [pr] [base]`）のスキルも読み込まれます。Power の中のリンクが Power のフォルダの外を指すスキルは、読み飛ばされます。
+
+### MCP サーバーが配信するスキル（v3.7.0、2026-11-27リリース）
+
+MCP の Skills 拡張でスキルを配信するサーバーのスキルが、ローカルのスキルと並んでカタログに加わります。`mcp/docs::pdf-forms`（`docs` は MCP 設定のサーバー名）のような名前空間付きのハンドルで読み込み、ローカルの名前だけでは読み込まれません。Kiro は読み込む前に確認し、確認なしで読み込むには `mcp/docs::*` のようなハンドルに一致する `skill` ルールを加えます。同じハンドルのローカルのスキルが優先されます（公式 [Skills](https://kiro.dev/docs/skills/)）。詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。
+
 ## まとめ
 
 ### Skills機能の重要ポイント
@@ -1183,5 +1202,5 @@ Kiroが対応する`SKILL.md`形式は、[Agent Skills標準（agentskills.io）
 
 ---
 
-**最終更新**: 2026-08-16（Skill構造をフォルダ+SKILL.md形式に全面訂正、フロントマター全フィールド追記、オープンAgent Skills標準・import機能・Steering/Powers比較を追加）
-**対象バージョン**: Kiro CLI v1.24.0+（v1.26.0 自動読み込み・v2.1.0 スラッシュコマンド呼び出し・現行のオープン標準準拠仕様を含む）
+**最終更新**: 2026-12-01（v3.7.0・v3.7.1 の `.agents/skills/` と MCP サーバーのスキルを追記）／ 2026-08-16（Skill構造をフォルダ+SKILL.md形式に全面訂正、フロントマター全フィールド追記、オープンAgent Skills標準・import機能・Steering/Powers比較を追加）
+**対象バージョン**: Kiro CLI v1.24.0+（v3.7.1 の `.agents/skills/`・v1.26.0 自動読み込み・v2.1.0 スラッシュコマンド呼び出し・現行のオープン標準準拠仕様を含む）

@@ -38,7 +38,7 @@ kiro-cli settings app.warnOnElevatedPrivileges false
 
 ## [V3] 組織の MCP と Web ツールの設定に従う（v2.35.0）
 
-V3 のセッションが、組織の Kiro 設定に従って、MCP サーバーと `web_search`・`web_fetch` ツールを有効・無効にします。changelog に記載があるのはこの 1 文だけで、組織の設定を管理する画面や設定項目は、取得した公式ドキュメントの範囲では確認できませんでした（**未確認**）。
+V3 のセッションが、組織の Kiro 設定に従って、MCP サーバーと `web_search`・`web_fetch` ツールを有効・無効にします。changelog に記載があるのはこの 1 文だけです。組織の設定は、公式の Governance ページが説明しています。MCP は、Kiro コンソールの Settings の **Shared settings** にある **Model Context Protocol (MCP)** のオン・オフと MCP レジストリの URL で制御し、V3 では MCP がオフのとき `/mcp` パネルが `MCP has been disabled by your administrator` と表示します（公式 [Governance の MCP](https://kiro.dev/docs/enterprise/governance/mcp/)、Page updated: 2026-11-26）。Web ツールは **Web search and web fetch tools** のオン・オフで制御し、無効のとき V3 のセッションは開始時にその通知を示します（公式 [Governance の Web tools](https://kiro.dev/docs/enterprise/governance/web-tools/)、Page updated: 2026-11-26）。どちらも V2 と V3 のセッションが対象で、本節の v2.35.0 の記述が公式の現行ページと一致するかは、v2.35.0 の時点では**未確認**です。
 
 ## fullscreen で長い回答からプロンプトへ戻る（v2.35.0）
 
@@ -280,5 +280,5 @@ V3 の ACP クライアントの移行は [13. ACP](13_ACP.md) と、公式 [Mig
 - [Terminal UI — Mermaid diagrams](https://kiro.dev/docs/cli/terminal-ui/#mermaid-diagrams)
 - `kiro-cli version --changelog=all` / `kiro-cli settings list --all` / `kiro-cli acp --help` / `kiro-cli agent upgrade --help`（実機 2.37.1）
 
-**最終更新**: 2026-11-03
+**最終更新**: 2026-12-01（v2.35.0 の組織の MCP・Web ツールの設定の記述を、公式 Governance ページの内容に更新）
 **対象バージョン**: Kiro CLI v2.37.1（v2.35.0〜v2.37.1 とその間のパッチ版。Approve for me・V2 エージェントの自動アップグレード・MCP registry の表示は V3 Early Access）

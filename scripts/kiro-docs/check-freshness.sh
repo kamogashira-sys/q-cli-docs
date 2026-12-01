@@ -11,6 +11,7 @@
 #   - 一致: exit 0 ／ フィードの方が新しい（新バージョン掲載済み）: exit 1
 #   - ドキュメントの方が新しい（公式未掲載の版を CLI 内蔵 changelog で反映済み）: 注記して exit 0
 #     （2026-10-29 以前は等値比較のため、この場合も exit 1 で「新バージョン掲載済み」と誤表示していた）
+#     ただし、その版の系列ページ（changelog/cli/X-Y/）が HTTP 200 になっていれば公式掲載済みとして exit 1
 #   - フィード取得失敗: 手動確認を促して exit 0（fail-safe。外部依存で CI を壊さない）
 #
 # 設計メモ:
@@ -58,6 +59,14 @@ fi
 
 newer=$(printf '%s\n%s\n' "$feed_mm" "$doc_mm" | sort -V | tail -1)
 if [ "$newer" = "$doc_mm" ]; then
+    # 公式未掲載の版の系列ページが公開されていないか（公開されたら出典を公式に差し替える）
+    series_url="https://kiro.dev/changelog/cli/${doc_mm/./-}/"
+    series_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 -A "Mozilla/5.0" "$series_url" || true)
+    if [ "$series_code" = "200" ]; then
+        echo "❌ 公式の系列ページ $series_url が公開されています（HTTP 200）。ドキュメント v$doc_ver の出典（CLI 内蔵 changelog）を公式に差し替えてください"
+        echo "   → 手順書 Phase 0 を v$doc_ver についてやり直してください"
+        exit 1
+    fi
     echo "ℹ ドキュメント（v$doc_ver）は公式フィードの最新 CLI エントリ（v$feed_mm）より新しい版を掲載しています"
     echo "   （公式サイト未掲載の版を CLI 内蔵 changelog で反映した状態。公式に掲載されたら出典を公式に差し替える）"
     exit 0

@@ -12,13 +12,13 @@ Kiro CLIの全バージョンアップ履歴を確認するには、以下のコ
 kiro-cli version --changelog=all
 ```
 
-このコマンドにより、最新版から初回リリースまでの全バージョンの変更内容を確認できます。
+このコマンドで確認できるのは、実機が内蔵 changelog として保持している直近の版だけです（3.8.0 の実機では 3.7.1 と 3.8.0 の 2 版）。それより前の版は[公式 Changelog](https://kiro.dev/changelog/cli/) を参照してください。
 
 ## 📋 ドキュメント一覧
 
 ### [01_changelog.md](01_changelog.md)
 - **内容**: Kiro CLIの包括的な変更履歴
-- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.3.0（本サイト反映済。v3.0.0 で V3 が対話型の既定）
+- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.8.0（本サイト反映済。v3.0.0 で V3 が対話型の既定）
 - **更新頻度**: 新バージョンリリース時
 - **情報源**: 公式changelog、Zenn記事、`kiro-cli version --changelog=all`
 
@@ -26,6 +26,14 @@ kiro-cli version --changelog=all
 
 | バージョン | リリース日 | 主要機能 | 概要 |
 |-----------|-----------|----------|------|
+| **v3.8.0** | 2026-11-30 | `/memories` の同期・取り込み・書き出し（公式 Changelog 未掲載。CLI 内蔵 changelog のみ） | 記録の端末間の同期、記録に関する 3 つの選択肢（内容は内蔵 changelog に記載がなく未確認）、取り込み・書き出し、利用頻度の表示。公式 Memory は取り込みの `Memory imported` の表示だけを記載し、動作の詳細は未確認 |
+| **v3.7.1** | 2026-11-27 | `.agents/skills` からのスキルの読み込み | ホームと各ワークスペースの `.agents/skills`（`.kiro/skills` が優先）、不正な YAML のフロントマターのスキル、Power の範囲外のリンクの読み飛ばし |
+| **v3.7.0** | 2026-11-27 | `UserPromptSubmit` Hook でプロンプトを拒否・MCP サーバーのスキル・`/sandbox` の `fsMode` | 終了コード 2 または `{"decision":"block"}` でプロンプトを送らない、`mcp/<server>::<skill>` のハンドル、組織のサンドボックス設定、OSC 7577 による再開 |
+| **v3.6.2** | 2026-11-25 | 権限のプロンプトから Approve for me を有効化 | V3 のヘッドレスの `--agent kiro_default`・`kiro_planner`、`lean` でのツール呼び出しの理由、`Ctrl+O` |
+| **v3.6.1** | 2026-11-25 | MCP のサインインの修正 | リダイレクトのパスが `/oauth/callback` だけの ID プロバイダーでサインインできる |
+| **v3.6.0** | 2026-11-23 | `SubagentStop` Hook・`/compact <指示>`・`/recap` | Hook の長い出力の全文保存、Notifications の設定、`cli_v2.enabled`、全ユーザー向けの Windows インストーラー |
+| **v3.5.0** | 2026-11-17 | クラウドセッションの VPC 接続・MCP の組織サインイン・`auth.portalUrl` | `kiro-cli mcp idp`、`--oauth-mode`・`--oauth-client-id`、`stream-json` の `errorType` |
+| **v3.4.0** | 2026-11-16 | `updatedInput`・`PermissionRequest` Hook | ツール呼び出しの入力の書き換え、権限のプロンプトへの答え、`/memories` の 4 つの選択、クラウドセッションの再開と一覧 |
 | **v3.3.0** | 2026-11-12 | `/copy N`・`/copy last N`・自動 compaction の閾値・アップグレード時の許可ルールの縮小 | `/copy N`（N 番目に新しい回答）と `/copy last N`（直近 N 件のメッセージ）、`/settings` の **Compaction** と `compaction.autoCompactionThreshold`、サブエージェントのタスクの表示、🔒 V2 エージェントのアップグレードで正規表現の許可ルールを広い glob にせず `unconvertible-pattern` で削除 |
 | **v3.2.1** | 2026-11-11 | Output details・サインインの修正 | `/settings` の **Output details**（`collapsed`・`lean`・`default`・`full`）、ツール呼び出しの見た目の統一、グラフィカルなセッションのない Linux でのデバイスフローのサインイン、`/model fallback` の修正 |
 | **v3.2.0** | 2026-11-10 | Mermaid 図の全画面ビューア・クライアント登録なしの MCP サインイン | `/diagram`・`Ctrl+]`（`chat.keybindings.viewDiagram`）、CIMD による MCP サインイン、ワークフローのループの上限でのあと 1 回／完了の選択、autonomous モードでのワークフローの案内 |
@@ -534,6 +542,19 @@ timeline
                    : Output details
         2026-11-12 : v3.3.0
                    : /copy N・自動 compaction の閾値
+    section v3.4.0〜v3.8.0 Hook・MCP・VPC
+        2026-11-16 : v3.4.0
+                   : updatedInput・PermissionRequest Hook
+        2026-11-17 : v3.5.0
+                   : VPC のクラウドセッション・MCP の組織サインイン
+        2026-11-23 : v3.6.0
+                   : SubagentStop Hook・/recap
+        2026-11-25 : v3.6.1・v3.6.2
+                   : Approve for me の有効化
+        2026-11-27 : v3.7.0・v3.7.1
+                   : UserPromptSubmit Hook・MCP のスキル
+        2026-11-30 : v3.8.0
+                   : /memories の同期（公式未掲載）
 ```
 
 ## 🔗 移行情報
@@ -612,6 +633,7 @@ timeline
 - [v2.35〜v2.37 新機能（Approve for me・自動アップグレード・ACP）](../01_features/54_v237NewFeatures.md) 🆕 - [V3] Approve for me、サブコマンド単位の承認ルール、⚠ V2 エージェントの起動時の自動アップグレード（既定で有効）、ACP のサインインと `acp.agentEngine`、root／Administrator 起動の警告
 - [v3.0 新機能（V3 の既定化・Classic／デスクトップアプリの廃止）](../01_features/55_v30NewFeatures.md) 🆕 - V3 が対話型の既定、Classic・デスクトップアプリ・オートコンプリートの廃止、デスクトップアプリからの移行
 - [v3.1〜v3.3 新機能（compaction の Hook・Output details・`/copy N`）](../01_features/56_v33NewFeatures.md) 🆕 - `PreCompact`・`PostCompact` Hook、セッションのクレジット、Output details、`/diagram`、`/copy N`、自動 compaction の閾値
+- [v3.4〜v3.8 新機能（Hook の拡張・MCP の組織サインイン・VPC のクラウドセッション）](../01_features/57_v34NewFeatures.md) 🆕 - `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook、`kiro-cli mcp idp`、VPC のクラウドセッション、MCP サーバーのスキル、`/recap`
 
 ### リファレンス（辞書） 🆕
 - [04_reference/](../04_reference/README.md) — Settings / Slash Commands / CLI Commands / Built-in Tools の網羅的辞書
@@ -642,5 +664,5 @@ timeline
 
 ---
 
-**最終更新**: 2026-11-17
-**対象バージョン**: Kiro CLI v3.3.0
+**最終更新**: 2026-12-01
+**対象バージョン**: Kiro CLI v3.8.0

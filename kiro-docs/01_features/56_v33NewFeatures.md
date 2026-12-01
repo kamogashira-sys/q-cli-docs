@@ -22,7 +22,7 @@ Kiro CLI の **v3.1.0**（2026-11-05）から **v3.3.0**（2026-11-12）まで�
 
 ## compaction の前後で Hook を動かす（v3.1.0）
 
-CLI V3 のセッションで、会話の compaction の前後に Hook を動かせます（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-12）。compaction は、`/compact` を実行したとき、自動の要約が始まったとき、コンテキストの溢れから回復するとき、別のモデルへ引き継ぐときに動きます。
+CLI V3 のセッションで、会話の compaction の前後に Hook を動かせます（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-30。PreCompact・PostCompact の記述が現行の公式と一致することを再確認）。compaction は、`/compact` を実行したとき、自動の要約が始まったとき、コンテキストの溢れから回復するとき、別のモデルへ引き継ぐときに動きます。
 
 | トリガー | 動くタイミング | 動作 |
 |---------|--------------|------|
@@ -45,13 +45,15 @@ macOS と Linux で、環境変数 `KIRO_DEFAULT_SETTINGS` に既定設定のフ
 
 ## Session recap（v3.1.0）
 
-`/settings` > Features の Session recap、または `chat.enableSessionRecap`（既定はオフ）で、プロンプトの上に短い要約を示します。要約ごとに追加のモデル呼び出しが発生し、クレジットを使います。設定を変えたら、新しいセッションを始めます。
+`/settings` > Features の Session recap、または `chat.enableSessionRecap`（既定はオフ）で、プロンプトの上に短い要約を示します。要約ごとに追加のモデル呼び出しが発生し、クレジットを使います。設定を変えたら、新しいセッションを始めます（v3.6.0 以降は、設定が自動の recap だけを制御し、セッションを再起動しなくても反映されます）。
 
 > **公式と実機の食い違い**: 公式の Changelog は「数秒のアイドルのあと」、公式の Settings は「各ターンの完了後に追加のモデル呼び出しを 1 回行い、フルのターミナル UI が 3 アイドル秒後に表示する」と書いています。実機 `kiro-cli 3.3.0` の `kiro-cli settings list --all` は「when you return to the terminal after 3 minutes away」と説明しています。どちらが正しいかは、実機で要約の表示を試していないため**未確認**です。
+>
+> **その後の更新（v3.6.0）**: 現在の公式 Settings と In-session settings は、自動の recap を「ターンの終了後、端末から 3 分離れたあと」と書いており、実機 3.8.0 の説明（3 分）と一致します。手動の `/recap` は v3.6.0 で加わりました（→ [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md)）。
 
 ## サブエージェントが親の Memory を読む（v3.1.0）
 
-CLI 3.1.0 以降、サブエージェントは、自分を呼び出したエージェントの memories を読めます。追加・変更・削除はできません（公式 [Memory](https://kiro.dev/docs/memory/)、Page updated: 2026-11-10）。Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照してください。
+CLI 3.1.0 以降、サブエージェントは、自分を呼び出したエージェントの memories を読めます。追加・変更・削除はできません（公式 [Memory](https://kiro.dev/docs/memory/)、Page updated: 2026-11-18。サブエージェントが親の記録を読めるという記述が現行の公式と一致することを再確認）。Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照してください。
 
 ## そのほかの v3.1.0 の改善
 
@@ -176,5 +178,5 @@ kiro-cli settings compaction.autoCompactionThreshold 70
 - [Memory](https://kiro.dev/docs/memory/)
 - `kiro-cli version --changelog=all` / `kiro-cli settings list --all`（実機 3.3.0）
 
-**最終更新**: 2026-11-17
-**対象バージョン**: Kiro CLI v3.3.0（v3.1.0〜v3.3.0 とパッチ版 v3.2.1。V3 が既定のハーネス）
+**最終更新**: 2026-12-01（`chat.enableSessionRecap` の v3.6.0 以降の挙動と公式 Page updated の追記）
+**対象バージョン**: Kiro CLI v3.3.0（v3.1.0〜v3.3.0 とパッチ版 v3.2.1。V3 が既定のハーネス。v3.4.0〜v3.8.0 の変更は [57](57_v34NewFeatures.md) を参照）

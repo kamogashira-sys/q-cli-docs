@@ -54,7 +54,7 @@ Kiro CLIは、以下の終了コードを返します。
 | **3** | MCP Startup Failure | MCPサーバーの起動失敗（`--require-mcp-startup`使用時） |
 | **4** | Requested Agent Not Found | 非対話実行（`--no-interactive`、V2 または V3）で指定したエージェントが、選択したエージェントエンジンで利用できない（v2.27.1〜） |
 
-> **公式ドキュメントとの関係**: 終了コード 4 は公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/) ページ（公式更新日 2026-10-05）に「Requested Agent Not Found」として掲載されており、v2.27.1 も公式 [Changelog v2.27](https://kiro.dev/changelog/cli/2-27/#patch-2-27-1) の Patches 節に掲載されています。名称は公式の「Requested Agent Not Found」を使います。公式 Exit codes ページ、v2.27.1 の公式 Patches 節、CLI 内蔵 changelog（`kiro-cli version --changelog=2.27.1`）の間で、終了コード 4 と終了コード 1 の条件に食い違いはありません。
+> **公式ドキュメントとの関係**: 終了コード 4 は公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/) ページ（公式更新日 2026-10-05 の版。現行の 2026-11-26 版は、v3.5.0・v3.6.2 の変更を反映して「Requested agent or mode unavailable」と書いています。→ 下の v3.5.0・v3.6.2 の節）に「Requested Agent Not Found」として掲載されており、v2.27.1 も公式 [Changelog v2.27](https://kiro.dev/changelog/cli/2-27/#patch-2-27-1) の Patches 節に掲載されています。名称は公式の「Requested Agent Not Found」を使います。公式 Exit codes ページ、v2.27.1 の公式 Patches 節、CLI 内蔵 changelog（`kiro-cli version --changelog=2.27.1`）の間で、終了コード 4 と終了コード 1 の条件に食い違いはありません。
 
 ### コード0: Success
 
@@ -483,8 +483,8 @@ chmod +x .kiro/hooks/pre-tool
 公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/) は、終了コード 4 の適用範囲を次のように説明しています。
 
 - 対象は非対話実行（`--no-interactive`、V2 または V3）です。`--agent` で名前を指定したエージェントが見つからない場合に終了コード 4 になります。
-- V3 の新規セッションでは、`chat.defaultAgent` に設定したエージェントが利用できない場合も終了コード 4 になります。
-- エージェントの名前を指定しない実行は対象外です。`--agent` なしで再開したセッションも含みます。
+- V3 の新規セッションでは、`chat.defaultAgent` に設定したエージェントが利用できない場合も終了コード 4 になります（v3.6.2 以降の変更は「v3.5.0・v3.6.2での進化」を参照）。
+- エージェントの名前を指定しない実行は、エージェントを理由にした終了コード 4 の対象外です。`--agent` なしで再開したセッションも含みます（v3.5.0 以降の V3 は、`--mode` を指定した実行が別に対象になります）。
 - 終了コード 4 は `--trust-all-tools` に関係なく適用されます。
 - ⚠️ エージェントが見つからないことをターン開始後に検出する場合があります。その場合、停止するまでの間に、組み込みの既定エージェントがツール呼び出しを含む作業を行っていることがあります。stdout に書き出された出力はそのまま残ります。
 - それ以外の `--agent` の失敗は終了コード 4 にならず、エラーを報告して終了コード 1 で終了します。
@@ -506,6 +506,16 @@ esac
 ### v2.32.0（2026-10-15）: stdout が閉じられた非対話実行
 
 非対話実行で stdout が完了前に閉じられた場合、Kiro がターンを完了せず非 0 のステータスで終了するようになりました（公式 [Changelog v2.32](https://kiro.dev/changelog/cli/2-32/) の Fixes 節）。公式 [Headless mode](https://kiro.dev/docs/cli/headless/#plain-text-failures-and-exit-status)（公式更新日 2026-10-20）の「Plain-text failures and exit status」にも同じ内容が記載されています。**終了コードの値は、Changelog にも Headless mode にも公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/) にも記載がなく、未確認です**。0・1・3・4 のどれに当たるかを前提にした分岐は書かず、「0 以外」として扱ってください。
+
+## v3.5.0・v3.6.2での進化
+
+公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/)（Page updated: 2026-11-26）の「Requested agent or mode unavailable」は、終了コード 4 について次のとおり書いています。
+
+- **v3.5.0（2026-11-17）以降**: エージェントを指定しない V3 の実行でも、`--mode` で要求したモードがセッションから提供されないとき、終了コード 4 で終了します。ローカルのセッションは `mode "<mode>" is not offered by this session, stopping (exit 4)`、クラウドセッション（`--cloud`）は `mode "<mode>" is not available in this cloud session, stopping (exit 4)` と表示します。spec モードはローカルのセッションだけで動くため、クラウドの実行の `--mode spec` は終了コード 4 になります。エージェントを名前で指定した実行は `--mode` を警告つきで無視し、`--mode` の判定の対象になりません
+- **v3.6.2（2026-11-25）以降**: どのエージェントのファイルも提供しない `chat.defaultAgent` は、警告を出して既定のエージェントで実行を続けます。ただし同じ実行に `--mode` を渡すと、終了コード 4 のままです。エンジンが拒否するエージェントのファイルを指す既定は、終了コード 4 です
+- **v3.6.2 以降**: V3 で `--agent kiro_default` と `--agent kiro_planner` は、V3 の既定のエージェントとプランのエージェントを起動します。エージェントのファイルが `kiro_guide` を定義していなければ、V3 にはガイドのエージェントがないため、`--agent kiro_guide` は終了コード 4 になり、メッセージに `--agent-engine v2` が出ます
+
+出典: 公式 [Changelog v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)（Patches 節）、公式 [Exit codes](https://kiro.dev/docs/reference/exit-codes/)（→ [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md)）
 
 ---
 
@@ -531,5 +541,5 @@ esac
 
 ---
 
-**最終更新**: 2026-10-21
-**対象バージョン**: Kiro CLI v1.25.0+（v2.22.0 で V3 非対話の MCP 起動待機、v2.27.1 で終了コード 4、v2.32.0 で stdout 閉鎖時の非 0 終了）
+**最終更新**: 2026-12-01
+**対象バージョン**: Kiro CLI v1.25.0+（v2.22.0 で V3 非対話の MCP 起動待機、v2.27.1 で終了コード 4、v2.32.0 で stdout 閉鎖時の非 0 終了、v3.5.0・v3.6.2 で終了コード 4 の条件を変更）

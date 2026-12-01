@@ -6,6 +6,8 @@
 
 Kiro CLI の組み込みツール（公式記載 18 種類）を網羅する辞書的リファレンスです。
 
+> **V3 との関係（公式の現行ページと照合した範囲）**: 公式 [Built-in tools](https://kiro.dev/docs/reference/built-in-tools/)（Page updated: 2026-11-03）は、このページが CLI 2.x のツール ID と `toolsSettings` の設定を説明するもので、CLI V3 のツール一覧とタグによる設定は公式 [Tools](https://kiro.dev/docs/tools/)（Page updated: 2026-11-12）を見るよう案内しています。CLI 2.x の構造化された AWS ツール（内部名 `use_aws`、別名 `aws`）は V3 の組み込みではなく、AWS の MCP サーバーを接続します。`tool_search` は V2 のレガシーで、Kiro CLI 2.31 以降のローカルの V3 セッションは MCP ツールを `tool_load` と `tool_call` で自動的に読み込みます。公式にはこのほか、`/goal` で設定した目標の完了をエージェントが報告する `goal` ツール（`complete` コマンドが `summary` を受け取る。V3 の `/goal` は Workflows の opt-in の背後にあり、このツールを使わない）の節がありますが、本ページの 18 種の数え方は変えていません。
+
 > **世代差分注記**: Amazon Q Developer CLI 時代の組み込みツールは **9個** でしたが、Kiro CLI では **18個** に拡張されています（experimental 含む）。Q CLI 時代の記述（`kiro-docs/06_embedded-docs/kiro-cli/docs/built-in-tools.md`、197行。ローカル管理・GitHub 非公開）は **歴史的参考資料** として残置されています。本ファイルが Kiro CLI 一次情報に基づく正規版です。
 
 ---
@@ -572,6 +574,6 @@ Amazon Q Developer CLI 時代は **9個** のビルトインツールでした�
 
 ---
 
-**Page updated**: 2026-10-25（v2.33.0 の `grep` 並列スキャンの出典を公式 Changelog に更新し、V2 の項目と確定）／ 2026-10-21（v2.29.0・v2.30.0・v2.33.0 の changelog に基づき `grep`・`code`・`knowledge` の節に注記を追加。公式 Built-in tools は 2026-10-13 に更新されているが、本ページの全ツール節との突合は行っていないため、下の「公式ページ最終更新」は据え置き。公式にある `goal` ツールの節（Goal tool）が本ページにない点は、v2.28.0〜v2.33.0 の changelog に由来しない既存の差のため未対応）  
+**Page updated**: 2026-12-01（冒頭に V3 との関係の注記を追加。公式 Built-in tools の現行ページ（2026-11-03）との照合は注記の範囲に限る）／ 2026-10-25（v2.33.0 の `grep` 並列スキャンの出典を公式 Changelog に更新し、V2 の項目と確定）／ 2026-10-21（v2.29.0・v2.30.0・v2.33.0 の changelog に基づき `grep`・`code`・`knowledge` の節に注記を追加。公式 Built-in tools は 2026-10-13 に更新されているが、本ページの全ツール節との突合は行っていないため、下の「公式ページ最終更新」は据え置き。公式にある `goal` ツールの節（Goal tool）が本ページにない点は、v2.28.0〜v2.33.0 の changelog に由来しない既存の差のため未対応）  
 **前回更新**: 2026-10-04（v2.27.0 で V3 が `todo_list` ツールを提供しなくなった旨を `todo` 節と分類表に注記）。2026-07-04（`settings` サブコマンドの表記を実機準拠（`settings KEY VALUE`）に修正、06_embedded-docs 参照をローカル管理注記付きテキスト参照へ変更。本サイト初版 2026-05-24）  
-**公式ページ最終更新**: 2026-08-04
+**公式ページ最終更新**: 2026-08-04（各ツール節の照合日。現行の公式ページの Page updated は 2026-11-03 で、各ツール節の本文との全件の突合は行っていない。冒頭の「V3 との関係」の注記だけを現行ページと照合した）
