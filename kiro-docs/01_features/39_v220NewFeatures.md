@@ -6,7 +6,7 @@
 
 Kiro CLI **v2.20.0**（2026-08-26）と **v2.20.1**（2026-08-27）で追加・改善された機能を解説します。v2.20.0 では、V3 の `/spec run` に全画面タスク実行ビューが追加され、`/settings display` に Preserve scrollback トグルが加わりました。v2.20.1 では、V3 でインストール済み Powers を確認する `/powers` が追加されました。
 
-> ⚠️ **V3 限定**: `/spec run` の全画面実行と `/powers` は `kiro-cli --v3` の Early Access 機能です。`/powers` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（53）に含まれます（以前の「含めない」方針から変更）（`/spec run` は `/spec` の節で扱います）。
+> ⚠️ **V3 限定**: `/spec run` の全画面実行と `/powers` は `kiro-cli --v3` の Early Access 機能です。`/powers` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（54）に含まれます（以前の「含めない」方針から変更）（`/spec run` は `/spec` の節で扱います）。
 
 ## [V3] 全画面 Spec タスク実行
 
@@ -80,5 +80,5 @@ v2.20.x には会話再開、大容量出力、認証、MCP、Windows 自動更�
 - `kiro-cli version --changelog=2.20.0` / `kiro-cli version --changelog=2.20.1`
 - `kiro-cli settings list --all`
 
-**最終更新**: 2026-12-01（V3 専用コマンドのコマンド数の扱いの注記を更新）
+**最終更新**: 2026-12-10（コマンド数を 54 に更新）
 **対象バージョン**: Kiro CLI v2.20.0+（`/spec run` 全画面実行と `/powers` は V3 Early Access）

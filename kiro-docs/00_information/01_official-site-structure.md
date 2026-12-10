@@ -66,7 +66,7 @@ Kiro CLI公式サイト（[https://kiro.dev/cli/](https://kiro.dev/cli/)）の�
 | │　│　└── | Privacy First [(/docs/privacy-and-security/)](https://kiro.dev/docs/privacy-and-security/) | プライバシー・セキュリティ |
 | │　├── | **Reference**（リファレンス） 🆕 | |
 | │　│　├── | Settings [(/docs/cli/reference/settings/)](https://kiro.dev/docs/reference/settings/) | 全設定項目（Telemetry/Chat/Knowledge/Keybindings/Tool Search/Feature toggles/API+MCP）と環境変数 |
-| │　│　├── | Slash Commands [(/docs/cli/reference/slash-commands/)](https://kiro.dev/docs/reference/slash-commands/) | 全スラッシュコマンド53種＋キーボードショートカット |
+| │　│　├── | Slash Commands [(/docs/cli/reference/slash-commands/)](https://kiro.dev/docs/reference/slash-commands/) | 全スラッシュコマンド54種＋キーボードショートカット |
 | │　│　├── | CLI Commands [(/docs/cli/reference/cli-commands/)](https://kiro.dev/docs/reference/cli-commands/) | `kiro-cli` 全16コマンド、グローバル引数、セッション管理 |
 | │　│　├── | Built-in Tools [(/docs/cli/reference/built-in-tools/)](https://kiro.dev/docs/reference/built-in-tools/) | 組み込みツール18種（read/glob/grep/write/shell/aws/web_*/code/tool_search/subagent 他） |
 | │　│　└── | Exit codes [(/docs/reference/exit-codes/)](https://kiro.dev/docs/reference/exit-codes/) | CI/CD 向けの終了コード（0／1／3／4。4 は Requested Agent Not Found。→ 本サイト [01_features/15](../01_features/15_ExitCodes.md)） |
@@ -81,7 +81,7 @@ Kiro CLI公式サイト（[https://kiro.dev/cli/](https://kiro.dev/cli/)）の�
 | ├── | **Resources** | |
 | │　├── | Blog [(/blog/)](https://kiro.dev/blog/) | 技術ブログ |
 | │　├── | Changelog [(/changelog/)](https://kiro.dev/changelog/) | バージョン履歴 |
-| │　│　└── | CLI Changelog [(/changelog/cli/)](https://kiro.dev/changelog/cli/) | Kiro CLI のリリースノート。系列ページ `/changelog/cli/<メジャー>-<マイナー>/`（2-28〜2-37・3-0〜3-7 が存在。`3-8/` は HTTP 404 で、v3.8.0 は公式 Changelog に未掲載）と、系列内パッチの専用ページ `/changelog/cli/2-31-1/`（v2.31.1）・`/changelog/cli/2-33-1/`（v2.33.1）・`/changelog/cli/3-2-1/`（v3.2.1）を持つ。ほかのパッチ版（例: v2.29.1）は系列ページの Patches 節に掲載される（→ 本サイト [変更履歴](../02_update/01_changelog.md)） |
+| │　│　└── | CLI Changelog [(/changelog/cli/)](https://kiro.dev/changelog/cli/) | Kiro CLI のリリースノート。3 種類のページを持つ。(1) 系列ページ `/changelog/cli/<メジャー>-<マイナー>/`（1-20〜1-28・2-0〜2-37・3-0〜3-7・3-9・3-10。`3-8/` は HTTP 404）。(2) 系列内パッチの専用ページ `/changelog/cli/<メジャー>-<マイナー>-<パッチ>/`（`2-21-4/`（v2.21.4）・`2-31-1/`（v2.31.1）・`2-33-1/`（v2.33.1）・`3-2-1/`（v3.2.1）・`3-8-1/`（v3.8.1。v3.8.2 はこのページの Patches 節に掲載））。(3) 番号でない名前付きページ（`memory-sync-in-kiro-cli/`（v3.8.0、Memory Across Devices）・`introducing-kiro-reviewer-preview-cli/`（Kiro reviewer (Preview) の紹介。ページに版番号の表示なし）・`external-identity-provider-support-for-kiro-cli/`（v1.25.1））。ほかのパッチ版（例: v2.29.1）は系列ページの Patches 節に掲載される。一覧の `page/2/`〜`page/7/` は過去のエントリのページ送り（→ 本サイト [変更履歴](../02_update/01_changelog.md)） |
 | │　├── | FAQs [(/faq/)](https://kiro.dev/faq/) | よくある質問 |
 | │　├── | Report a bug [(GitHub Issues)](https://github.com/kirodotdev/Kiro/issues/new/choose) | バグ報告 |
 | │　├── | Suggest an idea [(GitHub Issues)](https://github.com/kirodotdev/Kiro/issues/new?template=feature_request.yml) | 機能提案 |
@@ -116,7 +116,7 @@ Kiro CLI公式サイト（[https://kiro.dev/cli/](https://kiro.dev/cli/)）の�
 - **[Kiro公式ブログ](https://kiro.dev/blog/)**
 
 ### 本サイトでの対応文書
-- [機能詳細ガイド](../01_features/README.md) — 57機能 + カテゴリ別ナビゲーション
+- [機能詳細ガイド](../01_features/README.md) — 58機能 + カテゴリ別ナビゲーション
 - [Smart Hooks](../01_features/22_Hooks.md) 🆕
 - [Agent Steering](../01_features/23_Steering.md) 🆕
 - [@file references](../01_features/24_FileReferences.md) 🆕
@@ -127,4 +127,4 @@ Kiro CLI公式サイト（[https://kiro.dev/cli/](https://kiro.dev/cli/)）の�
 
 ---
 
-**最終更新**: 2026-12-01（機能数 57 に同期、スラッシュコマンドを 53 種に、CLI Changelog の系列ページを 3-7 までに更新。`https://kiro.dev/sitemap.xml` の系列スラッグは 3-7 まで）／ 前回 2026-11-17（機能数 56 に同期、CLI Changelog の系列ページを 3-3 までに更新、Upgrade from CLI 2.x と Choose an agent harness を追記）／ 前回 2026-10-25（機能数 53 に同期、CLI Changelog の系列ページを 2-34 まで・パッチの専用ページに 2-33-1 を追記し、v2.33.0 の「未掲載」の記述を削除）／ 前回 2026-10-21（機能数 52 に同期、スラッシュコマンドは 42 種のまま。Memory・Workflows・Local command sandbox・Exit codes・CLI Changelog の系列ページをサイト構造表に追加）／ 前回 2026-10-04（機能数 46・スラッシュコマンド 42 種に同期）／ 前回 2026-07-25（公式 v3 ドキュメントに新設された Upgrade Agent（/docs/cli/v3/upgrade-agent/）をサイト構造表に追加、機能数 34 に同期）／ 前回 2026-07-04（公式 v3 ドキュメント /docs/cli/v3/ 系5ページをサイト構造表に反映）
+**最終更新**: 2026-12-10（機能数 58 に同期、スラッシュコマンドを 54 種に、CLI Changelog の行を系列ページ（3-9・3-10 を追加、1-20〜2-27 を明記）・専用ページ（2-21-4・3-8-1 を追加）・名前付きページ（memory-sync-in-kiro-cli ほか 3 つ）の 3 種類で書き直し、「v3.8.0 は公式 Changelog に未掲載」を削除。`https://kiro.dev/sitemap.xml` の `changelog/cli/` のスラッグ 71 件はすべて HTTP 200）／ 前回 2026-12-01（機能数 57 に同期、スラッシュコマンドを 53 種に、CLI Changelog の系列ページを 3-7 までに更新。`https://kiro.dev/sitemap.xml` の系列スラッグは 3-7 まで）／ 前回 2026-11-17（機能数 56 に同期、CLI Changelog の系列ページを 3-3 までに更新、Upgrade from CLI 2.x と Choose an agent harness を追記）／ 前回 2026-10-25（機能数 53 に同期、CLI Changelog の系列ページを 2-34 まで・パッチの専用ページに 2-33-1 を追記し、v2.33.0 の「未掲載」の記述を削除）／ 前回 2026-10-21（機能数 52 に同期、スラッシュコマンドは 42 種のまま。Memory・Workflows・Local command sandbox・Exit codes・CLI Changelog の系列ページをサイト構造表に追加）／ 前回 2026-10-04（機能数 46・スラッシュコマンド 42 種に同期）／ 前回 2026-07-25（公式 v3 ドキュメントに新設された Upgrade Agent（/docs/cli/v3/upgrade-agent/）をサイト構造表に追加、機能数 34 に同期）／ 前回 2026-07-04（公式 v3 ドキュメント /docs/cli/v3/ 系5ページをサイト構造表に反映）

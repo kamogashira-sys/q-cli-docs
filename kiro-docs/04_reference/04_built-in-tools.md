@@ -2,11 +2,11 @@
 
 # Kiro CLI Built-in Tools リファレンス
 
-**出典**: [Built-in tools - Kiro CLI Documentation](https://kiro.dev/docs/reference/built-in-tools/)（公式ページ最終更新: 2026-08-04）
+**出典**: [Built-in tools - Kiro CLI Documentation](https://kiro.dev/docs/reference/built-in-tools/)（Page updated: December 8, 2026。December 8, 2026 の公式と照合したのは、冒頭の「V3 との関係」の注記と `aws` の節です。ほかの節は前回の出典日（2026-08-04）の公式と照合した記述で、December 8, 2026 版との再照合はしていません）
 
 Kiro CLI の組み込みツール（公式記載 18 種類）を網羅する辞書的リファレンスです。
 
-> **V3 との関係（公式の現行ページと照合した範囲）**: 公式 [Built-in tools](https://kiro.dev/docs/reference/built-in-tools/)（Page updated: 2026-11-03）は、このページが CLI 2.x のツール ID と `toolsSettings` の設定を説明するもので、CLI V3 のツール一覧とタグによる設定は公式 [Tools](https://kiro.dev/docs/tools/)（Page updated: 2026-11-12）を見るよう案内しています。CLI 2.x の構造化された AWS ツール（内部名 `use_aws`、別名 `aws`）は V3 の組み込みではなく、AWS の MCP サーバーを接続します。`tool_search` は V2 のレガシーで、Kiro CLI 2.31 以降のローカルの V3 セッションは MCP ツールを `tool_load` と `tool_call` で自動的に読み込みます。公式にはこのほか、`/goal` で設定した目標の完了をエージェントが報告する `goal` ツール（`complete` コマンドが `summary` を受け取る。V3 の `/goal` は Workflows の opt-in の背後にあり、このツールを使わない）の節がありますが、本ページの 18 種の数え方は変えていません。
+> **V3 との関係（公式の現行ページと照合した範囲）**: 公式 [Built-in tools](https://kiro.dev/docs/reference/built-in-tools/)（Page updated: December 8, 2026）は、このページが CLI 2.x のツール ID と `toolsSettings` の設定を説明するもので、CLI V3 のツール一覧とタグによる設定は公式 [Tools](https://kiro.dev/docs/tools/)（Page updated: November 12, 2026）を見るよう案内しています。CLI 2.x の構造化された AWS ツール（内部名 `use_aws`、別名 `aws`）は V3 の組み込みではなく、AWS の MCP サーバーを接続します。`tool_search` は V2 のレガシーで、Kiro CLI 2.31 以降のローカルの V3 セッションは MCP ツールを `tool_load` と `tool_call` で自動的に読み込みます。公式にはこのほか、`/goal` で設定した目標の完了をエージェントが報告する `goal` ツール（`complete` コマンドが `summary` を受け取る。V3 の `/goal` は Workflows の opt-in の背後にあり、このツールを使わない）の節がありますが、本ページの 18 種の数え方は変えていません。
 
 > **世代差分注記**: Amazon Q Developer CLI 時代の組み込みツールは **9個** でしたが、Kiro CLI では **18個** に拡張されています（experimental 含む）。Q CLI 時代の記述（`kiro-docs/06_embedded-docs/kiro-cli/docs/built-in-tools.md`、197行。ローカル管理・GitHub 非公開）は **歴史的参考資料** として残置されています。本ファイルが Kiro CLI 一次情報に基づく正規版です。
 
@@ -157,8 +157,12 @@ Kiro CLI の組み込みツール（公式記載 18 種類）を網羅する辞�
 
 ### `aws`
 
-**Aliases**: `use_aws`  
+> **CLI 2.x のレガシー**（公式の節名は「Execute AWS commands (CLI 2.x legacy)」）。V3 の組み込みツールではなく、V3 では AWS の MCP サーバーを接続します（冒頭の注記）。
+
+**内部のツール名**: `use_aws`（推奨の別名は `aws`）  
 **説明**: 指定したサービス、操作、パラメータで AWS CLI を呼び出すツール。
+
+エージェント設定で、`aws` ツールに許可する AWS の操作を絞れます。
 
 ```json
 {
@@ -171,6 +175,13 @@ Kiro CLI の組み込みツール（公式記載 18 種類）を網羅する辞�
   }
 }
 ```
+
+`autoAllowReadonly` を on にすると、`describe-*`・`get-*`・`list-*` などの読み取り専用の操作を確認なしで実行します。
+
+- **v3.8.1+**: 応答をローカルのファイルに書く操作（`s3api get-object` など）と `s3 presign` は、読み取り専用の一覧から外れました。読み取り専用の呼び出しでも、次のどれかを含むときは承認を求めます: 位置引数（`s3://` の場所を 1 つだけ指定した `s3 ls` を除く）、AWS CLI のグローバルオプションの名前またはその省略形のパラメータ（`no-sign-request`・`profile`・`region`・`query` など）、`=` を含むパラメータ名、`file://` または `fileb://` で始まる値。リージョンとプロファイルは、パラメータではなく、ツールの `region` と `profile_name` のフィールドで選びます
+- **v3.10.0+**: AWS CLI に `--endpoint-url`・`--ca-bundle`・`--no-verify-ssl`、またはその省略形（`--endp` など）を渡す呼び出しを拒否します。エージェントは、呼び出し先のエンドポイントや証明書の確認を変えられません。呼び出しを実行せず、`AWS CLI transport control '--endpoint-url' is not allowed` のようなエラーを返します
+
+出典: 公式 [Built-in tools の Execute AWS commands (CLI 2.x legacy)](https://kiro.dev/docs/reference/built-in-tools/#execute-aws-commands-cli-2x-legacy)（Page updated: December 8, 2026）、公式 Changelog [v3.8.1](https://kiro.dev/changelog/cli/3-8-1/)（Improvements「Approval for AWS calls that write files or change endpoints」、V2 のエージェントハーネス）・[v3.10](https://kiro.dev/changelog/cli/3-10/)（Improvements「Stricter V2 AWS calls」）。→ [58. v3.8.1〜v3.10 新機能](../01_features/58_v310NewFeatures.md)
 
 ---
 
@@ -565,7 +576,7 @@ Amazon Q Developer CLI 時代は **9個** のビルトインツールでした�
 
 ### 公式情報源
 
-- [Built-in tools - Kiro CLI Documentation](https://kiro.dev/docs/reference/built-in-tools/)（公式ページ最終更新: 2026-08-04）
+- [Built-in tools - Kiro CLI Documentation](https://kiro.dev/docs/reference/built-in-tools/)（Page updated: December 8, 2026。照合した範囲は冒頭の出典のとおり）
 - [Custom Agents Configuration Reference](https://kiro.dev/docs/custom-agents/configuration-reference/)
 - [Tangent Mode](https://kiro.dev/docs/cli/experimental/tangent-mode/) — `introspect.tangentMode`
 - [Knowledge Management](https://kiro.dev/docs/cli/experimental/knowledge-management/) — `knowledge` ツール
@@ -574,6 +585,6 @@ Amazon Q Developer CLI 時代は **9個** のビルトインツールでした�
 
 ---
 
-**Page updated**: 2026-12-01（冒頭に V3 との関係の注記を追加。公式 Built-in tools の現行ページ（2026-11-03）との照合は注記の範囲に限る）／ 2026-10-25（v2.33.0 の `grep` 並列スキャンの出典を公式 Changelog に更新し、V2 の項目と確定）／ 2026-10-21（v2.29.0・v2.30.0・v2.33.0 の changelog に基づき `grep`・`code`・`knowledge` の節に注記を追加。公式 Built-in tools は 2026-10-13 に更新されているが、本ページの全ツール節との突合は行っていないため、下の「公式ページ最終更新」は据え置き。公式にある `goal` ツールの節（Goal tool）が本ページにない点は、v2.28.0〜v2.33.0 の changelog に由来しない既存の差のため未対応）  
+**Page updated**: 2026-12-10（v3.8.1〜v3.10.0 対応: `aws` の節に v3.8.1 の `autoAllowReadonly` の変更と v3.10.0 の `--endpoint-url`・`--ca-bundle`・`--no-verify-ssl` の拒否を追記し、内部名と別名の書き方を公式に合わせた。December 8, 2026 の公式と照合したのは冒頭の注記と `aws` の節に限り、範囲を冒頭の出典に明記）／ 2026-12-01（冒頭に V3 との関係の注記を追加。公式 Built-in tools の現行ページ（2026-11-03）との照合は注記の範囲に限る）／ 2026-10-25（v2.33.0 の `grep` 並列スキャンの出典を公式 Changelog に更新し、V2 の項目と確定）／ 2026-10-21（v2.29.0・v2.30.0・v2.33.0 の changelog に基づき `grep`・`code`・`knowledge` の節に注記を追加。公式 Built-in tools は 2026-10-13 に更新されているが、本ページの全ツール節との突合は行っていないため、下の「公式ページ最終更新」は据え置き。公式にある `goal` ツールの節（Goal tool）が本ページにない点は、v2.28.0〜v2.33.0 の changelog に由来しない既存の差のため未対応）  
 **前回更新**: 2026-10-04（v2.27.0 で V3 が `todo_list` ツールを提供しなくなった旨を `todo` 節と分類表に注記）。2026-07-04（`settings` サブコマンドの表記を実機準拠（`settings KEY VALUE`）に修正、06_embedded-docs 参照をローカル管理注記付きテキスト参照へ変更。本サイト初版 2026-05-24）  
-**公式ページ最終更新**: 2026-08-04（各ツール節の照合日。現行の公式ページの Page updated は 2026-11-03 で、各ツール節の本文との全件の突合は行っていない。冒頭の「V3 との関係」の注記だけを現行ページと照合した）
+**公式ページ最終更新**: 2026-12-08（冒頭の「V3 との関係」の注記と `aws` の節だけを December 8, 2026 版と照合。ほかの各ツール節は 2026-08-04 版との照合のまま）

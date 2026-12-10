@@ -4,7 +4,7 @@
 
 > 📌 **v3.0.0（2026-11-03）で V3 が既定になりました**: 公式 [Changelog v3.0](https://kiro.dev/changelog/cli/3-0/) によると、Kiro CLI 3.0.0 以降は、V3 が動作する環境の**対話型セッションの既定のエージェントハーネス**です（公式表記は「**CLI 3.0**」「**V3**」）。`--v3` は不要になり、V2 を使うには `kiro-cli --v2` を指定します。V2 は動き続けますが、新機能は届きません。このセクション（`09_v3/`）は、v2.8.0 から `--v3` で先行公開（Early Access）されていた時期に作ったもので、ディレクトリ名は維持しています。以下の記述のうち、v3.0.0 より前の版の説明は、当時の状況を示します。
 
-> 📌 **3.0.0 の破壊的変更**: Classic インターフェース・デスクトップアプリ・インラインのオートコンプリート（とそのコマンド）が廃止されました（→ 下記「v3.0.0〜v3.8.0 での追加・変更」、[55. v3.0 新機能](../01_features/55_v30NewFeatures.md)）。CLI 2.x の設定・Hooks・権限・ACP クライアントの移行は、公式 [Upgrade from CLI 2.x](https://kiro.dev/docs/cli/v3/) と [Migration guide](https://kiro.dev/docs/cli/v3/migration-guide/) に従います。起動時にどのハーネスが選ばれるかは、公式 [Choose an agent harness](https://kiro.dev/docs/cli/agent-harness/)（Page updated: 2026-11-24）にまとまっています。
+> 📌 **3.0.0 の破壊的変更**: Classic インターフェース・デスクトップアプリ・インラインのオートコンプリート（とそのコマンド）が廃止されました（→ 下記「v3.0.0〜v3.10.0 での追加・変更」、[55. v3.0 新機能](../01_features/55_v30NewFeatures.md)）。CLI 2.x の設定・Hooks・権限・ACP クライアントの移行は、公式 [Upgrade from CLI 2.x](https://kiro.dev/docs/cli/v3/) と [Migration guide](https://kiro.dev/docs/cli/v3/migration-guide/) に従います。起動時にどのハーネスが選ばれるかは、公式 [Choose an agent harness](https://kiro.dev/docs/cli/agent-harness/)（Page updated: December 4, 2026）にまとまっています。
 
 > 💡 **どちらを読めばいい？**: V3 が既定になったため、新規の利用は V3 を前提に、[機能詳細ガイド](../01_features/README.md)・[リファレンス](../04_reference/README.md)と本セクションを併読してください。V2 のままの環境（V2 を選んだ、または glibc が古い Linux）は、機能詳細ガイドの各ページの V2 の記述に従います。
 
@@ -116,7 +116,7 @@ kiro-cli --v2
 
 あわせて **`--v2`** フラグが追加され、1 回の実行だけを V2 ハーネスで走らせられます（保存済み既定は上書きしない）。
 
-> **V3 限定であることの確認**: セッションダッシュボードを V2 で開こうとすると「Session dashboard is available on the V3 (KAS) engine only」の警告が表示されます。`/sessions`・`/config` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（53）に含まれます（以前の「含めない」方針から変更）。
+> **V3 限定であることの確認**: セッションダッシュボードを V2 で開こうとすると「Session dashboard is available on the V3 (KAS) engine only」の警告が表示されます。`/sessions`・`/config` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（54）に含まれます（以前の「含めない」方針から変更）。
 
 → 詳細: [40. v2.21 新機能](../01_features/40_v221NewFeatures.md)、[Session management（公式）](https://kiro.dev/docs/cli/chat/session-management/)、[Configuration（公式）](https://kiro.dev/docs/configuration/)、[Cloud configuration（公式）](https://kiro.dev/docs/web/cloud-configuration/)
 
@@ -176,9 +176,9 @@ V3 限定の追加・変更は次のとおりです（出典は公式 Changelog 
 
 > **ACP のエンジン選択（v2.36.0）と サインイン（v2.37.0）**: `kiro-cli acp` は、v2.36.0〜v2.37.x では既定で V2 エンジンで動き、`acp.agentEngine` または `--agent-engine` で `v3` を選びました。**3.0.0 以降は、V3 を動かせる環境で既定が V3** です（例外あり。→ [13. ACP](../01_features/13_ACP.md)）。V3 の ACP のサインイン既定は v2.29.0 で変わっています（→ [13. ACP](../01_features/13_ACP.md)）。v2.37.0 からは、ターミナル認証を宣言する ACP クライアントが、サインアウト中の `kiro-cli acp` からターミナルでサインインできます。
 
-### v3.0.0〜v3.8.0 での追加・変更（V3 の既定化・Classic の廃止・Hook の拡張・MCP の組織サインイン・VPC ほか）
+### v3.0.0〜v3.10.0 での追加・変更（V3 の既定化・Classic の廃止・Hook の拡張・MCP の組織サインイン・VPC・バックグラウンドジョブほか）
 
-V3 が既定になった v3.0.0 以降の追加・変更は次のとおりです（出典は公式 Changelog [v3.0](https://kiro.dev/changelog/cli/3-0/)・[v3.1](https://kiro.dev/changelog/cli/3-1/)・[v3.2](https://kiro.dev/changelog/cli/3-2/)・[v3.2.1](https://kiro.dev/changelog/cli/3-2-1/)・[v3.3](https://kiro.dev/changelog/cli/3-3/)・[v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)。v3.6.1・v3.6.2・v3.7.1 は v3.6・v3.7 の Patches 節）。**v3.8.0 は公式 Changelog に未掲載（`3-8/` は 404）で、出典は `kiro-cli version --changelog=3.8.0`（CLI 内蔵 changelog）です。** 詳細は [01_features/55. v3.0 新機能](../01_features/55_v30NewFeatures.md)・[01_features/56. v3.1〜v3.3 新機能](../01_features/56_v33NewFeatures.md)・[01_features/57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md) を参照してください。
+V3 が既定になった v3.0.0 以降の追加・変更は次のとおりです（出典は公式 Changelog [v3.0](https://kiro.dev/changelog/cli/3-0/)・[v3.1](https://kiro.dev/changelog/cli/3-1/)・[v3.2](https://kiro.dev/changelog/cli/3-2/)・[v3.2.1](https://kiro.dev/changelog/cli/3-2-1/)・[v3.3](https://kiro.dev/changelog/cli/3-3/)・[v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)・[v3.8.0（Memory Across Devices）](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/)・[v3.8.1](https://kiro.dev/changelog/cli/3-8-1/)・[v3.9](https://kiro.dev/changelog/cli/3-9/)・[v3.10](https://kiro.dev/changelog/cli/3-10/)。v3.6.1・v3.6.2・v3.7.1 は v3.6・v3.7 の Patches 節、v3.8.2 は v3.8.1 のページの Patches 節）。v3.8.0 は番号でない名前の公式ページに掲載されています（系列ページ `3-8/` は 404。2026-12-01 の反映では公式未掲載として CLI 内蔵 changelog だけを出典にしていました）。詳細は [01_features/55. v3.0 新機能](../01_features/55_v30NewFeatures.md)・[01_features/56. v3.1〜v3.3 新機能](../01_features/56_v33NewFeatures.md)・[01_features/57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md)・[01_features/58. v3.8.1〜v3.10 新機能](../01_features/58_v310NewFeatures.md) を参照してください。
 
 | 版 | 追加・変更 |
 |----|-----------|
@@ -191,9 +191,12 @@ V3 が既定になった v3.0.0 以降の追加・変更は次のとおりです
 | v3.5.0 | **クラウドセッションの VPC 接続**（公式 Changelog v3.5 は preview と記載）、**MCP の組織サインイン**（`kiro-cli mcp idp`・`--oauth-mode`・`--oauth-client-id`）、`auth.portalUrl`、`stream-json` の `errorType` |
 | v3.6.0〜v3.6.2 | **`SubagentStop` Hook**、Hook の長い出力の全文保存、`/compact <指示>`、**`/recap`**、Notifications の設定、`cli_v2.enabled`（管理者が V2 を止める）、全ユーザー向けの Windows インストーラー、権限のプロンプトからの Approve for me の有効化 |
 | v3.7.0・v3.7.1 | **`UserPromptSubmit` Hook によるプロンプトの拒否**、**MCP サーバーのスキル**、`.agents/skills`、`/sandbox` の `fsMode` と組織の設定、OSC 7577 による再開 |
-| v3.8.0 | `/memories` の同期・取り込み・書き出し・利用頻度の表示（公式 Changelog 未掲載。CLI 内蔵 changelog のみ） |
+| v3.8.0 | `/memories` の端末間の同期（**Sync memories across your account**）・取り込み・書き出し、3 つの選択肢（Use and create new memories・Use but don't create・Off）、一覧の同期の状態 |
+| v3.8.1・v3.8.2 | **Kiro reviewer (Preview)**（`/review`）、V2 の AWS 呼び出しの承認、`kiro-cli acp` の V3 セッションが保存済みの compaction・Tool Search の設定を使う、tmux でのコピー。v3.8.2 はバグ修正と安定性の改善のパッチ |
+| v3.9.0 | **バックグラウンドジョブ**（`Ctrl+B`・Jobs monitor・`chat.enableAutoBackground`）、**Power の Hook**（Agent Plugins 1.1 の `hooks.json`）、`/model` のピッカーの再設計、Spec mode のサブエージェントの削減、ACP の `--workspace-trust`、⚠ compaction の Hook の `matcher` が理由を選ぶ、⚠ Power の manifest の厳格化、`oauth.issuer`、サンドボックスでの Kiro のフォルダの保護 |
+| v3.10.0 | **`!` のライブターミナルカード**（`Ctrl+\`）、**`chat.mouseCapture`**・ダブルクリック／トリプルクリックのコピー、⚠ シェルの変数の権限ルール、⚠ MCP サーバーごとのサインイン（一部はサインインし直し）、⚠ アップグレードしたエージェントのファイルパス規則、V2 の `use_aws` の制限 |
 
-> **V3 専用コマンドの扱い（v3.0.0 以降）**: 公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（Page updated: 2026-11-24）は、`/permissions`・`/sessions`・`/config`・`/powers`・`/diagram`・`/autonomous`・`/sandbox`・`/workflow`・`/spec`・`/upgrade-agent`・`/recap` を、V3 専用の別枠ではなく、ほかのコマンドと同じ扱いで掲載しています。本サイトの [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) は、見出し数をコマンド数の正準値（現在 53）とし、これらの 11 コマンドにも、「V3 のみ」と導入版を書いた節を持ちます。
+> **V3 専用コマンドの扱い（v3.0.0 以降）**: 公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026）は、`/permissions`・`/sessions`・`/config`・`/powers`・`/diagram`・`/autonomous`・`/sandbox`・`/workflow`・`/spec`・`/upgrade-agent`・`/recap` を、V3 専用の別枠ではなく、ほかのコマンドと同じ扱いで掲載しています。本サイトの [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) は、見出し数をコマンド数の正準値（現在 54）とし、これらの 11 コマンドにも、「V3 のみ」と導入版を書いた節を持ちます。v3.8.1 の `/review` は、公式 Slash commands が V2／V3 を明記していないため、この 11 コマンドに数えていません（節は持ち、コマンド数に含みます）。
 
 ---
 
@@ -270,6 +273,7 @@ kiro-cli diagnostic --format json-pretty
 - [01_features/55. v3.0 新機能](../01_features/55_v30NewFeatures.md) — V3 の既定化・Classic／デスクトップアプリ／オートコンプリートの廃止・デスクトップアプリからの移行
 - [01_features/56. v3.1〜v3.3 新機能](../01_features/56_v33NewFeatures.md) — compaction の Hook・セッションのクレジット・Output details・`/diagram`・`/copy N`
 - [01_features/57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md) — Hook の拡張（`updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit`）・MCP の組織サインイン・VPC のクラウドセッション・MCP サーバーのスキル・`/recap`
+- [01_features/58. v3.8.1〜v3.10 新機能](../01_features/58_v310NewFeatures.md) — Kiro reviewer (Preview)・バックグラウンドジョブ・Power の Hook・ライブターミナルカード・マウスの扱い・MCP サーバーごとのサインイン
 - [01_features/54. v2.35〜v2.37 新機能](../01_features/54_v237NewFeatures.md) — Approve for me・V2 エージェントの起動時の自動アップグレード・組織の MCP と Web ツールの設定への追従・ACP のサインインとエンジン選択
 - [01_features/47〜53. v2.28〜v2.34 新機能](../01_features/53_v234NewFeatures.md) — Hook のカテゴリ一致・Memory・サンドボックス・autonomous・`KIRO_HOME`・Workflows の拡張・ワークスペースの信頼確認・MCP elicitation・Workflow use ほか（[47](../01_features/47_v228NewFeatures.md)・[48](../01_features/48_v229NewFeatures.md)・[49](../01_features/49_v230NewFeatures.md)・[50](../01_features/50_v231NewFeatures.md)・[51](../01_features/51_v232NewFeatures.md)・[52](../01_features/52_v233NewFeatures.md)・[53](../01_features/53_v234NewFeatures.md)）
 - [02_update/01_changelog.md](../02_update/01_changelog.md) — v2.8.0 / v2.8.1 の変更履歴
@@ -287,5 +291,5 @@ kiro-cli diagnostic --format json-pretty
 
 ---
 
-**最終更新**: 2026-12-01（v3.4.0〜v3.8.0 の追加・変更を追加）／ 2026-11-17（v3.0.0〜v3.3.0 の追加・変更、V3 の既定化、Classic の廃止、Known gaps の更新）／ 2026-11-03（v2.35.0〜v2.37.1 の V3 追加・変更を追加）／ 2026-10-25（v2.33.1・v2.34.0 の V3 追加・変更を追加し、v2.33.0 の出典を公式 Changelog に更新）／ 2026-10-21（v2.28.0〜v2.33.0 の V3 追加・変更（Hook のカテゴリ一致、Memory、サンドボックス、autonomous、`KIRO_HOME`、Workflows の拡張、フォルダの信頼確認ほか）と、CLI 3.0 での V3 既定化・Classic からの切り替え提案の注記を追加。v2.27.1 の出典を公式 Changelog の Patches 節に更新）
-**対象バージョン**: Kiro CLI v3.8.0（v3.0.0 で V3 が対話型の既定。v2.8.x〜v2.37.x は `--v3` による Early Access）
+**最終更新**: 2026-12-10（v3.8.1〜v3.10.0 の追加・変更を追加し、v3.8.0 の出典を公式の名前付きページに差し替え）／ 2026-12-01（v3.4.0〜v3.8.0 の追加・変更を追加）／ 2026-11-17（v3.0.0〜v3.3.0 の追加・変更、V3 の既定化、Classic の廃止、Known gaps の更新）／ 2026-11-03（v2.35.0〜v2.37.1 の V3 追加・変更を追加）／ 2026-10-25（v2.33.1・v2.34.0 の V3 追加・変更を追加し、v2.33.0 の出典を公式 Changelog に更新）／ 2026-10-21（v2.28.0〜v2.33.0 の V3 追加・変更（Hook のカテゴリ一致、Memory、サンドボックス、autonomous、`KIRO_HOME`、Workflows の拡張、フォルダの信頼確認ほか）と、CLI 3.0 での V3 既定化・Classic からの切り替え提案の注記を追加。v2.27.1 の出典を公式 Changelog の Patches 節に更新）
+**対象バージョン**: Kiro CLI v3.10.0（v3.0.0 で V3 が対話型の既定。v2.8.x〜v2.37.x は `--v3` による Early Access）

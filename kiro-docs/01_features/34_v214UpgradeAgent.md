@@ -167,9 +167,26 @@ V2 エージェントを V3 へアップグレードするとき、`allowedComma
 
 そのほか v3.1.0 では、`kiro-cli agent upgrade` と `/upgrade-agent` が、エージェントが V3 の提供しないツール（`todo_list` など）を使うとき警告するようになりました（→ [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md)）。
 
+## v3.10.0 での進化: ファイルパス規則を V2 と同じく照合する
+
+`/upgrade-agent` で V2 からアップグレードしたエージェントのファイルの規則が、V2 と同じく作業ディレクトリからの相対でパスを照合するようになりました（公式 [Changelog v3.10](https://kiro.dev/changelog/cli/3-10/) の Improvements、公式 [Upgrading agent configs の File path rules](https://kiro.dev/docs/cli/v3/upgrade-agent/#file-path-rules)、Page updated: December 8, 2026）。
+
+- サブフォルダ・書き込みの deny・`?`・文字クラス・変数・バックスラッシュのエスケープを含めて、V2 と同じく照合する。相対のパターンは `./` の下に書かれ、`src/**` は `./src/**` に、`.env` は `./.env` と `./.env/**` になる。Windows では、バックスラッシュはパスの区切りのまま
+- V3 で正確に表せないパターンには、`/upgrade-agent diagnostics` で `approximate-path-pattern` の警告が出る。その deny は V2 より広く、allow は V2 より狭いか、なくなる（diagnostics に `allow dropped` と出る）
+- 変数（`$TMPDIR/**`・`/data/$USER/**` など）や、作業ディレクトリ・ホームより上を指す `..`（`../**` など）を含む deny は、V3 で同じ位置に置けない。macOS と Linux では、先頭の `$HOME` は `~` になり、正確なまま。そのほかは、すべてのフォルダで残りのパターンに一致する形で書かれ、`approximate-path-pattern` の警告が付く。変数や `..` の後がワイルドカードだけだと deny がすべてのパスを覆い、エージェントからファイルの読み取りまたは書き込みのツールが外れて、diagnostics に `hidden-tool` も出る
+- 以前のアップグレードで作業ディレクトリの外にも当たっていた deny（例: `secret`）は、V2 と同じく作業ディレクトリだけに当たる（`./secret` と `./secret/**`）。この変更は、以前のアップグレードの後に誰も編集していないエージェントで、次にアップグレードを実行したときに適用される。生成されたフィールドを編集したエージェントは、作り直すまで規則を保つ
+
+**`hidden-tool` の直し方**（公式 File path rules）:
+
+1. `/upgrade-agent diagnostics` を実行し、`hidden-tool` の警告があるエージェントを探す
+2. そのエージェントの `deniedPaths` で、変数または `..` を絶対パスに置き換える
+3. `/upgrade-agent` を実行して、生成される規則を作り直す
+
+詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#v2-から-upgrade-したエージェントと-v2-の-aws-呼び出しv381v3100) を参照してください。
+
 ## 注意点・制限事項
 
-- **V3 専用**: `/upgrade-agent` は V3 セッション（`kiro-cli --v3`）内でのみ利用できます（v2.29.0 で追加された `kiro-cli agent upgrade <dir>` は、V3 セッションの外でディレクトリ単位に実行するコマンドです）。[04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（53）に含まれます（以前の「含めない」方針から変更）。
+- **V3 専用**: `/upgrade-agent` は V3 セッション（`kiro-cli --v3`）内でのみ利用できます（v2.29.0 で追加された `kiro-cli agent upgrade <dir>` は、V3 セッションの外でディレクトリ単位に実行するコマンドです）。[04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（54）に含まれます（以前の「含めない」方針から変更）。
 - **V3 の破壊的変更・Known gaps**: v2.14 当時は Early Access で、Known gaps に Amazon Linux 2 非対応・非 TUI モード非対応・セッション非互換を挙げていました。現行の Known gaps（セッションの再開は V2 → V3 のみ、`/checkpoint` なし、glibc が古い Linux では V2、Classic は廃止）は [09_v3/](../09_v3/README.md) を参照してください。
 - 変換は「universal（V2 + V3）」形式であり、元のフィールドを残したまま新しい権限ルールを追加します。V2 に戻して使う場合も設定は機能します。
 - 変換後は `/upgrade-agent diagnostics` で警告を確認し、`regex-*` 系の近似変換は意図どおりか目視で確認してください。
@@ -188,5 +205,5 @@ V2 エージェントを V3 へアップグレードするとき、`allowedComma
 
 ---
 
-**最終更新**: 2026-12-01（V3 専用コマンドのコマンド数の扱いの注記を更新）  
-**対象バージョン**: Kiro CLI v2.14.0+（V3 は v3.0.0 で既定。v3.3.0 で許可ルールを広げない動作。v2.29.0 `kiro-cli agent upgrade <dir>`、v2.30.0 権限の更新、v2.36.0 権限の警告、v2.37.0 起動時の自動アップグレードの既定化を含む）
+**最終更新**: 2026-12-10（v3.10.0 のファイルパス規則と `hidden-tool` の直し方を追記、コマンド数を 54 に更新）  
+**対象バージョン**: Kiro CLI v2.14.0+（V3 は v3.0.0 で既定。v3.3.0 で許可ルールを広げない動作。v3.10.0 でファイルパス規則を V2 と同じく照合。v2.29.0 `kiro-cli agent upgrade <dir>`、v2.30.0 権限の更新、v2.36.0 権限の警告、v2.37.0 起動時の自動アップグレードの既定化を含む）

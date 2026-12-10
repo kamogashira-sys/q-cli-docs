@@ -38,6 +38,10 @@ changelog で `[V3]` の表記がない項目のうち、公式にも V2 専用�
 
 v2.34.0 で、V3 を `--trust-workspace` 付きで起動すると、選択を保存せずに 1 回の起動だけ信頼確認を省略できるようになりました（→ [53. v2.34 新機能](53_v234NewFeatures.md)）。
 
+### v3.9.0 の ACP の `--workspace-trust`
+
+`kiro-cli acp` は画面を表示しないため、上の確認画面は出ません。v3.9.0 以降は、ACP クライアントが V3 の起動（`kiro-cli acp --agent-engine=v3`）に `--workspace-trust=trusted` または `--workspace-trust=untrusted` を付けて、自分の判断を渡せます。フラグがなければ信頼する扱いになります。`untrusted` のワークスペースでは、グローバルのものを含めて Hook を実行せず、ワークスペースのエージェントと MCP サーバーを読み込まず、Hook を含む Agent Plugin も読み込みません（公式 [ACP の Choose workspace trust](https://kiro.dev/docs/cli/acp/#choose-workspace-trust)、Page updated: December 8, 2026。`kiro-cli acp` が画面を表示しないことは公式 [Permissions](https://kiro.dev/docs/permissions/)、Page updated: December 9, 2026。公式 [Changelog v3.9](https://kiro.dev/changelog/cli/3-9/) の Improvements）。詳細は [13. ACP](13_ACP.md) と [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#acp-のワークスペースの信頼v390) を参照してください。
+
 ## [V3] モデルフォールバックの設定
 
 V3 のセッションで、モデルフォールバックを再び設定できるようになりました。`/model` の設定ペインの **Fallback** 行と `/model fallback` のコマンドが、エージェントが対応していれば、フォールバックの設定を保存します。保存した選択は現在のセッションに適用され、以降のセッションにも保持されます。`/model` を開いて **Fallback** 行を読むと、保存した選択を確認できます。
@@ -163,5 +167,5 @@ Mermaid の導入は v2.31.1（→ [50. v2.31 新機能](50_v231NewFeatures.md)�
 - [Headless mode](https://kiro.dev/docs/cli/headless/)
 - [Built-in tools](https://kiro.dev/docs/reference/built-in-tools/)
 
-**最終更新**: 2026-10-25
-**対象バージョン**: Kiro CLI v2.33.0（公式 Changelog v2.33 を一次情報とする。ワークスペースの信頼確認・Workflow の拡張・モデルフォールバックの設定・セキュリティ修正は V3 Early Access）
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v2.33.0（公式 Changelog v2.33 を一次情報とする。ワークスペースの信頼確認・Workflow の拡張・モデルフォールバックの設定・セキュリティ修正は V3 Early Access。v3.9.0 の ACP の `--workspace-trust` への相互参照を含む）

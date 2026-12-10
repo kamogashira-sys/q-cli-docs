@@ -264,6 +264,16 @@ Windows の `/sandbox setup` が一時フォルダの外で実行されるよう
 
 修正項目の完全な一覧は [変更履歴の v2.31.1](../02_update/01_changelog.md#v2311-cli2026-10-14) と [v2.31.0](../02_update/01_changelog.md#v2310-cli2026-10-13) を正とします。
 
+## v3.9.0・v3.10.0での進化（2026-12-07・2026-12-08リリース）
+
+ローカルの V3 セッションの `/sandbox` に、次の変更がありました（公式 [Changelog v3.9](https://kiro.dev/changelog/cli/3-9/)・[v3.10](https://kiro.dev/changelog/cli/3-10/) の Improvements、公式 [Sandbox](https://kiro.dev/docs/sandbox/)、Page updated: December 9, 2026）。
+
+- **Kiro のフォルダの保護（v3.9.0）**: ファイルツールがそこへ書き込む前に Kiro が確認する場合、サンドボックスのコマンドは、ワークスペースと Kiro のホームの `.kiro/agents`・`.kiro/hooks`・`.kiro/workflows`・`.kiro/powers` に書き込めない。確認なしの書き込みを許可していればフォルダは書き込めるままで、Kiro のホームの `powers/data/` は常に書き込める
+- **シンボリックリンク経由の読み取り（v3.9.0、Linux）**: サンドボックス化した stdio の MCP サーバーは、read deny のルールが対象とするファイルを、シンボリックリンクのパスをたどって読めない
+- **ワイルドカードの read deny（v3.10.0、macOS・Linux）**: `fsMode` が `block` のとき、ルールのワイルドカードの位置にパスのシンボリックリンクがある場合（例: `/home/*/project/secret.txt`）も、上と同じく読めない。このようなルールはサーバーの起動フォルダを読み取り専用で開かずに隠すため、そのフォルダからコードを読む MCP サーバーは起動しない。`fsMode` の説明は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md#サンドボックスv370) にあります
+
+v3.8.1〜v3.10.0 の変更の全体は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#権限とサンドボックスv390v3100) を参照してください。
+
 ## 関連リンク
 
 ### 本サイト
@@ -294,5 +304,5 @@ Windows の `/sandbox setup` が一時フォルダの外で実行されるよう
 - [CLI commands リファレンス](https://kiro.dev/docs/reference/cli-commands/)
 - `kiro-cli settings list --all` / `kiro-cli chat --help`（実機 2.33.0）
 
-**最終更新**: 2026-10-25
-**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access）
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access。v3.9.0・v3.10.0 のサンドボックスの変更を含む）

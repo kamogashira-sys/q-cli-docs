@@ -60,7 +60,7 @@ v2.20.0（2026-08-26）  Preserve scrollbackトグル
 - [プラットフォームサポート](#プラットフォームサポート)
 - [制限事項](#制限事項)
 - [トラブルシューティング](#トラブルシューティング)
-- [v2.22.0〜v3.8.0での進化](#v2220v380での進化)
+- [v2.22.0〜v3.10.0での進化](#v2220v3100での進化)
 - [関連リンク](#関連リンク)
 
 ---
@@ -163,7 +163,7 @@ kiro-cli chat --resume-id <SESSION_ID>
 
 ### Crew Monitor（サブエージェント）
 
-`Ctrl+G`でマルチエージェントセッション中のサブエージェント活動をリアルタイム監視。`Ctrl+D`/`Ctrl+U`でサブエージェント間を移動、`q`で閉じます。
+`Ctrl+G`でマルチエージェントセッション中のサブエージェント活動をリアルタイム監視。`Ctrl+D`/`Ctrl+U`でサブエージェント間を移動、`q`で閉じます。v3.9.0 以降の V3 のセッションでは、シェルのジョブが動いていて、サブエージェントもワークフローも動いていないとき、`Ctrl+G` は Jobs monitor を開きます（公式 [Terminal UI の Background jobs](https://kiro.dev/docs/cli/terminal-ui/#background-jobs)、Page updated: December 8, 2026。→ [v3.8.1〜v3.10.0](#v381v31002026-12-0112-08リリース-バックグラウンドジョブライブターミナルカードマウスの扱い)）。
 
 サブエージェントの設定と使用方法については[サブエージェント機能](02_Subagents.md)を参照してください。
 
@@ -252,7 +252,8 @@ Emacs風キルリングを含むコア編集ショートカット。
 
 | ショートカット | アクション |
 |--------------|----------|
-| `Ctrl+G` | Crew Monitorを開く |
+| `Ctrl+B` | 実行中のシェルコマンドをバックグラウンドへ移す（v3.9.0+、V3。プロンプトが空のとき。サブエージェントは移さない） |
+| `Ctrl+G` | Crew Monitorを開く（v3.9.0+ の V3 で、シェルのジョブだけが動いているときは Jobs monitor） |
 | `Ctrl+D` / `Ctrl+U` | サブエージェント間をナビゲート（Crew Monitor内） |
 | `q` | Crew Monitorを閉じる |
 | `Ctrl+X` | Activity Trayを切り替え |
@@ -268,6 +269,7 @@ Emacs風キルリングを含むコア編集ショートカット。
 | `Shift+Tab` | プランモードに入る |
 | `Ctrl+C` | セッションを終了 |
 | `Ctrl+D` | セッションを終了（チャット入力から） |
+| `Ctrl+\` | `!` コマンドのライブターミナルカードとチャットの間でキーボードを移す（v3.10.0+、macOS・Linux の fullscreen） |
 
 ---
 
@@ -447,7 +449,7 @@ kiro-cli settings list | grep chat.ui
 
 ---
 
-## v2.22.0〜v3.8.0での進化
+## v2.22.0〜v3.10.0での進化
 
 ### v2.22.0（2026-09-16リリース）: `/fullscreen`
 
@@ -460,7 +462,7 @@ Classic インターフェースは非推奨になり、起動時に通知が表
 ### v2.28.0（2026-10-05リリース）: Classic からの 3.0 への切り替え提案・Copy on select・アクティビティトレイ
 
 - **Classic の対話セッションから 3.0 への切り替えを提案**: 3.0 を実行できるホストで対話型の Classic セッションを開始すると、Kiro が 3.0 への切り替えを提案します。**Switch to 3.0 and upgrade my agent configs** を選ぶと、3.0 を既定として保存し、エージェント設定をアップグレードし、実行したコマンドを 3.0 で再実行します。断ると約 1 週間に 1 回、再度案内されます（公式 [Changelog v2.28](https://kiro.dev/changelog/cli/2-28/)。詳細は [47. v2.28 新機能](47_v228NewFeatures.md)）。
-- **Full Screen の Copy on select**: `/settings` → **Display** → **Full Screen** に追加された項目です。off にすると fullscreen モードがテキスト選択を取り込まず、すでにコピーを処理している端末や tmux がその操作を担えます。公式 [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)（公式更新日 2026-09-30）はドラッグでのコピーを説明していますが、この項目の記載はありません。設定キー `chat.fullscreenCopyOnSelect`（boolean、既定 `true`）は**実機 2.33.0 で確認**したものです（→ [設定リファレンス](../04_reference/01_settings.md)）。
+- **Full Screen の Copy on select**: `/settings` → **Display** → **Full Screen** に追加された項目です。off にすると fullscreen モードがテキスト選択を取り込まず、すでにコピーを処理している端末や tmux がその操作を担えます。公式 [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)（公式更新日 2026-09-30）はドラッグでのコピーを説明していますが、この項目の記載はありません。設定キー `chat.fullscreenCopyOnSelect`（boolean、既定 `true`）は**実機 2.33.0 で確認**したものです（→ [設定リファレンス](../04_reference/01_settings.md)）。※v3.10.0 で、同じ **Full Screen** の画面に **Mouse**（`chat.mouseCapture`）が加わりました。公式 [Fullscreen](https://kiro.dev/docs/cli/fullscreen/#mouse-selection)（Page updated: December 8, 2026）は Mouse を説明していますが Copy on select の記載はなく、両キーとも実機 3.10.0 の `settings list --all` にあります。Copy on select と Mouse の関係は**公式に記載がありません**（→ [v3.8.1〜v3.10.0](#v381v31002026-12-0112-08リリース-バックグラウンドジョブライブターミナルカードマウスの扱い)）。
 - **アクティビティトレイの拡張**: 展開したトレイが 6 件で止まらず、すべてのタスクを一覧します（fullscreen では一覧の高さを画面の約半分までに制限）。Lite のトレイは最大 6 件の Workflow を表示します（公式 Changelog v2.28.0）。トレイの操作（`Ctrl+X`）は上の「[Activity Tray](#activity-tray)」を参照してください。
 
 ### v2.30.0（2026-10-12リリース）: モデルフォールバックの通知・スクリーンリーダー
@@ -515,7 +517,18 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 - **端末の再起動後に会話を開き直す（v3.7.0）**: Program Resume Protocol（OSC 7577）のトークンを渡す端末では、対話型の V2・V3 の起動が、表示中のローカルのセッションを再開するコマンドを報告できる。Kiro は、既定でない Kiro のホーム、手動で設定したエージェントのエンドポイント、未対応の場所には報告しない。OSC 7501 の状態報告と同じく、起動前に `KIRO_NO_PROGRAM_STATUS=1` を設定すると無効にできる（公式 Terminal UI）
 - **大きな書き込みの差分（v3.7.0）**: 非常に大きな書き込みは、正確な差分の代わりに行ごとの簡易な比較を示すことがあり、長い差分は描画量が制限される
 
-詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。v3.8.0 の内蔵 changelog 3 項目に、端末 UI の変更はありません。
+詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。v3.8.0 の公式の 5 項目（[Memory Across Devices](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/)）に、端末 UI の変更はありません（`/memories` のパネルの変更を除く）。
+
+### v3.8.1〜v3.10.0（2026-12-01〜12-08リリース）: バックグラウンドジョブ・ライブターミナルカード・マウスの扱い
+
+- **tmux でのコピー（v3.8.1）**: tmux 3.2 以降の中でのコピーが、tmux の `set-clipboard` の設定によらず端末のクリップボードに届く。ドラッグコピーの後の通知が、テキストのコピー先、または tmux や Terminal.app でコピーに失敗したときの直し方を示す（公式 [Changelog v3.8.1](https://kiro.dev/changelog/cli/3-8-1/) の Fixes、公式 [Fullscreen](https://kiro.dev/docs/cli/fullscreen/)）
+- **バックグラウンドジョブ（v3.9.0）**: V3 のセッションで、長いシェルコマンドと多くのサブエージェントがバックグラウンドジョブとして動く。プロンプトが空のときに `Ctrl+B` を押すと、実行中のシェルコマンドをバックグラウンドへ移す（サブエージェントは移さない）。シェルのジョブだけが動いているとき、`Ctrl+G` は Jobs monitor を開く。**Auto background**（`chat.enableAutoBackground`、既定は有効）は、長いシェルコマンドを自動でバックグラウンドへ移す（公式 [Terminal UI の Background jobs](https://kiro.dev/docs/cli/terminal-ui/#background-jobs)、Page updated: December 8, 2026）
+- **`!` コマンドの `Ctrl+Z`・`Ctrl+C`（v3.9.0）**: `!vim` のような全画面の `!` コマンドの中で、`Ctrl+Z` は Kiro CLI ではなくそのコマンドだけを一時停止・再開する。`!less`・`!top`・`/transcript` の pager での `Ctrl+C` で Kiro CLI が終了しなくなった（公式 Terminal UI の Shell escape、公式 Changelog v3.9）
+- **GNU screen（v3.9.0）**: GNU screen の中で、マウスのスクロール・クリック・ドラッグ選択が動く。tmux の中ではない screen のウィンドウで Kiro CLI を直接動かしているとき、ドラッグコピーがクリップボードに届く。tmux または GNU screen の中で起動しても、入力したキーを保ち、余計な文字を表示しない（公式 Fullscreen、公式 Changelog v3.9）
+- **ライブターミナルカード（v3.10.0）**: macOS と Linux の fullscreen で、`!` コマンドがライブのターミナルカードで動く。全画面のプログラム（`git log` の pager・`man`・`watch` など）は端末全体に開き、終了するとカードに戻る。`Ctrl+\` でキーボードをプログラムとチャットの間で移す。`Ctrl+C` は、キーボードがどちらにあってもコマンドを取り消す。カードには `PATH` 上の Perl が要る（公式 [Terminal UI の Live terminal card](https://kiro.dev/docs/cli/terminal-ui/#live-terminal-card)）
+- **マウスの扱い（v3.10.0）**: `chat.mouseCapture` を `off`（`/settings` → **Display** → **Full Screen** の **Mouse**）にすると、新しいセッションでは Kiro のどの画面でもマウスを取らず、端末または tmux が扱う。fullscreen で Kiro がマウスを持つときは、ダブルクリックで単語・ファイルパス・URL を、トリプルクリックで行全体をコピーする。環境変数 `KIRO_MOUSE_CAPTURE`（`on`・`off`）を設定している間は環境変数が優先し、**Mouse** 行は読み取り専用になる（公式 [Fullscreen の Mouse selection](https://kiro.dev/docs/cli/fullscreen/#mouse-selection)、Page updated: December 8, 2026）。上の v2.28.0 の Copy on select との関係は公式に記載がない
+
+詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) を参照してください。
 
 ---
 
@@ -535,10 +548,10 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 ### 本サイトの関連文書
 - [25. Auto Complete](25_AutoComplete.md) 🆕 — Terminal UI と統合された AI 補完機能
 - [21. v2.4 New Commands](21_v24NewCommands.md) — `/theme`、`/settings` の TUI 統合メニュー
-- [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) — TUI で使える全スラッシュコマンド53種の正規仕様
+- [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) — TUI で使える全スラッシュコマンド54種の正規仕様
 - [04_reference/01_settings.md](../04_reference/01_settings.md) — TUI 用 keybindings、`chat.ui` 設定
 
 ---
 
-**最終更新**: 2026-12-01（v3.6.0〜v3.7.1 のツール呼び出しの台帳・Notifications・fullscreen の保持・OSC 7577 を追記）
-**対象バージョン**: Kiro CLI v1.28.0+（v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）
+**最終更新**: 2026-12-10（v3.8.1〜v3.10.0 のバックグラウンドジョブ・ライブターミナルカード・マウスの扱い・ショートカットを追記）
+**対象バージョン**: Kiro CLI v1.28.0+（v3.9.0 バックグラウンドジョブ、v3.10.0 ライブターミナルカード・`chat.mouseCapture`、v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）

@@ -12,7 +12,7 @@ Kiro CLI **v2.21.0**（2026-09-01）から **v2.21.4**（2026-09-11）までの 
 - **v2.21.3**: [V3] インストール済み Powers を `/` コマンドピッカーに表示
 - **v2.21.4**: [V3] セッション検索の範囲選択、`--v2` フラグ、設定メニューのキーボード操作統一
 
-> ⚠️ **V3 限定機能について**: `/sessions`・`/config`・クラウド設定適用・Powers のピッカー表示・セッション検索は `kiro-cli --v3`（Early Access、内部識別子 KAS）の機能です。`/sessions`・`/config` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（53）に含まれます（以前の「含めない」方針から変更）。V2 で `/sessions` を開こうとすると「Session dashboard is available on the V3 (KAS) engine only」の警告が表示されます。
+> ⚠️ **V3 限定機能について**: `/sessions`・`/config`・クラウド設定適用・Powers のピッカー表示・セッション検索は `kiro-cli --v3`（Early Access、内部識別子 KAS）の機能です。`/sessions`・`/config` は [04_reference/02_slash-commands.md](../04_reference/02_slash-commands.md) に「V3 のみ」の節があり、コマンド数（54）に含まれます（以前の「含めない」方針から変更）。V2 で `/sessions` を開こうとすると「Session dashboard is available on the V3 (KAS) engine only」の警告が表示されます。
 
 ## [V3] セッションダッシュボード — `/sessions`
 
@@ -155,5 +155,5 @@ v2.21.x には、V3 のセッション一覧・モデル選択・MCP ツール�
 - `kiro-cli version --changelog=2.21.4` / `kiro-cli version --changelog=2.21.3`
 - `kiro-cli chat --help`
 
-**最終更新**: 2026-12-01（V3 専用コマンドのコマンド数の扱いの注記を更新）
+**最終更新**: 2026-12-10（コマンド数を 54 に更新）
 **対象バージョン**: Kiro CLI v2.21.0+（`/sessions`・`/config`・クラウド設定適用・セッション検索は V3 Early Access）

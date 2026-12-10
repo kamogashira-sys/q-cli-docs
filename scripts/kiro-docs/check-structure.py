@@ -5,7 +5,8 @@
     ./scripts/kiro-docs/check-structure.py
 
 機能:
-    1. 末尾追記(#9): 機能テーブルの末尾行のバージョン系列(major.minor) == changelog 最新版の系列
+    1. 末尾追記(#9): 機能テーブルの末尾行の 2 列目（対象バージョン）のバージョン系列(major.minor) == changelog 最新版の系列
+       （2 列目に版がない行は行全体の最初の版）
        （テーブルはカテゴリ別配置で全体は版番号順ではないため、末尾＝最新版系列のみ検査。
         パッチ版差（例: 末尾 v2.8.0 と changelog 最新 v2.8.1）は同一系列 2.8 として許容）
     2. 欠番検出(補B): kiro-docs/01_features/NN_*.md の番号が連続（欠番なし）か
@@ -48,6 +49,9 @@ CROSS_REF = {
 # リンクが必要な 01_features 配下のファイル名。新バージョンで機能文書を追加したら
 # ここにも対応を追加すること。
 CHANGELOG_FEATURE_LINKS = {
+    "v3.10.0": ["58_v310NewFeatures.md"],
+    "v3.9.0": ["58_v310NewFeatures.md"],
+    "v3.8.1": ["58_v310NewFeatures.md"],
     "v3.8.0": ["57_v34NewFeatures.md"],
     "v3.7.1": ["57_v34NewFeatures.md"],
     "v3.7.0": ["57_v34NewFeatures.md"],
@@ -161,7 +165,12 @@ def last_table_version():
                 last = line
     if not last:
         return None
-    m = VER_RE.search(last)
+    # 2 列目（対象バージョン）から読む。リンク文字列に範囲（例: v3.8.1〜v3.10）を
+    # 含む行で、範囲の最初の版を拾わないため。2 列目に版がない行は行全体から探す。
+    cols = last.split("|")
+    m = VER_RE.search(cols[2]) if len(cols) > 2 else None
+    if not m:
+        m = VER_RE.search(last)
     return m.group(0) if m else None
 
 

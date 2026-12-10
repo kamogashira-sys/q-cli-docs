@@ -10,11 +10,11 @@ Kiro CLI の **v3.4.0**（2026-11-16）から **v3.8.0**（2026-11-30）まで�
 - **v3.5.0**: クラウドセッションの VPC 接続、MCP の組織サインイン（`kiro-cli mcp idp`）、サインインのポータル（`auth.portalUrl`）
 - **v3.6.0〜v3.6.2**: `SubagentStop` Hook、`/compact` への指示、`/recap`、通知の設定、V2 を止める管理者の設定、Approve for me の有効化
 - **v3.7.0・v3.7.1**: `UserPromptSubmit` Hook によるプロンプトの拒否、MCP サーバーのスキル、`/sandbox` のファイルモード、`.agents/skills`
-- **v3.8.0**: `/memories` の同期・取り込み・書き出し・利用頻度の表示（公式未掲載。CLI 内蔵 changelog のみ）
+- **v3.8.0**: `/memories` の端末間の同期・取り込み・書き出し・3 つの選択肢・一覧の同期の状態（公式の名前付きページ Memory Across Devices）
 
-> **出典**: 公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)（表示日は各節のとおり）と、公式の [Hook types](https://kiro.dev/docs/hooks/types/)・[Settings](https://kiro.dev/docs/reference/settings/)・[CLI commands](https://kiro.dev/docs/reference/cli-commands/)・[Slash commands](https://kiro.dev/docs/reference/slash-commands/)・[In-session settings](https://kiro.dev/docs/cli/chat/settings/)・[Terminal UI](https://kiro.dev/docs/cli/terminal-ui/)・[MCP configuration](https://kiro.dev/docs/mcp/configuration/)・[Skills](https://kiro.dev/docs/skills/)・[Sandbox](https://kiro.dev/docs/sandbox/)・[Memory](https://kiro.dev/docs/memory/)・[Cloud sessions の VPC](https://kiro.dev/docs/cloud-sessions/vpc/)・[Agent harness](https://kiro.dev/docs/cli/agent-harness/) です。v3.7.1 と v3.8.0 は、CLI 内蔵 changelog（実機 3.8.0）とも突き合わせました。v3.8.0 は公式 Changelog に未掲載（`3-8/` は 404）で、内蔵 changelog だけが出典です。
+> **出典**: 公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.5](https://kiro.dev/changelog/cli/3-5/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)（表示日は各節のとおり）と、公式の [Hook types](https://kiro.dev/docs/hooks/types/)・[Settings](https://kiro.dev/docs/reference/settings/)・[CLI commands](https://kiro.dev/docs/reference/cli-commands/)・[Slash commands](https://kiro.dev/docs/reference/slash-commands/)・[In-session settings](https://kiro.dev/docs/cli/chat/settings/)・[Terminal UI](https://kiro.dev/docs/cli/terminal-ui/)・[MCP configuration](https://kiro.dev/docs/mcp/configuration/)・[Skills](https://kiro.dev/docs/skills/)・[Sandbox](https://kiro.dev/docs/sandbox/)・[Memory](https://kiro.dev/docs/memory/)・[Cloud sessions の VPC](https://kiro.dev/docs/cloud-sessions/vpc/)・[Agent harness](https://kiro.dev/docs/cli/agent-harness/) です。v3.7.1 と v3.8.0 は、CLI 内蔵 changelog（実機 3.8.0）とも突き合わせました。v3.8.0 は、番号でない名前の公式ページ [Memory Across Devices](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/)（表示日 2026-11-30。系列ページ `3-8/` は 404）に掲載されています。2026-12-01 の作成時は公式未掲載として内蔵 changelog だけを出典にしていましたが、2026-12-10 にこのページへ差し替えました。v3.8.1 以降は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) にあります。
 
-- **v3.8.0**: 3 項目（CLI 内蔵のみ。Added 2／Fixed 1）
+- **v3.8.0**: 5 項目（公式の主要節 1／Improvements 3／Fixes 1。CLI 内蔵は Added 2／Fixed 1 の 3 項目）
 - **v3.7.1**: 7 項目（公式の Patches 節の Improvements 1／Fixes 6）
 - **v3.7.0**: 41 項目（公式の主要節 2／Improvements 8／Fixes 31）
 - **v3.6.2**: 13 項目（公式の Patches 節の Improvements 5／Fixes 8）
@@ -142,7 +142,7 @@ kiro-cli settings auth.portalUrl   # 値を確認
 
 ローカルの V3 セッションの `/sandbox`（→ [50. v2.31 新機能](50_v231NewFeatures.md)）に、次が加わりました（公式 [Sandbox](https://kiro.dev/docs/sandbox/)）。
 
-- `sandbox.json` の `fsMode`（`allow`・`block`。既定 `allow`）が、どの権限ルールにも当たらないパスへのサンドボックスのコマンドの扱いを決める
+- `sandbox.json` の `fsMode`（`allow`・`block`。既定 `allow`）が、どの権限ルールにも当たらないパスへのサンドボックスのコマンドの扱いを決める。※v3.10.0 以降の macOS と Linux では、`fsMode` が `block` のとき、サンドボックス化した MCP サーバーは、ワイルドカードの read deny が対象とするファイルを、パスの一部がシンボリックリンクでも読めず、そのようなルールが隠すフォルダにコードがある MCP サーバーは起動しない（公式 [v3.10](https://kiro.dev/changelog/cli/3-10/) の Improvements。→ [50. v2.31 新機能](50_v231NewFeatures.md)、[58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md)）
 - 組織の、必須の使用・ファイルモード・ネットワークモードの設定が適用され、組織がロックした値は変えられない
 - サンドボックスのコマンドは、ファイルの権限ルールに従い、Kiro が保存した鍵を読み書きできない。ラップした MCP サーバーは Kiro の保護されたファイルを変更できない。Linux では、デスクトップのセッションのサービスに触れない
 - Linux で、ネットワークを絞るモードが `socat` を要求しなくなった
@@ -165,7 +165,12 @@ kiro-cli settings auth.portalUrl   # 値を確認
 
 - **v3.4.0**: V3 のセッションの `/memories` の設定が、「Use and create automatically」「Use and create when asked」「Use but don't create」「Off」の 4 つの選択を示した
 - **v3.5.0**: アクセスレベル（`read & write`・`read only`・`off`）と、別の **Automatic memory updates** のチェックボックスに戻った（公式 [Memory](https://kiro.dev/docs/memory/)、Page updated: 2026-11-18）
-- **v3.8.0（公式未掲載）**: CLI 内蔵 changelog は、`/memories` が、サインインしている端末の間で記録を同期し、記録に関する 3 つの選択肢（原文は「three memory choices」で、内容は書かれておらず未確認）を示し、記録を取り込み・書き出しでき、Kiro が各記録をどのくらいの頻度で使ったかを表示すると書いている。公式 Memory（Page updated: 2026-11-18）は、取り込みについてチャットの `Memory imported` の表示だけを記載し、同期・書き出し・利用頻度の表示の記述はない。**動作の詳細は未確認**
+- **v3.8.0**: 公式 [Memory Across Devices](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/) と公式 [Memory](https://kiro.dev/docs/memory/)（Page updated: December 9, 2026）によれば、次のとおり
+  - **3 つの選択肢**: ローカルの V3 セッションで `/memories` → `config` を選ぶと、**Use and create new memories**（記録を使い、新しい記録を自動で作る）・**Use but don't create**（既存の記録を使うが、新しく作らない）・**Off**（記録を使わず、作らず、更新しない）の 3 つが示される。3.5.0 のアクセスレベルと **Automatic memory updates** のチェックボックスを置き換えたもので、変更は新しいセッションに適用される。同じマシンの Kiro IDE と Kiro CLI はこの設定を共有する
+  - **端末間の同期**: `config` で **Sync memories across your account** を選んで `Space` を押す。記録は Kiro のアカウントに保たれ、サインインするすべての端末と Kiro Web で使える。設定はアカウント全体で 1 つで、Memory がオンの端末だけが同期する。同期はセッションの開始時と、実行中は約 5 分ごとに行われる。API キーでのサインインでは使えない。Enterprise Management の適用を受けるプロファイルでは、管理者が先に許可する（`cloud_memory.enabled`）
+  - **取り込み・書き出し**: `/memories` の import が、別のアシスタントまたは `.jsonl` ファイルから記録を取り込み、export が記録をクリップボードにコピーするか `kiro-memories.jsonl` として保存する。v3.9.0 で、取り込みと書き出しがすべての利用者に開かれた（公式 [v3.9](https://kiro.dev/changelog/cli/3-9/) の Fixes。CLI 内蔵 changelog 3.9.0 は「`/memories` import and export work for every user instead of saying they are coming soon」）。同じく v3.9.0 で、同じマシンの Kiro IDE で選んだ同期の設定が、再起動なしで Kiro CLI に届くようになった（公式 [v3.9](https://kiro.dev/changelog/cli/3-9/) の Fixes）
+  - **一覧の同期の状態**: `/memories` の list が、各記録のスコープの後に `synced`・`not synced yet`・`kept on this machine` などの状態を示す
+  - CLI 内蔵 changelog（実機 3.8.0）の「Kiro が各記録をどのくらいの頻度で使ったかの表示」は、公式の 3.8.0 のページにも公式 Memory にも記載がなく、内蔵 changelog のみの記述
 
 Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照してください。
 
@@ -180,6 +185,7 @@ Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照して
 
 ### 本サイト
 
+- [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md)
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md)
 - [55. v3.0 新機能](55_v30NewFeatures.md)
 - [54. v2.35〜v2.37 新機能（Approve for me）](54_v237NewFeatures.md)
@@ -195,6 +201,7 @@ Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照して
 
 ### 公式情報源
 
+- [Kiro CLI Changelog: Memory Across Devices（v3.8.0）](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/)
 - [Kiro CLI Changelog v3.7](https://kiro.dev/changelog/cli/3-7/)
 - [Kiro CLI Changelog v3.6](https://kiro.dev/changelog/cli/3-6/)
 - [Kiro CLI Changelog v3.5](https://kiro.dev/changelog/cli/3-5/)
@@ -213,5 +220,5 @@ Memory の全体は [48. v2.29 新機能](48_v229NewFeatures.md) を参照して
 - [Agent harness](https://kiro.dev/docs/cli/agent-harness/)
 - `kiro-cli version --changelog=all` / `kiro-cli settings list --all` / `kiro-cli mcp idp --help`（実機 3.8.0）
 
-**最終更新**: 2026-12-01
-**対象バージョン**: Kiro CLI v3.8.0（v3.4.0〜v3.8.0 とパッチ版 v3.6.1・v3.6.2・v3.7.1。V3 が既定のハーネス。v3.8.0 は公式 Changelog 未掲載）
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v3.8.0（v3.4.0〜v3.8.0 とパッチ版 v3.6.1・v3.6.2・v3.7.1。V3 が既定のハーネス。v3.8.1 以降は 58）

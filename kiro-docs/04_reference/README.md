@@ -12,10 +12,10 @@
 
 | # | ファイル | 内容 | 公式情報源 | 公式更新日 |
 |---|--------|------|----------|----------|
-| 01 | [Settings](01_settings.md) | 全設定項目（公式8カテゴリ）と環境変数 | https://kiro.dev/docs/reference/settings/ | 2026-11-30 |
-| 02 | [Slash Commands](02_slash-commands.md) | 全スラッシュコマンド（53種）とキーボードショートカット | https://kiro.dev/docs/reference/slash-commands/ | 2026-11-24 |
-| 03 | [CLI Commands](03_cli-commands.md) | `kiro-cli` コマンド全16種（うち `translate`・`doctor`・`theme`・`inline` は 3.0.0 で廃止）、グローバル引数、セッション管理 | https://kiro.dev/docs/reference/cli-commands/ | 2026-11-18 |
-| 04 | [Built-in Tools](04_built-in-tools.md) | 組み込みツール18種（read/glob/grep/write/shell/aws/web_search/web_fetch/introspect/code/tool_search/delegate/subagent/report/knowledge/thinking/todo/session） | https://kiro.dev/docs/reference/built-in-tools/ | 2026-11-03（本文の照合日は 2026-08-04。冒頭の V3 との関係の注記だけ 2026-11-03 版と照合） |
+| 01 | [Settings](01_settings.md) | 全設定項目（公式 Settings の構成に対応）と環境変数 | https://kiro.dev/docs/reference/settings/ | 2026-12-08 |
+| 02 | [Slash Commands](02_slash-commands.md) | 全スラッシュコマンド（54種）とキーボードショートカット | https://kiro.dev/docs/reference/slash-commands/ | 2026-12-08 |
+| 03 | [CLI Commands](03_cli-commands.md) | `kiro-cli` コマンド全16種（うち `translate`・`doctor`・`theme`・`inline` は 3.0.0 で廃止）、グローバル引数、セッション管理 | https://kiro.dev/docs/reference/cli-commands/ | 2026-12-08 |
+| 04 | [Built-in Tools](04_built-in-tools.md) | 組み込みツール18種（read/glob/grep/write/shell/aws/web_search/web_fetch/introspect/code/tool_search/delegate/subagent/report/knowledge/thinking/todo/session） | https://kiro.dev/docs/reference/built-in-tools/ | 2026-12-08（照合の範囲は冒頭の V3 との関係の注記と `aws` の節。ほかの節の照合日は 2026-08-04） |
 
 ---
 
@@ -65,10 +65,10 @@
 
 | 公式ページ | 更新日 |
 |----------|------|
-| Settings | 2026-11-30 |
-| Slash Commands | 2026-11-24 |
-| CLI Commands | 2026-11-18 |
-| Built-in Tools | 2026-11-03（本文の照合日は 2026-08-04） |
+| Settings | 2026-12-08 |
+| Slash Commands | 2026-12-08 |
+| CLI Commands | 2026-12-08 |
+| Built-in Tools | 2026-12-08（照合の範囲は冒頭の注記と `aws` の節。ほかの節の照合日は 2026-08-04） |
 
 ---
 
@@ -84,7 +84,7 @@
 
 ### 本サイト
 
-- [機能詳細ガイド (01_features/)](../01_features/README.md) — 57機能の詳細解説
+- [機能詳細ガイド (01_features/)](../01_features/README.md) — 58機能の詳細解説
 - [アップデート情報 (02_update/)](../02_update/README.md) — バージョン履歴と主要変更
 - [デプロイ・環境構築 (03_deployment/)](../03_deployment/README.md) — インストール手順
 - [メタドキュメント (05_meta/)](../05_meta/) — 品質保証関連
@@ -97,8 +97,9 @@
 
 ---
 
-**Page updated**: 2026-12-01（v3.4.0〜v3.8.0対応: 機能数 57 に同期、スラッシュコマンドを 42 種から 53 種に（V3 のコマンド 11 件の節を追加）。Settings に実機 3.8.0 の 150 キーすべて（補遺 34 件、存在のみの 11 件を含む）と `auth.portalUrl`・`chat.notificationSound`・telemetry の値の制約、CLI Commands に `kiro-cli mcp idp`・`kiro-cli profile`・`chat` の新しいフラグを追加。公式更新日の表を HTML の Page updated（各ページ個別）に更新）
-**前回更新**: 2026-11-17（v3.0.0〜v3.3.0対応: 機能数 56 に同期（スラッシュコマンドは 42 種のまま）。Settings に `chat.agentEngine`・`compaction.autoCompactionThreshold`・`chat.enableSessionRecap`・`chat.keybindings.viewDiagram`・`KIRO_DEFAULT_SETTINGS`、CLI Commands に `translate`・`doctor`・`theme`・`inline` の廃止、Slash Commands に `/copy N` を反映）
-**前回更新**: 2026-11-03（v2.34.1〜v2.37.1対応: 機能数 54 に同期（スラッシュコマンドは 42 種のまま）。Settings に `app.warnOnElevatedPrivileges`・`acp.agentEngine` を追加し `chat.enableAutoAgentUpgrade` を補遺から公式の表へ移した。CLI Commands に `KIRO_RUNTIME_DIR` を追加。Settings と CLI Commands は、公式（更新日 2026-11-02）の設定キー・フラグ・環境変数の名前を本サイトと突き合わせ、本サイトにないのは CLI Commands の `kiro-cli update` の `--check`・`--force`・`--rollout` のみ（既存の未収録。`--relaunch-dashboard` の既定値にも公式との食い違いが残る）。説明文の内容の照合は今回の版に関わる箇所に限る。Slash Commands の更新日（2026-10-30）は `/permissions` の節だけを照合したため、表の日付は据え置き）
-**前々回更新**: 2026-10-25（v2.33.1・v2.34.0対応: 機能数 53 に同期（スラッシュコマンドは 42 種のまま）。Settings に `chat.workflowLaunch` ほか、Slash Commands の `/model` に `edit` と V3 のモデルフォールバック、CLI Commands に `chat --trust-workspace` と `mcp add --agent` を追加し、「公式リファレンス公開日」の表の Settings を更新。Slash Commands は `/model` の節だけを公式（更新日 2026-10-24）と照合したため、表の日付は据え置き）
-**3 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0対応: 機能数 52 に同期（スラッシュコマンドは 42 種のまま）、Settings・Slash Commands・CLI Commands の公式更新日を更新し、「公式リファレンス公開日」の表を一覧表と同じ値に揃えた。Built-in Tools は公式ページとの全ツール節の突合が未実施のため 2026-08-04 のまま）／ 前回 2026-10-04（v2.22.0〜v2.27.1対応: 機能数 46・スラッシュコマンド 42 種（`/fullscreen`）に同期、Settings・Slash Commands・CLI Commands の公式更新日を更新）／ 前回 2026-07-25（v2.13.1・v2.14.0〜v2.14.2対応: 機能数 34 に同期。Settings に `/model`・`/effort` のセッション限定化を反映）／ 前回 2026-06-28（v2.7.0/v2.6.1対応: Slash Commands を公式 2026-06-12 版に更新、`/goal`・Queue Steering キーバインド追加 ／ v2.8.0・V3 Early Access 対応: v3（`--v3`）コマンドは [09_v3/](../09_v3/README.md) 参照の注記を追加、機能数 30 に同期 ／ v2.10.0・v2.9.0対応: Settings に `chat.disableInheritingDefaultResources` を追記（出典: カスタムエージェント設定リファレンス 2026-06-26）、機能数 31 に同期）
+**Page updated**: 2026-12-10（v3.8.1〜v3.10.0対応: 機能数 58 に同期、スラッシュコマンドを 53 種から 54 種に（`/review` の節を追加）。Settings の構成の記述を公式 Settings の構成（Page updated: December 8, 2026 で「Settings reference」の H3 は 12）に合わせて直した。公式更新日の表は、各ファイルで公式（Settings・Slash Commands・CLI Commands は全体、Built-in Tools は冒頭の注記と `aws` の節）と照合したうえで、HTML の Page updated（各ページ個別。いずれも December 8, 2026）に更新）
+**前回更新**: 2026-12-01（v3.4.0〜v3.8.0対応: 機能数 57 に同期、スラッシュコマンドを 42 種から 53 種に（V3 のコマンド 11 件の節を追加）。Settings に実機 3.8.0 の 150 キーすべて（補遺 34 件、存在のみの 11 件を含む）と `auth.portalUrl`・`chat.notificationSound`・telemetry の値の制約、CLI Commands に `kiro-cli mcp idp`・`kiro-cli profile`・`chat` の新しいフラグを追加。公式更新日の表を HTML の Page updated（各ページ個別）に更新）
+**前々回更新**: 2026-11-17（v3.0.0〜v3.3.0対応: 機能数 56 に同期（スラッシュコマンドは 42 種のまま）。Settings に `chat.agentEngine`・`compaction.autoCompactionThreshold`・`chat.enableSessionRecap`・`chat.keybindings.viewDiagram`・`KIRO_DEFAULT_SETTINGS`、CLI Commands に `translate`・`doctor`・`theme`・`inline` の廃止、Slash Commands に `/copy N` を反映）
+**3 回前の更新**: 2026-11-03（v2.34.1〜v2.37.1対応: 機能数 54 に同期（スラッシュコマンドは 42 種のまま）。Settings に `app.warnOnElevatedPrivileges`・`acp.agentEngine` を追加し `chat.enableAutoAgentUpgrade` を補遺から公式の表へ移した。CLI Commands に `KIRO_RUNTIME_DIR` を追加。Settings と CLI Commands は、公式（更新日 2026-11-02）の設定キー・フラグ・環境変数の名前を本サイトと突き合わせ、本サイトにないのは CLI Commands の `kiro-cli update` の `--check`・`--force`・`--rollout` のみ（既存の未収録。`--relaunch-dashboard` の既定値にも公式との食い違いが残る）。説明文の内容の照合は今回の版に関わる箇所に限る。Slash Commands の更新日（2026-10-30）は `/permissions` の節だけを照合したため、表の日付は据え置き）
+**4 回前の更新**: 2026-10-25（v2.33.1・v2.34.0対応: 機能数 53 に同期（スラッシュコマンドは 42 種のまま）。Settings に `chat.workflowLaunch` ほか、Slash Commands の `/model` に `edit` と V3 のモデルフォールバック、CLI Commands に `chat --trust-workspace` と `mcp add --agent` を追加し、「公式リファレンス公開日」の表の Settings を更新。Slash Commands は `/model` の節だけを公式（更新日 2026-10-24）と照合したため、表の日付は据え置き）
+**5 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0対応: 機能数 52 に同期（スラッシュコマンドは 42 種のまま）、Settings・Slash Commands・CLI Commands の公式更新日を更新し、「公式リファレンス公開日」の表を一覧表と同じ値に揃えた。Built-in Tools は公式ページとの全ツール節の突合が未実施のため 2026-08-04 のまま）／ 前回 2026-10-04（v2.22.0〜v2.27.1対応: 機能数 46・スラッシュコマンド 42 種（`/fullscreen`）に同期、Settings・Slash Commands・CLI Commands の公式更新日を更新）／ 前回 2026-07-25（v2.13.1・v2.14.0〜v2.14.2対応: 機能数 34 に同期。Settings に `/model`・`/effort` のセッション限定化を反映）／ 前回 2026-06-28（v2.7.0/v2.6.1対応: Slash Commands を公式 2026-06-12 版に更新、`/goal`・Queue Steering キーバインド追加 ／ v2.8.0・V3 Early Access 対応: v3（`--v3`）コマンドは [09_v3/](../09_v3/README.md) 参照の注記を追加、機能数 30 に同期 ／ v2.10.0・v2.9.0対応: Settings に `chat.disableInheritingDefaultResources` を追記（出典: カスタムエージェント設定リファレンス 2026-06-26）、機能数 31 に同期）

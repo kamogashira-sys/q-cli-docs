@@ -54,6 +54,7 @@ Smart Hooks は、これらの要求を **エージェント設定ファイル�
 - [v2.28.0・v2.29.0での進化](#v2280v2290での進化)
 - [v3.1.0 での進化](#v310-での進化precompactpostcompact)
 - [v3.4.0〜v3.8.0での進化](#v340v380での進化2026-11-162026-11-30リリース)
+- [v3.9.0・v3.10.0での進化](#v390v3100での進化2026-12-072026-12-08リリース)
 - [関連リンク](#関連リンク)
 
 ---
@@ -630,12 +631,13 @@ CLI V3 のセッションで、会話の compaction の前後に動く 2 つの�
 
 - **`PreCompact`**: 手動（`/compact`）、自動、コンテキストの溢れからの回復、別のモデルへの引き継ぎの compaction の前に動く。終了コード 0 は compaction を続け、標準出力（3,000 文字まで）をエージェントのコンテキストに加える。終了コード 2 は compaction を取り消し、会話はそのまま残る
 - **`PostCompact`**: 要約が古い履歴に置き換わったあとに動く。標準入力の JSON に `summary`（3,000 文字まで）と `summary_path`（要約全体のファイル）が入る。compaction を取り消せず、要約も変えられず、マッチャーを取らない
+- ※v3.9.0 以降は、`PreCompact`・`PostCompact` の両方で `matcher` が compaction の理由を選ぶ（→ [v3.9.0・v3.10.0での進化](#v390v3100での進化2026-12-072026-12-08リリース)）
 
 詳細は [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) を参照してください。
 
 ## v3.4.0〜v3.8.0での進化（2026-11-16〜2026-11-30リリース）
 
-CLI V3 のセッションで、Hook でできることが次のとおり増えました（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-30。公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)）。上の「Exit Code による制御」は CLI 2.x の説明で、V3 の終了コードの扱いはトリガーごとに次のとおりです。v3.8.0 には Hook の変更はありません（内蔵 changelog の 3 項目に該当なし）。
+CLI V3 のセッションで、Hook でできることが次のとおり増えました（公式 [Hook types](https://kiro.dev/docs/hooks/types/)、Page updated: 2026-11-30。公式 Changelog [v3.4](https://kiro.dev/changelog/cli/3-4/)・[v3.6](https://kiro.dev/changelog/cli/3-6/)・[v3.7](https://kiro.dev/changelog/cli/3-7/)）。上の「Exit Code による制御」は CLI 2.x の説明で、V3 の終了コードの扱いはトリガーごとに次のとおりです。v3.8.0 には Hook の変更はありません（公式 [Memory Across Devices](https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/) の 5 項目に該当なし）。
 
 ### V3 で使えるトリガーの一覧
 
@@ -777,6 +779,33 @@ V3 では、Hook の出力が 3,000 文字を超えると、Kiro が全文をフ
 
 詳細は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) を参照してください。
 
+## v3.9.0・v3.10.0での進化（2026-12-07・2026-12-08リリース）
+
+CLI V3 のセッションの Hook に、次の変更がありました（公式 [Hook types](https://kiro.dev/docs/hooks/types/#pre-compaction)、Page updated: December 8, 2026。公式 Changelog [v3.9](https://kiro.dev/changelog/cli/3-9/)・[v3.10](https://kiro.dev/changelog/cli/3-10/)）。
+
+### compaction の理由を選ぶ `matcher`（v3.9.0）
+
+- `PreCompact`・`PostCompact` の `matcher` に、compaction の理由を選ぶ正規表現を書く。理由は `manual`・`auto`・`overflow`・`model_handoff` で、手動の compaction だけを選ぶには `^manual$` を使う
+- `matcher` がないか `*` なら、すべての理由で動く
+- ⚠ 3.9.0 より前は、Kiro がこの `matcher` を無視していた。以前に設定した値は、3.9.0 以降は compaction を絞り込む。すべての compaction で動かし続けるには、`matcher` を削除するか `*` にする
+- 手動の `/compact` で始まった `PreCompact`・`PostCompact` のコマンドの Hook は、設定した `timeout` を使う（v3.9.0 の修正）
+
+### Power の Hook（v3.9.0）
+
+Agent Plugins 1.1 で作った Power が、ルートの `hooks.json` で独自の Hook を持てるようになりました（公式 [Powers create](https://kiro.dev/docs/powers/create/)、Page updated: December 8, 2026）。
+
+- Power のハンドラーは、本ページの Hook（native Hooks）の終了コードの規則を使わない。イベントを 1 つの JSON オブジェクトとして標準入力で受け取り、イベントの出力スキーマに合う JSON オブジェクトを 1 つ出すか、何も出さない。それ以外の結果（0 以外の終了コードを含む）は失敗として扱われ、Kiro はハンドラーが何も言わなかったものとして続ける
+- `plugin.json` の `$schema` は 1.1.0 にする。古い manifest の隣にある `hooks.json` と、版が `plugin.json` と違う構成要素のファイルを、Kiro は拒否する
+- 不正な `hooks.json` があると、その Agent Plugin は Hook・スキル・MCP サーバーを含めて読み込まれない
+- Hook は手元のマシンでコマンドを実行するため、インストールする前に Power の Hook を確認する
+- ACP の `--workspace-trust=untrusted` で開いたワークスペースでは、Hook を含む Agent Plugin を読み込まない（公式 [ACP](https://kiro.dev/docs/cli/acp/#choose-workspace-trust)、Page updated: December 8, 2026）
+
+### `UserPromptSubmit` が拒否した入力（v3.10.0）
+
+ターンの実行中に入力したメッセージを `UserPromptSubmit` Hook が拒否したとき、そのメッセージがモデルに届かなくなりました（公式 [v3.10](https://kiro.dev/changelog/cli/3-10/) の Fixes）。
+
+詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) を参照してください。
+
 ## 関連リンク
 
 ### 関連機能（本サイト）
@@ -810,7 +839,8 @@ V3 では、Hook の出力が 3,000 文字を超えると、Kiro が全文をフ
 
 ### 公式情報源
 
-- [Hook types](https://kiro.dev/docs/hooks/types/)（Page updated: 2026-11-30。V3 の Hook の現行仕様。末尾の「v3.1.0 での進化」「v3.4.0〜v3.8.0での進化」の出典）
+- [Hook types](https://kiro.dev/docs/hooks/types/)（V3 の Hook の現行仕様。末尾の「v3.1.0 での進化」「v3.4.0〜v3.8.0での進化」の出典は Page updated: 2026-11-30 の版、「v3.9.0・v3.10.0での進化」の出典は December 8, 2026 の版）
+- [Powers create](https://kiro.dev/docs/powers/create/)（Page updated: December 8, 2026。「v3.9.0・v3.10.0での進化」の Power の Hook の出典）
 - [CLI 2.x reference - Hooks](https://kiro.dev/docs/cli/2x-reference/#hooks)（公式ページ最終更新: 2026-08-04。本ページが解説するCLI 2.x仕様の要約が残る唯一の公式ページ）
 - [Agent Configuration Reference - hooks field](https://kiro.dev/docs/custom-agents/configuration-reference#hooks-field)（CLI 3.0 / IDE 1.0向けの現行仕様。参考として掲載）
 - [Agent Configuration Reference - tools field](https://kiro.dev/docs/custom-agents/configuration-reference#tools-field)（同上）
@@ -818,5 +848,5 @@ V3 では、Hook の出力が 3,000 文字を超えると、Kiro が全文をフ
 
 ---
 
-**Page updated**: 2026-12-01（v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
-**公式ページ最終更新**: 2026-04-13（本ページが解説する CLI 2.x の出典の日付。末尾の V3 の節の出典 Hook types は 2026-11-30、CLI 2.x reference は 2026-08-04）
+**Page updated**: 2026-12-10（v3.9.0・v3.10.0 の進化（compaction の `matcher`、Power の Hook、`UserPromptSubmit`）を追加。前回 2026-12-01: v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
+**公式ページ最終更新**: 2026-04-13（本ページが解説する CLI 2.x の出典の日付。末尾の V3 の節の出典 Hook types は v3.4.0〜v3.8.0 の節が 2026-11-30、v3.9.0・v3.10.0 の節が 2026-12-08、CLI 2.x reference は 2026-08-04）

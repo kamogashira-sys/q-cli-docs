@@ -480,7 +480,18 @@ Kiro CLI 3.0.0 以降、`kiro-cli acp` は、`--agent-engine` フラグも `acp.
 
 - **V3 の `session/new` の既定（v3.5.0、2026-11-17）**: 上の `--agent`・`--model` は **V2 のエンジンだけ**に効きます。V3 のセッションをクライアントが `session/new` で作ると、`chat.defaultAgent` と `chat.defaultModel` の設定で始まります。クライアントが `session/new` で選んだモード・モデル（`_meta.kiro.modeId`・`_meta.kiro.modelId`）はそのまま保たれ、`session/load` は影響を受けません。セッションが提供しない既定は読み飛ばされ、セッションは続きます。標準エラーに `warning: chat.defaultModel "<id>" is not available, so the session keeps its default model` などの警告が出ます（公式 [ACP](https://kiro.dev/docs/cli/acp/)、Page updated: 2026-11-24）。上の「v1.26.0での変更点」の `--agent`・`--model` の説明は、V2 のエンジンの場合です
 - **V2 エージェント設定の自動アップグレード（v3.6.0、2026-11-23）**: V3 のエージェントで動く `kiro-cli acp` は、起動前に、対象の V2 エージェント設定をアップグレードします。`chat.enableAutoAgentUpgrade` を `false` にすると、自動のアップグレードを行いません（同公式ページ、公式 [Changelog v3.6](https://kiro.dev/changelog/cli/3-6/)）
-- **`kiro-cli acp --login`**: 実機 3.8.0 の `kiro-cli acp --help` に、`--login`（「Log in interactively and exit, for ACP clients that run terminal authentication」）があります。ターミナル認証を行う ACP クライアント向けのオプションです。上の「ターミナルでのサインイン（v2.37.0）」は `--login` に触れておらず、両者の関係は未確認です。導入版は、公式 Changelog 3-4〜3-7 に記載がなく、**公式に記載がありません**。`--effort`・`--trust-all-tools`・`--trust-tools` も V2 のエンジンだけに効きます（実機の `--help`）
+- **`kiro-cli acp --login`**: 実機 3.10.0 の `kiro-cli acp --help` に、`--login`（「Log in interactively and exit, for ACP clients that run terminal authentication」）があります。ターミナル認証を行う ACP クライアント向けのオプションです。公式 [CLI commands](https://kiro.dev/docs/reference/cli-commands/)（Page updated: December 8, 2026）の `kiro-cli acp` の表にも `--login`（端末で Kiro のサインインを行い、サーバーを起動せずに終了する。サインインの後に ACP クライアントを接続し直す）があります。上の「ターミナルでのサインイン（v2.37.0）」は `--login` に触れておらず、両者の関係は未確認です。導入版は、公式 Changelog（系列ページ 1-20〜3-10、専用ページ 3-2-1・3-8-1、名前付きページ Memory Across Devices）に記載がなく、**公式に記載がありません**。`--effort`・`--trust-all-tools`・`--trust-tools` も V2 のエンジンだけに効きます（実機の `--help`）
+
+## v3.8.1・v3.9.0 での変更点（保存済みの設定・ワークスペースの信頼）
+
+- **保存済みの compaction と Tool Search の設定（v3.8.1、2026-12-01）**: `kiro-cli acp` で始めた V3 のセッションが、保存済みの compaction と Tool Search の設定を使うようになりました（公式 [Changelog v3.8.1](https://kiro.dev/changelog/cli/3-8-1/) の Fixes）
+- **ワークスペースの信頼（v3.9.0、2026-12-07）**: ACP クライアントが、ワークスペースを信頼するかを Kiro に伝えられるようになりました。`kiro-cli acp --agent-engine=v3` の起動に `--workspace-trust=trusted` または `--workspace-trust=untrusted` を付けます。フラグがなければ信頼する扱いになり、このフラグは `--agent-engine=v3` のときだけ働きます。信頼しないワークスペースでは、グローバルのものを含めて Hook を実行せず、ワークスペースのエージェントと MCP サーバーを読み込まず、Hook を含む Agent Plugin も読み込みません（公式 [ACP の Choose workspace trust](https://kiro.dev/docs/cli/acp/#choose-workspace-trust)、Page updated: December 8, 2026）。実機 3.10.0 の `kiro-cli acp --help` には `--workspace-trust <TRUST>`（`trusted`・`untrusted`、v3 engine only）があります
+
+```bash
+kiro-cli acp --agent-engine=v3 --workspace-trust=untrusted
+```
+
+`kiro-cli chat` の `--trust-workspace` とは別のフラグです（→ [52. v2.33 新機能](52_v233NewFeatures.md)、[58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#acp-のワークスペースの信頼v390)）。
 
 ## 関連リンク
 
@@ -515,5 +526,5 @@ Kiro CLI 3.0.0 以降、`kiro-cli acp` は、`--agent-engine` フラグも `acp.
 
 ---
 
-**最終更新**: 2026-12-01（v3.5.0・v3.6.0 の変更と `acp --login` を追記）
-**対象バージョン**: Kiro CLI v1.25.0+（v3.5.0 V3 の `session/new` の既定・v3.6.0 自動アップグレード、v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）
+**最終更新**: 2026-12-10（v3.8.1 の保存済みの設定と v3.9.0 の `--workspace-trust` を追記）
+**対象バージョン**: Kiro CLI v1.25.0+（v3.9.0 `--workspace-trust`・v3.8.1 保存済みの設定の使用・v3.5.0 V3 の `session/new` の既定・v3.6.0 自動アップグレード、v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）

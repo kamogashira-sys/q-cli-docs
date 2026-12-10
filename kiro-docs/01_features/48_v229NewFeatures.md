@@ -21,13 +21,15 @@ Kiro が作業から有用なコンテキストを学び、後のセッション
 
 - Memory は Kiro のエージェントハーネスの一部で、リポジトリのコマンドや規約、訂正、デバッグで得た知見、すでに除外した方法、好みの作業の進め方を覚えられる
 - 各メモリは、タイトル・説明・内容を持つ記録で、過去の会話のコピーではない
-- メモリはユーザーアカウントごとにローカルへ保存され、ワークスペースごとではない。同じマシンの Kiro IDE と Kiro CLI は保存されたメモリを共有するが、Memory の設定は各アプリが別々に持つ
+- メモリはユーザーアカウントごとにローカルへ保存され、ワークスペースごとではない。同じマシンの Kiro IDE と Kiro CLI は保存されたメモリを共有するが、Memory の設定は各アプリが別々に持つ（※Kiro IDE 1.6.2・Kiro CLI 3.8.0 以降は、1 つの Memory の設定も共有する。公式 [Memory](https://kiro.dev/docs/memory/)、Page updated: December 9, 2026）
 - Memory は現在の会話・Steering・参照資料を置き換えない。常に守らせたいルールは Steering に書く（→ [23. Steering](23_Steering.md)）
 - Kiro CLI の Memory には V3 が必要
 
 ### アクセスレベルの設定（`/memories` > `config`）
 
 ローカルの V3 セッションで `/memories` と入力し、`config` を選んで、アクセスレベルを選びます。`read & write` を選んだ場合は、**Automatic memory updates** のオン・オフを選べます。
+
+> **v3.8.0 以降の画面**: Kiro CLI 3.8.0 以降の `config` は、**Use and create new memories**・**Use but don't create**・**Off** の 3 つを示します。下の 3 段階のアクセスレベルと **Automatic memory updates** は、公式 [Memory](https://kiro.dev/docs/memory/)（Page updated: December 9, 2026）が「In Kiro CLI 3.5.0, … instead」として分けて説明している画面です。3.8.0 以降の画面と端末間の同期は [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md#memoriesv340v350v380) を参照してください。
 
 | アクセス | 動作（公式 Memory） |
 |---------|--------------------|
@@ -67,7 +69,9 @@ command=get, title=seed-db-before-integration-tests
 | `memory.mode` | Default memory access for new sessions: `read_write`, `read_only`, or `disabled`; requires the KAS engine |
 | `memory.reflection` | Automatic memory updates for new sessions; takes effect only with `read_write` access（boolean） |
 
-`/memories` の `config` 画面の項目（`read & write`・`read only`・`off`、**Automatic memory updates**）と、上の設定キーの値（`read_write`・`read_only`・`disabled`、`reflection`）の対応は、公式に記載がありません。実機の説明文の対応は読み取れますが、画面操作との対応は**未確認**です。説明にある「KAS engine」という名称は公式ドキュメントに記載がありません。ただし、公式 [Memory](https://kiro.dev/docs/memory/)（公式更新日 2026-10-24）は、Kiro CLI の Memory に V3 が必要で、`/memories` → `config` でアクセスレベルを選ぶと説明しています。
+`/memories` の `config` 画面の項目（`read & write`・`read only`・`off`、**Automatic memory updates**）と、上の設定キーの値（`read_write`・`read_only`・`disabled`、`reflection`）の対応は、公式に記載がありません。実機の説明文の対応は読み取れますが、画面操作との対応は**未確認**です。説明にある「KAS engine」という名称は公式ドキュメントに記載がありません。ただし、公式 [Memory](https://kiro.dev/docs/memory/)（Page updated: December 9, 2026）は、Kiro CLI の Memory に V3 が必要で、`/memories` → `config` で Kiro がメモリをどう使うかを選ぶと説明しています。
+
+※公式 Memory（Page updated: December 9, 2026）は、Kiro CLI 3.8.0 以降の `config` の選択肢を Use and create new memories・Use but don't create・Off の 3 つとし、上の 3 段階を 3.5.0 の画面として分けて説明しています。実機 3.10.0 の `settings list --all` でも `memory.mode` の値は `read_write`・`read_only`・`disabled` のままで、3.8.0 以降の 3 つの選択肢と設定キーの値の対応も、公式に記載がなく**未確認**です。
 
 ### 公式ドキュメントでの確認状況
 
@@ -232,5 +236,5 @@ Classic と V2 の Knowledge 検索が、すべてのベースにわたる 1 つ
 - [Knowledge Management](https://kiro.dev/docs/cli/experimental/knowledge-management/)
 - `kiro-cli settings list --all` / `kiro-cli agent --help` / `kiro-cli agent upgrade --help` / `kiro-cli acp --help`（実機 2.33.0）
 
-**最終更新**: 2026-10-25
-**対象バージョン**: Kiro CLI v2.29.0+（Memory・V3 ACP／MCP の挙動変更は V3 Early Access、`agent upgrade` は V2・V3 の両方が読む形式へ変換するコマンド）
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v2.29.0+（Memory・V3 ACP／MCP の挙動変更は V3 Early Access、`agent upgrade` は V2・V3 の両方が読む形式へ変換するコマンド。v3.8.0 以降の `/memories` の画面への注記を含む）

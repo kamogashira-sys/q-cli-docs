@@ -12,13 +12,13 @@ Kiro CLIの全バージョンアップ履歴を確認するには、以下のコ
 kiro-cli version --changelog=all
 ```
 
-このコマンドで確認できるのは、実機が内蔵 changelog として保持している直近の版だけです（3.8.0 の実機では 3.7.1 と 3.8.0 の 2 版）。それより前の版は[公式 Changelog](https://kiro.dev/changelog/cli/) を参照してください。
+このコマンドで確認できるのは、実機が内蔵 changelog として保持している直近の版だけです（3.10.0 の実機では 3.9.0 と 3.10.0 の 2 版）。それより前の版は[公式 Changelog](https://kiro.dev/changelog/cli/) を参照してください。
 
 ## 📋 ドキュメント一覧
 
 ### [01_changelog.md](01_changelog.md)
 - **内容**: Kiro CLIの包括的な変更履歴
-- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.8.0（本サイト反映済。v3.0.0 で V3 が対話型の既定）
+- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.10.0（本サイト反映済。v3.0.0 で V3 が対話型の既定）
 - **更新頻度**: 新バージョンリリース時
 - **情報源**: 公式changelog、Zenn記事、`kiro-cli version --changelog=all`
 
@@ -26,7 +26,11 @@ kiro-cli version --changelog=all
 
 | バージョン | リリース日 | 主要機能 | 概要 |
 |-----------|-----------|----------|------|
-| **v3.8.0** | 2026-11-30 | `/memories` の同期・取り込み・書き出し（公式 Changelog 未掲載。CLI 内蔵 changelog のみ） | 記録の端末間の同期、記録に関する 3 つの選択肢（内容は内蔵 changelog に記載がなく未確認）、取り込み・書き出し、利用頻度の表示。公式 Memory は取り込みの `Memory imported` の表示だけを記載し、動作の詳細は未確認 |
+| **v3.10.0** | 2026-12-08 | `!` のライブターミナルカード・`chat.mouseCapture` | fullscreen の `!` コマンドの対話型のプログラム（`Ctrl+\`）、ダブルクリック／トリプルクリックのコピー、シェルの変数の権限ルール、MCP サーバーごとのサインイン、アップグレードしたエージェントのファイルパス規則、V2 の `use_aws` の制限 |
+| **v3.9.0** | 2026-12-07 | バックグラウンドジョブ・Power の Hook | `Ctrl+B`・Jobs monitor・Auto background、Agent Plugins 1.1 の `hooks.json`、`/model` のピッカーの再設計、Spec mode のサブエージェントの削減、compaction の Hook の `matcher`、ACP の `--workspace-trust`、`oauth.issuer` |
+| **v3.8.2** | 2026-12-03 | バグ修正と安定性の改善 | 公式 v3.8.1 のページの Patches 節の 1 項目 |
+| **v3.8.1** | 2026-12-01 | Kiro reviewer (Preview)（`/review`） | V2 の AWS 呼び出しの承認、`kiro-cli acp` の V3 セッションの保存済みの設定、tmux でのコピーと入力の遅れ、`/sessions` の検索、`--no-interactive` の MCP の接続待ち |
+| **v3.8.0** | 2026-11-30 | `/memories` の端末間の同期・取り込み・書き出し | 公式の名前付きページ Memory Across Devices。**Sync memories across your account**、Use and create new memories／Use but don't create／Off の 3 つの選択肢（3.5.0 のアクセスレベルを置き換え）、一覧の同期の状態（`synced` など） |
 | **v3.7.1** | 2026-11-27 | `.agents/skills` からのスキルの読み込み | ホームと各ワークスペースの `.agents/skills`（`.kiro/skills` が優先）、不正な YAML のフロントマターのスキル、Power の範囲外のリンクの読み飛ばし |
 | **v3.7.0** | 2026-11-27 | `UserPromptSubmit` Hook でプロンプトを拒否・MCP サーバーのスキル・`/sandbox` の `fsMode` | 終了コード 2 または `{"decision":"block"}` でプロンプトを送らない、`mcp/<server>::<skill>` のハンドル、組織のサンドボックス設定、OSC 7577 による再開 |
 | **v3.6.2** | 2026-11-25 | 権限のプロンプトから Approve for me を有効化 | V3 のヘッドレスの `--agent kiro_default`・`kiro_planner`、`lean` でのツール呼び出しの理由、`Ctrl+O` |
@@ -554,7 +558,16 @@ timeline
         2026-11-27 : v3.7.0・v3.7.1
                    : UserPromptSubmit Hook・MCP のスキル
         2026-11-30 : v3.8.0
-                   : /memories の同期（公式未掲載）
+                   : /memories の端末間の同期
+    section v3.8.1〜v3.10.0 reviewer・バックグラウンドジョブ・マウス
+        2026-12-01 : v3.8.1
+                   : Kiro reviewer (Preview)
+        2026-12-03 : v3.8.2
+                   : バグ修正と安定性の改善
+        2026-12-07 : v3.9.0
+                   : バックグラウンドジョブ・Power の Hook
+        2026-12-08 : v3.10.0
+                   : ライブターミナルカード・chat.mouseCapture
 ```
 
 ## 🔗 移行情報
@@ -634,6 +647,7 @@ timeline
 - [v3.0 新機能（V3 の既定化・Classic／デスクトップアプリの廃止）](../01_features/55_v30NewFeatures.md) 🆕 - V3 が対話型の既定、Classic・デスクトップアプリ・オートコンプリートの廃止、デスクトップアプリからの移行
 - [v3.1〜v3.3 新機能（compaction の Hook・Output details・`/copy N`）](../01_features/56_v33NewFeatures.md) 🆕 - `PreCompact`・`PostCompact` Hook、セッションのクレジット、Output details、`/diagram`、`/copy N`、自動 compaction の閾値
 - [v3.4〜v3.8 新機能（Hook の拡張・MCP の組織サインイン・VPC のクラウドセッション）](../01_features/57_v34NewFeatures.md) 🆕 - `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook、`kiro-cli mcp idp`、VPC のクラウドセッション、MCP サーバーのスキル、`/recap`
+- [v3.8.1〜v3.10 新機能（Kiro reviewer・バックグラウンドジョブ・Power の Hook・ライブターミナルカード）](../01_features/58_v310NewFeatures.md) 🆕 - `/review`、`Ctrl+B` と Jobs monitor、Agent Plugins 1.1 の `hooks.json`、`!` のライブターミナルカード、`chat.mouseCapture`、MCP サーバーごとのサインイン、ACP の `--workspace-trust`
 
 ### リファレンス（辞書） 🆕
 - [04_reference/](../04_reference/README.md) — Settings / Slash Commands / CLI Commands / Built-in Tools の網羅的辞書
@@ -664,5 +678,5 @@ timeline
 
 ---
 
-**最終更新**: 2026-12-01
-**対象バージョン**: Kiro CLI v3.8.0
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v3.10.0

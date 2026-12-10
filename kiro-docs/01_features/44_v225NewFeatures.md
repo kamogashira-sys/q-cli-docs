@@ -43,6 +43,16 @@ kiro-cli powers uninstall <name>
 
 インストールした Power は、IDE と同じくプロンプト内のキーワードに応じて自動的に有効になります。Powers の表示（`/powers`）は v2.20.1、`/` コマンドピッカーへの表示は v2.21.3 で追加されています（→ [40. v2.21 新機能](40_v221NewFeatures.md)）。
 
+### v3.9.0での進化（2026-12-07リリース）
+
+Agent Plugins で作った Power について、次の変更がありました（公式 [Changelog v3.9](https://kiro.dev/changelog/cli/3-9/)、公式 [Powers create](https://kiro.dev/docs/powers/create/)、Page updated: December 8, 2026）。
+
+- ⚠ **manifest の厳格化**: Agent Plugins 1.1 の `plugin.json` で、対応するフィールドに不正な値がある Power は読み込まれない。不正な `hooks.json` がある場合も、その Agent Plugin は Hook・スキル・MCP サーバーを含めて読み込まれない
+- **Power の Hook**: V3 のセッションで、Agent Plugins 1.1 の Power が `hooks.json` で独自の Hook を持てる。Hook は手元のマシンでコマンドを実行するため、インストールする前に Power の Hook を確認する（公式 Powers create）。Hook の仕組みは [22. Hooks](22_Hooks.md) を参照
+- **MCP サーバーの Kiro のオプション**: Power の MCP サーバーの `extensions["dev.kiro"]` オブジェクトに Kiro 向けの設定を書ける。`disabled` を設定すると、Kiro はそのサーバーを読み込まない
+
+詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#power-の-hook-と-manifestv390) を参照してください。
+
 ## [V3] Output style
 
 V3 セッションで Kiro の応答の書式を選べるようになりました。選択肢には、アップグレード済みのエージェントが提供する Output style も含まれます。
@@ -107,5 +117,5 @@ V3 の Hooks 全体（`.kiro/hooks/<name>.json`、トリガー一覧）は [09_v
 - [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)
 - [Hook types](https://kiro.dev/docs/hooks/types/)
 
-**最終更新**: 2026-10-04
-**対象バージョン**: Kiro CLI v2.25.0+（`/powers install|uninstall`・Output style・`SessionEnd` は V3 Early Access）
+**最終更新**: 2026-12-10
+**対象バージョン**: Kiro CLI v2.25.0+（`/powers install|uninstall`・Output style・`SessionEnd` は V3 Early Access。v3.9.0 の Power の manifest・Hook の変更を含む）
