@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-changelog.sh - kiro-docs changelog 構造チェック
 #
 # 使用方法:

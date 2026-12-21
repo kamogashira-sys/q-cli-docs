@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for check-impact.sh
 # Purpose: 基本的な実行可能性と終了コード規約を検証する
 #

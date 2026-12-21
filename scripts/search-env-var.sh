@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # search-env-var.sh - 環境変数検索
 #
 # 使用方法:

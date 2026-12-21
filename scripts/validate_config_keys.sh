@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # scripts/validate_config_keys.sh
 # 設定キー検証スクリプト
 

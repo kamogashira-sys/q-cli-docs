@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # count-files.sh - ファイル数自動カウント
 #
 # 使用方法:

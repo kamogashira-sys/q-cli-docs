@@ -62,3 +62,9 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local environment (Mac mini migration)
+.venv/
+.envrc
+.local-bin/
+.agents/

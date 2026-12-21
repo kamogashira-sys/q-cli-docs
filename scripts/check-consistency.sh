@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-consistency.sh - 一貫性チェック
 #
 # 使用方法:

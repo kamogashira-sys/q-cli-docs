@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-freshness.sh - Kiro CLI 新バージョン検知（公式フィード vs ドキュメント）
 #
 # 使用方法:

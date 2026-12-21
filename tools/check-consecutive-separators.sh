@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Check for consecutive separator lines (--- followed by ---)
 # Detects separators with only blank lines in between (no meaningful content)
 

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for check-urls.sh
 # Purpose: Verify check-urls.sh の抽出ロジックとスキップ設計
 #

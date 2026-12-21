@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-urls.sh - URL実在性確認
 #
 # 使用方法:

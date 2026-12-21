@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-commands.sh - コマンド構文チェック
 #
 # 使用方法:

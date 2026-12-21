@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-notation.sh - kiro-docs コマンド・フラグ表記の禁止パターンチェック
 #
 # 使用方法:

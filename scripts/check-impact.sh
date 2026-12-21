@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-impact.sh - 影響範囲分析
 #
 # 使用方法:
