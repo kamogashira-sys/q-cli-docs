@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for check-consecutive-separators
 # Purpose: Verify check-consecutive-separators detects known bugs
 

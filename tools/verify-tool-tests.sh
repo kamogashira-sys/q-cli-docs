@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Verify all check tools have corresponding test files
 #
 # 走査対象:

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for [TOOL_NAME]
 # Purpose: Verify [TOOL_NAME] detects known bugs
 

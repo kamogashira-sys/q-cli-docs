@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for check-completeness.py
 # Purpose: Verify check-completeness.py detects known bugs and avoids false positives
 #

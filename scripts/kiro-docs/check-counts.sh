@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-counts.sh - kiro-docs 数値整合チェック（機能数・コマンド数の水平展開）
 #
 # 使用方法:

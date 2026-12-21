@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Tool: [TOOL_NAME]
 # Purpose: [PURPOSE]
 # Author: [AUTHOR]

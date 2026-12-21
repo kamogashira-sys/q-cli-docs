@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-dates.sh - 日付整合性チェック
 #
 # 使用方法:

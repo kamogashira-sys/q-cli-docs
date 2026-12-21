@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # scripts/validate_commands.sh
 # コマンド検証スクリプト（GitHub Actions対応版）
 

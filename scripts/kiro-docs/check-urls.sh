@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-urls.sh - kiro-docs 外部URL実在性チェック
 #
 # 使用方法:

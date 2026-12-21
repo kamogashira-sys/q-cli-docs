@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Test for check-commands.sh
 # Purpose: Verify check-commands.sh のゲートが実効性を持つこと
 #

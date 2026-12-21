@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check-consistency.sh - kiro-docs 用語・日付整合チェック
 #
 # 使用方法:
