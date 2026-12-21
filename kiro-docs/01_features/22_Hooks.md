@@ -806,6 +806,16 @@ Agent Plugins 1.1 で作った Power が、ルートの `hooks.json` で独自�
 
 詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) を参照してください。
 
+## v3.11.0〜v3.12.0での進化（2026-12-15〜2026-12-17リリース）
+
+出典: 公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)・[v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)・[v3.12](https://kiro.dev/changelog/cli/3-12/)、公式 [Hook types](https://kiro.dev/docs/hooks/types/)（Changelog の「Learn more」が示すリンク）
+
+- **信頼しないヘッドレス実行（v3.11.0）**: ヘッドレスの `kiro-cli chat` に `--workspace-trust=untrusted` を付けると、そのフォルダ自身の Hook は読み込まれず、自分の Hook を含め、Hook は実行されません。このフラグは実行をサンドボックスで囲みません
+- **Hook のメッセージのチャット表示（v3.11.1）**: 対話型の V3 セッションで、Post Tool Use Hook の `systemMessage` がチャットに表示されます（[Hook types](https://kiro.dev/docs/hooks/types/#post-tool-use)）
+- **セッションの種類の選択（v3.12.0）**: `SessionStart` と `SessionEnd` の Hook を、メインのセッション・サブエージェントのセッション・ワークフローのステップだけで動かせます（[Hook types](https://kiro.dev/docs/hooks/types/#select-sessions-for-session-start-and-session-end-hooks)）。選択の書き方は公式 Changelog に書かれておらず、本サイトでは未確認です
+
+詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#hookv3110v3111v3120) にあります。
+
 ## 関連リンク
 
 ### 関連機能（本サイト）
@@ -848,5 +858,5 @@ Agent Plugins 1.1 で作った Power が、ルートの `hooks.json` で独自�
 
 ---
 
-**Page updated**: 2026-12-10（v3.9.0・v3.10.0 の進化（compaction の `matcher`、Power の Hook、`UserPromptSubmit`）を追加。前回 2026-12-01: v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
+**Page updated**: 2026-12-22（v3.11.0〜v3.12.0 の進化（信頼しないヘッドレス実行・`systemMessage`・`SessionStart`／`SessionEnd` のセッションの種類）を追加。前回 2026-12-10: v3.9.0・v3.10.0 の進化（compaction の `matcher`、Power の Hook、`UserPromptSubmit`）を追加。前回 2026-12-01: v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
 **公式ページ最終更新**: 2026-04-13（本ページが解説する CLI 2.x の出典の日付。末尾の V3 の節の出典 Hook types は v3.4.0〜v3.8.0 の節が 2026-11-30、v3.9.0・v3.10.0 の節が 2026-12-08、CLI 2.x reference は 2026-08-04）

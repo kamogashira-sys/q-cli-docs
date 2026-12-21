@@ -190,6 +190,12 @@ Read/Write Trust Levels（制限的 → 緩い）:
 
 ---
 
+## v3.13.0 での進化（Approve for me の確認条件）
+
+Approve for me は、フラグ付きの操作について、3 回ではなく **1 回続けてブロックした後**に確認を求めるようになりました。確認を求めるまでに許すブロックの回数を変えること、すべてのブロックで確認を求めることもできます。変更は、次に Kiro CLI を起動したときに適用されます（公式 Changelog [v3.13](https://kiro.dev/changelog/cli/3-13/)。公式 [Permissions](https://kiro.dev/docs/permissions/)）。多くのツール呼び出しが同時に動くとき、Approve for me がすぐには確認を求めなくなる修正も入っています。
+
+実機 3.13.0 の `kiro-cli settings list --all` に、`approveForMe.breakerConsecutiveSteps`（続くステップの数。既定 1）と `approveForMe.breakerTotalBlocks`（合計。既定 20）があります（公式 Changelog に設定名の記載はなく、対応は説明文との照合です）。→ [設定リファレンス](../04_reference/01_settings.md)、[59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#approve-for-me-の確認条件v3130)
+
 ## 関連リンク
 
 - [CLI 2.x reference - Permissions and tool trust](https://kiro.dev/docs/cli/2x-reference/#permissions-and-tool-trust)（公式ページ最終更新: 2026-08-04。本ページが解説するCLI 2.x仕様の要約が残る唯一の公式ページ）
@@ -207,5 +213,5 @@ Read/Write Trust Levels（制限的 → 緩い）:
 
 ---
 
-**最終更新**: 2026-11-03
-**対象バージョン**: Kiro CLI v1.27.0+
+**最終更新**: 2026-12-22（v3.13.0 の Approve for me の確認条件を追記）
+**対象バージョン**: Kiro CLI v1.27.0+（v3.13.0 の Approve for me の確認条件を含む）

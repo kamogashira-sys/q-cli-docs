@@ -2,7 +2,7 @@
 
 # Kiro CLI 機能詳細ガイド
 
-> Kiro CLI の 58 機能を、それぞれ独立したページで詳細解説します。**目的から探すなら下のカテゴリ別ナビゲーション**、リリース時期・バージョンから探すなら[機能一覧表](#-機能一覧リリース情報付き)をどうぞ。リファレンス（辞書的・網羅的）は [04_reference/](../04_reference/README.md) にあります。
+> Kiro CLI の 59 機能を、それぞれ独立したページで詳細解説します。**目的から探すなら下のカテゴリ別ナビゲーション**、リリース時期・バージョンから探すなら[機能一覧表](#-機能一覧リリース情報付き)をどうぞ。リファレンス（辞書的・網羅的）は [04_reference/](../04_reference/README.md) にあります。
 
 ## 🗂️ カテゴリ別ナビゲーション
 
@@ -45,6 +45,7 @@
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — `PreCompact`・`PostCompact` Hook・セッションのクレジット表示・Output details・`/diagram`・`/copy N`・自動 compaction の閾値（v3.1.0〜v3.3.0）
 - [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook・`/recap`・`/compact` への指示・MCP のスキル・Approve for me の有効化・V3 のヘッドレス実行（v3.4.0〜v3.8.0）
 - [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) 🆕 — Kiro reviewer (Preview)（`/review`）・バックグラウンドジョブ（`Ctrl+B`・Jobs monitor）・Power の Hook（`hooks.json`）・compaction の Hook の `matcher`・Spec mode の変更（v3.8.1〜v3.10.0）
+- [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md) 🆕 — kmux（`kiro-cli kmux`）・Approve for me の確認条件・`SessionStart`／`SessionEnd` Hook のセッションの種類の選択・Post Tool Use Hook の `systemMessage`（v3.11.0〜v3.13.0）
 
 ### 📁 コンテキスト・知識管理
 - [07. Skills](07_Skills.md) — Progressive Context Loading
@@ -90,6 +91,7 @@
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — Output details・Mermaid 図の全画面ビューア（`/diagram`）・`/copy N`・Session recap（v3.1.0〜v3.3.0）
 - [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `/recap`・通知の設定（Notifications）・ツール呼び出しの台帳・保持される fullscreen・端末の再起動後の再開（OSC 7577）（v3.6.0・v3.7.0）
 - [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) 🆕 — `!` のライブターミナルカード（`Ctrl+\`）・`chat.mouseCapture`・ダブルクリック／トリプルクリックのコピー・`/model` のピッカーの再設計・tmux と GNU screen での操作（v3.8.1〜v3.10.0）
+- [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md) 🆕 — `/theme` とテーマファイル・端末のタイトル・クリックできるリンク・fullscreen の SSH／tmux 向けの差分の再描画・`welcome.tips`（v3.11.0〜v3.13.0）
 
 ### 🔒 セキュリティ・権限
 - [11. URL Permissions](11_URLPermissions.md) — `web_fetch` の URL 権限細粒度制御
@@ -105,6 +107,7 @@
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — アップグレード時の許可ルールの縮小（`unconvertible-pattern`）・MCP の状態を所有者のみに（v3.1.0・v3.3.0）
 - [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — `PermissionRequest` Hook・`UserPromptSubmit` Hook によるプロンプトの拒否・`/sandbox` の `fsMode` と組織の設定・`cli_v2.enabled`・Approve for me の有効化（v3.4.0〜v3.7.0）
 - [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) 🆕 — シェルの変数と権限ルール・サンドボックスでの Kiro のフォルダの保護・ワイルドカードの read deny・ACP の `--workspace-trust`・V2 の `use_aws` の制限（v3.8.1〜v3.10.0）
+- [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md) 🆕 — 信頼しないヘッドレス実行（`--workspace-trust=untrusted`）・ACP クライアントへのサンドボックスの適用・macOS／Windows のサンドボックスの強化・Approve for me の確認条件（v3.11.0〜v3.13.0）
 
 ### 🔌 統合（IDE/MCP/CI/CD/認証）
 - [12. Remote Authentication](12_RemoteAuth.md) — SSH/SSM/コンテナ認証
@@ -123,6 +126,7 @@
 - [56. v3.1〜v3.3 新機能](56_v33NewFeatures.md) 🆕 — クライアント登録なしの MCP サインイン（CIMD）・`KIRO_DEFAULT_SETTINGS`（v3.1.0〜v3.3.0）
 - [57. v3.4〜v3.8 新機能](57_v34NewFeatures.md) 🆕 — MCP の組織サインイン（`kiro-cli mcp idp`）・`auth.portalUrl`・VPC のクラウドセッション・MCP サーバーのスキル・`.agents/skills`（v3.4.0〜v3.7.1）
 - [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md) 🆕 — MCP サーバーごとの OAuth サインイン・`oauth.issuer`・ACP の `--workspace-trust`・アップグレードしたエージェントのファイルパス規則（v3.8.1〜v3.10.0）
+- [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md) 🆕 — 組織の ID プロバイダーでのデバイスサインイン・MCP App のビュー・MCP の時間切れ（`requestTimeout`）・`oauthScopes`・`oauth.resource`（v3.11.0〜v3.13.0）
 
 ### 💰 使用量・課金
 - [06. /usage コマンド](06_UsageCommand.md) — 契約プラン・月間使用量
@@ -191,6 +195,7 @@
 | **[v3.1〜v3.3 新機能](56_v33NewFeatures.md)** 🆕 | v3.3.0<br/>（2026-11-12）<br/>v3.1.0・v3.2.0<br/>v3.2.1のパッチ含む | `PreCompact`・`PostCompact` Hook、セッションのクレジット表示、Output details、Mermaid 図の全画面ビューア、`/copy N`、自動 compaction の閾値 | `PreCompact`／`PostCompact` Hook、`/usage` と Session credits、`KIRO_DEFAULT_SETTINGS`、Session recap（`chat.enableSessionRecap`）、サブエージェントによる親の Memory の読み取り、`/diagram`（`Ctrl+]`・`chat.keybindings.viewDiagram`）、クライアント登録なしの MCP サインイン（CIMD）、ワークフローのループの上限での選択、**Output details**（`collapsed`・`lean`・`default`・`full`）、`/copy N`・`/copy last N`、`compaction.autoCompactionThreshold`、アップグレード時の許可ルールの縮小 |
 | **[v3.4〜v3.8 新機能](57_v34NewFeatures.md)** 🆕 | v3.8.0<br/>（2026-11-30）<br/>v3.4.0〜v3.7.0<br/>v3.6.1・v3.6.2・v3.7.1のパッチ含む | `PreToolUse` の `updatedInput` と `PermissionRequest` Hook、MCP の組織サインイン、VPC のクラウドセッション、`SubagentStop`・`UserPromptSubmit` Hook、MCP サーバーのスキル、`/recap` | `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook、`kiro-cli mcp idp`（`--oauth-mode`・`--oauth-client-id`）、`auth.portalUrl`、クラウドセッションの VPC 接続、`/compact <指示>`、`/recap`、**Notifications**（`chat.notificationSound`）、`cli_v2.enabled`、MCP サーバーのスキル（`mcp/<server>::<skill>`）、`.agents/skills`、`/sandbox` の `fsMode`、Approve for me の有効化、`/memories` の同期・取り込み・書き出し・3 つの選択肢（v3.8.0） |
 | **[v3.8.1〜v3.10 新機能](58_v310NewFeatures.md)** 🆕 | v3.10.0<br/>（2026-12-08）<br/>v3.8.1・v3.9.0<br/>v3.8.2のパッチ含む | Kiro reviewer (Preview)、バックグラウンドジョブ、Power の Hook、`!` のライブターミナルカード、`chat.mouseCapture`、MCP サーバーごとのサインイン | `/review`（`new [base branch]`）、`Ctrl+B`・Jobs monitor・`chat.enableAutoBackground`、Agent Plugins 1.1 の `hooks.json`、`/model edit`、Spec mode のサブエージェントの削減、`PreCompact`／`PostCompact` の `matcher`、`oauth.issuer`、`kiro-cli acp --workspace-trust`、サンドボックスでの Kiro のフォルダの保護、`Ctrl+\`、`chat.mouseCapture`・`KIRO_MOUSE_CAPTURE`、シェルの変数の権限ルール、アップグレードしたエージェントのファイルパス規則、V2 の `use_aws` の制限 |
+| **[v3.11〜v3.13 新機能](59_v313NewFeatures.md)** 🆕 | v3.13.0<br/>（2026-12-18）<br/>v3.11.0・v3.12.0<br/>v3.11.1・v3.12.1のパッチ含む | kmux、テーマ、組織の ID プロバイダーでのデバイスサインイン、信頼しないヘッドレス実行、Approve for me の確認条件、fullscreen の SSH・tmux 対応 | `kiro-cli kmux`（`Ctrl+Q` 2 回）、`/theme` とテーマファイル、`kiro-cli login --use-device-flow` の組織対応、`--workspace-trust=untrusted`、`approveForMe.breakerConsecutiveSteps`・`approveForMe.breakerTotalBlocks`、`Alt+O` の MCP App のビュー、`requestTimeout`・`oauthScopes`・`oauth.resource`、`SessionStart`／`SessionEnd` Hook のセッションの種類、`KIRO_NO_HYPERLINKS`、`welcome.tips`、ACP クライアントのサンドボックス |
 
 ## 🔗 機能間の連携
 
@@ -377,6 +382,6 @@ sequenceDiagram
 
 ---
 
-**最終更新**: 2026-12-10
-**対象バージョン**: Kiro CLI v3.10.0+（v3.0.0 で V3 が対話型の既定）
-**機能数**: 58 + Reference集約 ([04_reference/](../04_reference/README.md))
+**最終更新**: 2026-12-22
+**対象バージョン**: Kiro CLI v3.13.0+（v3.0.0 で V3 が対話型の既定）
+**機能数**: 59 + Reference集約 ([04_reference/](../04_reference/README.md))

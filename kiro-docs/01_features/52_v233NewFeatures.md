@@ -138,6 +138,10 @@ Mermaid の導入は v2.31.1（→ [50. v2.31 新機能](50_v231NewFeatures.md)�
 
 実機 `kiro-cli 2.34.0` の `kiro-cli version --changelog=2.33.0` は、実機が v2.33.0 の内蔵 changelog を保持していないため表示できません（`kiro-cli version --changelog=all` は 2.34.0 と 2.33.1 の 2 件のみ保持）。本ページの項目は公式 Changelog v2.33 を一次情報としています。V3 セッションを起動して確認する作業（ワークスペースの信頼確認、`/sandbox`、`/model fallback` など）は、今回していないため**実機では未確認**です。
 
+## v3.11.0 以降のワークスペースの信頼（ヘッドレスの chat）
+
+ヘッドレスの `kiro-cli chat` に `--workspace-trust=untrusted` を付けると、Kiro はそのフォルダ自身の MCP サーバー・エージェント・Hook・そのほかのワークスペースの設定を読み込みません（v3.11.0。公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)。公式 [Permissions](https://kiro.dev/docs/permissions/#run-headless-in-an-untrusted-folder)）。ユーザーレベルの設定は読み込まれ、自分の Hook を含め、Hook は実行されません。このフラグは実行をサンドボックスで囲みません。ACP の `--workspace-trust` は [13. ACP](13_ACP.md)、全体は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#信頼しないヘッドレス実行と-acp-のワークスペースの信頼v3110v3120v3130) を参照してください。
+
 ## 関連リンク
 
 ### 本サイト
@@ -167,5 +171,5 @@ Mermaid の導入は v2.31.1（→ [50. v2.31 新機能](50_v231NewFeatures.md)�
 - [Headless mode](https://kiro.dev/docs/cli/headless/)
 - [Built-in tools](https://kiro.dev/docs/reference/built-in-tools/)
 
-**最終更新**: 2026-12-10
-**対象バージョン**: Kiro CLI v2.33.0（公式 Changelog v2.33 を一次情報とする。ワークスペースの信頼確認・Workflow の拡張・モデルフォールバックの設定・セキュリティ修正は V3 Early Access。v3.9.0 の ACP の `--workspace-trust` への相互参照を含む）
+**最終更新**: 2026-12-22
+**対象バージョン**: Kiro CLI v2.33.0（公式 Changelog v2.33 を一次情報とする。ワークスペースの信頼確認・Workflow の拡張・モデルフォールバックの設定・セキュリティ修正は V3 Early Access。v3.9.0 の ACP の `--workspace-trust`、v3.11.0 のヘッドレスの `--workspace-trust=untrusted` への相互参照を含む）

@@ -493,6 +493,14 @@ kiro-cli acp --agent-engine=v3 --workspace-trust=untrusted
 
 `kiro-cli chat` の `--trust-workspace` とは別のフラグです（→ [52. v2.33 新機能](52_v233NewFeatures.md)、[58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#acp-のワークスペースの信頼v390)）。
 
+## v3.11.0〜v3.13.0 での変更点（サンドボックス・信頼しないワークスペース）
+
+- **サンドボックス（v3.11.0、2026-12-15）**: `sandbox.json` でサンドボックスをオンにしているとき、JetBrains の IDE や Zed などの ACP クライアントが、V3 の `kiro-cli acp` 経由で動かすシェルコマンドが、サンドボックスの中で動くようになりました（公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)。公式 [Sandbox](https://kiro.dev/docs/sandbox/)）
+- **信頼しない ACP のワークスペース（v3.12.0、2026-12-17）**: 信頼しない ACP のワークスペースが、設定・Power・ユーザーのエージェントの MCP サーバーを起動しなくなりました（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/) の Fixes）
+- **クラウドセッション（v3.13.0、2026-12-18）**: `kiro-cli acp --workspace-trust=untrusted` が、自分で開いていないクラウドセッションへのリクエストを拒否します。V2 の ACP セッションでは、自動承認したファイルの作成と挿入の diff が、書き込む前のファイルを示すようになりました（公式 Changelog [v3.13](https://kiro.dev/changelog/cli/3-13/) の Fixes）
+
+`--workspace-trust` の基本は上の「v3.8.1・v3.9.0 での変更点」にあります。詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#信頼しないヘッドレス実行と-acp-のワークスペースの信頼v3110v3120v3130) を参照してください。
+
 ## 関連リンク
 
 ### 公式ドキュメント
@@ -526,5 +534,5 @@ kiro-cli acp --agent-engine=v3 --workspace-trust=untrusted
 
 ---
 
-**最終更新**: 2026-12-10（v3.8.1 の保存済みの設定と v3.9.0 の `--workspace-trust` を追記）
-**対象バージョン**: Kiro CLI v1.25.0+（v3.9.0 `--workspace-trust`・v3.8.1 保存済みの設定の使用・v3.5.0 V3 の `session/new` の既定・v3.6.0 自動アップグレード、v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）
+**最終更新**: 2026-12-22（v3.11.0〜v3.13.0 のサンドボックス・信頼しないワークスペースの変更を追記）／ 前回 2026-12-10（v3.8.1 の保存済みの設定と v3.9.0 の `--workspace-trust` を追記）
+**対象バージョン**: Kiro CLI v1.25.0+（v3.11.0〜v3.13.0 のサンドボックス・信頼しないワークスペース・v3.9.0 `--workspace-trust`・v3.8.1 保存済みの設定の使用・v3.5.0 V3 の `session/new` の既定・v3.6.0 自動アップグレード、v1.26.0 `--agent` フラグ・`code` ツール対応、v2.29.0 V3 ACP のサインイン既定、v3.0.0 既定のエンジンが V3、v2.36.0 `acp.agentEngine`、v2.37.0 ターミナルでのサインインを含む）

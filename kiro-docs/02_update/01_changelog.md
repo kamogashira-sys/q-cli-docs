@@ -13,19 +13,176 @@
 
 ## 最新バージョン
 
-> **注記**: 本ページは **v3.10.0**（2026-12-08）まで反映しています。**v3.0.0**（2026-11-03）で **V3 が対話型セッションの既定のエージェントハーネス**になり、Classic インターフェース・デスクトップアプリ・インラインのオートコンプリートが廃止されました（→ [09_v3/](../09_v3/README.md)、[55. v3.0 新機能](../01_features/55_v30NewFeatures.md)）。それ以前の **v2.8.0**（2026-06-17）から、V3 は `--v3` で先行公開（Early Access）されていました。最新版は[公式 Changelog](https://kiro.dev/changelog/cli/) を参照してください。
+> **注記**: 本ページは **v3.13.0**（2026-12-18）まで反映しています（v3.10.1〜v3.10.3 は未反映。下記の一次情報の注記を参照）。**v3.0.0**（2026-11-03）で **V3 が対話型セッションの既定のエージェントハーネス**になり、Classic インターフェース・デスクトップアプリ・インラインのオートコンプリートが廃止されました（→ [09_v3/](../09_v3/README.md)、[55. v3.0 新機能](../01_features/55_v30NewFeatures.md)）。それ以前の **v2.8.0**（2026-06-17）から、V3 は `--v3` で先行公開（Early Access）されていました。最新版は[公式 Changelog](https://kiro.dev/changelog/cli/) を参照してください。
 >
-> **本節の掲載範囲**: 目安として直近 3〜4 系列を掲載し、それより古いものは新しいバージョンの追加時に[バージョン履歴](#バージョン履歴)へ移動します。今回は v3.8.1 以降の 4 バージョンを追加し、本節には v3.10.0・v3.9.0・v3.8.2・v3.8.1・v3.8.0・v3.7.1・v3.7.0（3.7〜3.10 の 4 系列）を掲載し、v3.6.2〜v3.4.0 はバージョン履歴の先頭に掲載しています。
+> **本節の掲載範囲**: 目安として直近 3〜4 系列を掲載し、それより古いものは新しいバージョンの追加時に[バージョン履歴](#バージョン履歴)へ移動します。今回は v3.11.0・v3.11.1・v3.12.0・v3.12.1・v3.13.0 の 5 バージョンを追加し、本節には v3.13.0・v3.12.1・v3.12.0・v3.11.1・v3.11.0・v3.10.0（3.10〜3.13 の 4 系列）を掲載し、v3.9.0〜v3.7.0（v3.9.0・v3.8.2・v3.8.1・v3.8.0・v3.7.1・v3.7.0）はバージョン履歴の先頭に移動しました。
 >
 > **一次情報について**:
 >
-> - v2.28.0〜v3.10.0 は公式 Changelog ページを一次情報としています。
-> - パッチ版の多くは、系列ページの Patches 節にだけ掲載されています（v2.29.1・v2.34.1・v2.34.2・v2.35.1・v2.35.2・v2.37.1・v3.6.1・v3.6.2・v3.7.1）。v3.8.2 は、v3.8.1 の専用ページ（`https://kiro.dev/changelog/cli/3-8-1/`）の Patches 節に掲載されています。v3.6.1・v3.6.2・v3.7.1 の専用ページ（`https://kiro.dev/changelog/cli/3-6-1/`・`3-6-2/`・`3-7-1/`）は 404 で存在しません。
-> - v2.31.1・v2.33.1・v3.2.1・v3.8.1 は専用ページ（`https://kiro.dev/changelog/cli/2-31-1/`・`https://kiro.dev/changelog/cli/2-33-1/`・`https://kiro.dev/changelog/cli/3-2-1/`・`https://kiro.dev/changelog/cli/3-8-1/`）を持ちます。
+> - v2.28.0〜v3.13.0 は公式 Changelog ページを一次情報としています。v3.11.0〜v3.13.0 の反映では、公式の系列ページ（`https://kiro.dev/changelog/cli/3-11/`・`3-12/`・`3-13/`）と専用ページ（`3-11-1/`）の本文だけを使い、CLI 内蔵 changelog（`kiro-cli version --changelog=all`）は利用できない前提で参照していません。
+> - パッチ版の多くは、系列ページの Patches 節にだけ掲載されています（v2.29.1・v2.34.1・v2.34.2・v2.35.1・v2.35.2・v2.37.1・v3.6.1・v3.6.2・v3.7.1・v3.12.1）。v3.8.2 は、v3.8.1 の専用ページ（`https://kiro.dev/changelog/cli/3-8-1/`）の Patches 節に掲載されています。v3.6.1・v3.6.2・v3.7.1 の専用ページ（`https://kiro.dev/changelog/cli/3-6-1/`・`3-6-2/`・`3-7-1/`）は 404 で存在しません。
+> - v2.31.1・v2.33.1・v3.2.1・v3.8.1・v3.11.1 は専用ページ（`https://kiro.dev/changelog/cli/2-31-1/`・`https://kiro.dev/changelog/cli/2-33-1/`・`https://kiro.dev/changelog/cli/3-2-1/`・`https://kiro.dev/changelog/cli/3-8-1/`・`https://kiro.dev/changelog/cli/3-11-1/`）を持ちます（v3.11.1 は v3.11 の Patches 節にも掲載）。
 > - **v3.8.0 は、番号でない名前の公式ページ（`https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/`、Memory Across Devices）に掲載されています**（系列ページ `https://kiro.dev/changelog/cli/3-8/` は 404）。2026-12-01 の反映では公式未掲載として CLI 内蔵 changelog のみを出典にしていましたが、この公式ページに差し替えました（内蔵との差は同節に注記）。
-> - 実機 3.10.0 の CLI 内蔵 changelog（`kiro-cli version --changelog=all`）は 3.9.0 と 3.10.0 の 2 件のみ保持し、どちらも公式と内容が対応します（件数と分類は異なり、差は各節に注記）。
+> - **v3.10.1（2026-12-09）・v3.10.2（2026-12-10）・v3.10.3（2026-12-14）は未反映です。** 公式の sitemap と Atom フィードに専用ページ（`https://kiro.dev/changelog/cli/3-10-1/`・`3-10-2/`・`3-10-3/`）があり、v3.10 の系列ページの Patches 節にも掲載されていますが、今回の反映対象（v3.11.0〜v3.13.0）に含まれず、本文を取得していないため、項目を書いていません。次回の反映で、公式の本文を全文で数えて追加します。
+- 実機 3.10.0 の CLI 内蔵 changelog（`kiro-cli version --changelog=all`）は 3.9.0 と 3.10.0 の 2 件のみ保持し、どちらも公式と内容が対応します（件数と分類は異なり、差は各節に注記）。
 > - v3.0.0〜v3.8.2 と v2.35.0〜v2.36.0 などは、実機が内蔵 changelog を保持しないため、公式のみを出典としています（v3.7.1 と v3.8.0 は、前回の反映時に実機 3.8.0 の内蔵 changelog も参照）。
 > - **v2.19.2 と v2.20.2 は、以前の反映で追加した、漏れていた版です。** v2.33.0 と v2.27.1 は、以前は公式未掲載で CLI 内蔵 changelog のみを出典としていましたが、現在は公式 Changelog に掲載されているため、公式を出典としています（件数差は各節に注記）。
+
+### v3.13.0 CLI（2026-12-18）
+
+**主要な変更**: Approve for me が、フラグ付きの操作をブロックした後に確認へ切り替えるまでの回数を選べるようになり、fullscreen が SSH と tmux でほとんど変わった部分だけを再描画するようになった。Kiro からのお知らせのチャット表示、Microsoft Entra ID 向けの MCP サインインの設定、macOS と Windows のサンドボックスの強化と、サンドボックス・MCP・ACP・V2 のセッションの修正を含む。
+
+**機能追加（2件）**:
+- ✅ **Approve for me が確認する条件を選ぶ**: Approve for me が、フラグ付きの操作について、3 回ではなく 1 回続けてブロックした後に確認を求めるようになり、危険な実行に早く気づける。確認を求めるまでに許すブロックの回数を変えること、すべてのブロックで確認を求めることもできる。変更は、次に Kiro CLI を起動したときに適用される。詳細: [公式 Permissions](https://kiro.dev/docs/permissions/)
+- 🖥 **SSH と tmux で fullscreen の遅れを減らす**: fullscreen のターミナル UI が、行全体ではなく、変わった部分だけを再描画することが多くなった。SSH 接続と tmux のセッションに流れる出力が大きく減り、Kiro が返答をストリーミングしている間も、リモートや多重化したセッションが追いつく。tmux の中では、Kiro の再描画中にカーソルが画面を飛び回らなくなった。詳細: [公式 Fullscreen](https://kiro.dev/docs/cli/fullscreen/)
+
+**改善（3件）**:
+- 📢 **チャットに Kiro からのお知らせを表示する**: アカウントに影響するサービスについての Kiro からのお知らせが、チャットに表示される。
+- 🔐 **Microsoft Entra ID の背後の MCP サーバーへのサインイン**: Entra ID のサインインが失敗するとき、MCP サーバーに `oauth.resource` を設定する。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/#oauth-properties)
+- 💡 **ようこそ画面のヒントを隠す**: `welcome.tips` で、ようこそ画面の「Did you know?」のヒントをオフにする。詳細: [公式 Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/#theme-file-reference)（公式の「Learn more」の移動先は、テーマファイルのリファレンスの節）
+
+**バグ修正（15件）**:
+- Windows で、ネットワークへのアクセスをブロックまたは制限したサンドボックスのコマンドが、コンピューター上のほかのサービスへ届かなくなった。管理者として `/sandbox setup` を再実行し、ほかの Kiro クライアントも更新する。詳細: [公式 Sandbox](https://kiro.dev/docs/sandbox/)
+- macOS で、ワークスペースがホームフォルダのとき、サンドボックスのコマンドが、ホームフォルダのドットファイルと LaunchAgents に書き込めなくなった。詳細: [公式 Sandbox](https://kiro.dev/docs/sandbox/)
+- 2 つの MCP サーバーのツールに一致するエージェントの `tools` エントリが、どちらのツールも提供しなくなる
+- `kiro-cli acp --workspace-trust=untrusted` が、自分で開いていないクラウドセッションへのリクエストを拒否する
+- 多くのツール呼び出しが同時に動くとき、Approve for me がすぐには確認を求めなくなった
+- 期限切れのサインインに 403 のスコープエラーで答える MCP サーバーが、失敗せずにサインインを更新する
+- 無効なイメージ参照を持つ OCI の MCP サーバーが、起動されず、未解決として一覧に出る
+- 長く続くスペースまたはタブを含むメモリを保存しても、Kiro が固まらなくなった
+- サンドボックスをオフにするとき、サンドボックスの中で動いたことがない MCP サーバーの再起動を待たなくなった
+- `web_fetch` が、ページの抽出に失敗したとき、エラーの文面をページとして返さず、エラーとして報告する
+- タブを動かした後、kmux のサイドバーがタブの順序に従う
+- `kiro-cli mcp add` が、MCP の設定の確認に失敗したとき、サービスのエラーコードを示す
+- `--no-interactive` の実行の `--effort` が、無視されずにモデルの一覧を待つ
+- V2 のセッションが、リクエストが失敗したとき、実際のツールの結果を、取り消し済みにせず保つ
+- V2 の ACP セッションで、自動承認したファイルの作成と挿入の diff が、書き込む前のファイルを示す
+
+**📖 詳細解説**: [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md)
+
+**出典**: [公式 Changelog v3.13](https://kiro.dev/changelog/cli/3-13/)
+
+**注記**: 公式は 20 項目（主要節 2／Improvements 3／Fixes 15）です。この版は、公式のみを出典としています（CLI 内蔵 changelog は利用できない前提で参照していません）。公式の Changelog は、Approve for me の制限の設定名を書いていません。本サイトは、実機 3.13.0 の `kiro-cli settings list --all` にある `approveForMe.breakerConsecutiveSteps` と `approveForMe.breakerTotalBlocks` を、この機能に対応する設定として設定リファレンスに載せています（対応は公式に記載がなく、実機の説明文との照合です）。本文で V2 または V3 と明記していない修正が V2 専用か両対応かは changelog に記載がなく**未確認**です。
+
+---
+
+### v3.12.1 CLI（2026-12-17）
+
+**主要な変更**: kmux のメッセージとサイドバー、`/kmux` の説明、`/settings` の文言を分かりやすくしたパッチ。
+
+**項目（1件）**:
+- kmux のメッセージ、`/kmux` の説明、セッションのサイドバー、`/settings` の文言を分かりやすくした
+
+**📖 詳細解説**: [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md)
+
+**出典**: [公式 Changelog v3.12（Patches 節）](https://kiro.dev/changelog/cli/3-12/)
+
+**注記**: v3.12.1 は、v3.12 の系列ページ `https://kiro.dev/changelog/cli/3-12/` の Patches 節だけに掲載されています（専用ページ `3-12-1/` は sitemap にありません）。日付は Patches 節の表示（Dec 17, 2026）です。公式の Patches 節は項目を分類しないため、分類名を付けていません。この版は、公式のみを出典としています（CLI 内蔵 changelog は利用できない前提で参照していません）。
+
+---
+
+### v3.12.0 CLI（2026-12-17）
+
+**主要な変更**: 1 つの保存したプロジェクトで複数の Kiro CLI のセッションを動かす kmux と、端末の見た目を変えるテーマが加わった。MCP サーバー・Hook・端末の動作・ファイルの扱いの改善と、`/review`・`/spec`・サンドボックス・ACP・MCP のスキーマの修正を含む。
+
+**機能追加（2件）**:
+- 🪟 **kmux でセッションを並べて動かす**: `kiro-cli kmux` で、ローカルの Kiro CLI のセッションをタブと分割ペインに整理し、各セッションが注意を要する場所をサイドバーに示す。プロジェクトの中のセッションは、既定で互いに読み、メッセージを送れる。プロジェクトがレイアウトを保存するため、`kiro-cli kmux --resume` で最近の作業を開き直せる。チャットから `Ctrl+Q` を 2 回押すと kmux を開く。詳細: [公式 kmux](https://kiro.dev/docs/cli/kmux/)
+- 🎨 **Kiro CLI の見た目を選ぶ**: `/theme` で、フルターミナル UI の Default または Classic の見た目を選び、カラーパレットと組み合わせる。自分の色と見た目の選択のためのテーマファイルを作ること、有効なテーマや外観の設定を Kiro に頼んで変えることもできる。詳細: [公式 Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/)
+
+**改善（8件）**:
+- 🏷 **端末のタイトルにセッション名を出す**: 端末のウィンドウとタブのタイトルが、既定でセッション名を示す。端末自身のタイトルを保つには、`/settings` の Appearance の Terminal title をオフにする。詳細: [公式 Chat settings](https://kiro.dev/docs/cli/chat/settings/#appearance)
+- 🔗 **クリックできるリンクがより多くの端末で働く**: コードの中で折り返す URL、`!` の出力、ツールの出力を含むリンクが、クリックできるまま残る。Kiro は、Rex ターミナルを含む、より多くの端末でリンクを有効にする。オフにするには `KIRO_NO_HYPERLINKS=1` を設定する。詳細: [公式 Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#disabling-individual-features)
+- ⏱ **MCP の呼び出しが待ち続けない**: 応答しなくなったツールの呼び出しが、固まらずに失敗する。上限を変えるには `requestTimeout` を設定する。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/#tool-call-limits)
+- 🔐 **MCP のサインインが対応するサーバーを増やす**: Kiro が、マルチテナントの Microsoft Entra ID のサーバーに、毎回同意画面を出さずにサインインし、設定した `oauthScopes` を要求し、更新が拒否されたときにサインインを促し、2 回目のサインインが始まったとき、待機中の同意ページを開き直す。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/#oauth-authentication)
+- 🧩 **MCP のスキルが付属のファイルを読める**: Kiro が MCP サーバーからスキルを読み込むとき、そのスキルが含むファイルを読める。詳細: [公式 Skills](https://kiro.dev/docs/skills/)
+- 📝 **Power が MCP のツール呼び出しの間に入力を求められる**: Power が、呼び出しを取り消す代わりに、完了するための MCP のフォームまたはリンクを表示できる。詳細: [公式 MCP usage](https://kiro.dev/docs/mcp/usage/#mcp-elicitation)
+- 🪝 **Hook がセッションの種類を選べる**: `SessionStart` と `SessionEnd` の Hook を、メインのセッション・サブエージェントのセッション・ワークフローのステップだけで動かせる。詳細: [公式 Hook types](https://kiro.dev/docs/hooks/types/#select-sessions-for-session-start-and-session-end-hooks)
+- 📂 **相対パスでワークフローのレシピを取り込む**: `include` ノードが、ワークフローの隣のレシピのファイル、または設定したレシピのフォルダにあるファイルを名前で指せる。詳細: [公式 Workflows](https://kiro.dev/docs/workflows/authoring/#reuse-a-recipe-with-include)
+
+**バグ修正（18件）**:
+- マウスホイールが、`/review` のペインを、ファイルの一覧を含めて、ポインタの下の部分でスクロールする
+- ホームフォルダが NFS にあるとき、V3 のチャットがセッションのロックのエラーで止まらなくなった
+- Kiro を終了すると、対応する端末で、端末の前のタブのタイトルに戻る
+- `/mcp` の後に `Tab` を押すと、`list` を提案する
+- `@file` の参照とファイルの添付が、シンボリックリンクをたどらなくなった
+- 信頼しない ACP のワークスペースが、設定・Power・ユーザーのエージェントの MCP サーバーを起動しなくなった
+- 大文字小文字を区別しない Linux のマウントで、`.kiro` フォルダの大文字小文字違いが、同じ承認のルールに従う
+- Windows で、Kiro が通知音とバックグラウンドの確認にシステムの PowerShell を使う
+- Windows で、サンドボックスのコマンドが、ホームフォルダの下への書き込みを求めたとき、止まらなくなった
+- 切り詰めモードの `web_fetch` が、報告する 8,192 文字より少なく返さなくなった
+- `$HOME/` または `${HOME}/` を使うカスタムエージェントのリソースが、ホームフォルダから解決される
+- `!` のシェルコマンドが、現在のフォルダが削除されているとき、そのことを説明する
+- 完了したメッセージまたは `!` の出力の中の折り返された単語をダブルクリックすると、単語全体をコピーする
+- Plan モードへ切り替えても、Kiro がコードを書くと言うようこその行を表示しなくなった
+- Kiro の中断中と外部エディターの実行中は端末のタブのタイトルを消し、Kiro が戻るとセッション名を示す
+- `/spec` の親タスクが、必須のサブタスクが残っている間は完了しなくなった
+- 最上位に `anyOf`・`oneOf`・`allOf` を持つ入力スキーマの MCP サーバーが、すべてのツール呼び出しで失敗しなくなった
+- レジストリの MCP サーバーが、レジストリのエントリが指定するパッケージのバージョンで起動する
+
+**📖 詳細解説**: [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md)
+
+**出典**: [公式 Changelog v3.12](https://kiro.dev/changelog/cli/3-12/)
+
+**注記**: 公式は 28 項目（主要節 2／Improvements 8／Fixes 18）です。同じページの Patches 節にある v3.12.1 は別の版として掲載しています。この版は、公式のみを出典としています（CLI 内蔵 changelog は利用できない前提で参照していません）。公式 Changelog は、kmux の設定名と `/kmux` の使い方を説明していません（v3.12.1 の Patches 節が `/kmux` の説明文に触れるだけです）。実機 3.13.0 の `kiro-cli kmux --help` は「Requires the KMUX feature to be enabled」と表示するため、kmux は機能の有効化が要る可能性があります（有効化の方法は公式に記載がなく**未確認**）。本文で V2 または V3 と明記していない修正が V2 専用か両対応かは changelog に記載がなく**未確認**です。
+
+---
+
+### v3.11.1 CLI（2026-12-16）
+
+**主要な変更**: V3 のセッションから、ツール自身のインターフェースをブラウザで開ける MCP App のビューが加わった。Post Tool Use Hook のメッセージのチャット表示、`kiro-cli diagnostic` と `kiro-cli issue` の認証情報の伏せ字化と、データベースのロックのエラー・Linux の CPU 負荷・切り離したサーバーの停止の修正を含む。
+
+**機能追加（1件）**:
+- 🖼 **MCP App のビューをブラウザで開く**: 対話型の V3 セッションで、独自のビューを持つ MCP ツールのツールカードに、ビューの行が出る。`Alt+O` で最新のビューをブラウザで開くと、出力をテキストで読む代わりに、ツール自身のインターフェースを使える。ビューの内容は MCP サーバーが提供するため、信頼するサーバーのビューだけを開く。詳細: [公式 MCP usage](https://kiro.dev/docs/mcp/usage/#open-mcp-app-views)
+
+**改善（2件）**:
+- 🪝 **Hook のメッセージをチャットに表示する**: 対話型の V3 セッションで、Post Tool Use Hook の `systemMessage` がチャットに表示される。詳細: [公式 Hook types](https://kiro.dev/docs/hooks/types/#post-tool-use)
+- 🔒 **診断に認証情報を出さない**: `kiro-cli diagnostic` と `kiro-cli issue` が、API キーなどの認証情報の値の代わりに `<redacted>` を表示する。詳細: [公式 CLI commands](https://kiro.dev/docs/reference/cli-commands/)
+
+**バグ修正（5件）**:
+- 1 台のマシンで多くの Kiro CLI のセッションを動かしても、`database is locked` で失敗しなくなった
+- Linux で、アイドルまたは再開したセッションが、ホストの CPU 負荷を上げなくなった
+- macOS と Linux の V3 セッションで、シェルコマンドが切り離して起動した（たとえば `nohup` で）サーバーが、セッションの終了後も動き続ける
+- V2 のエージェントハーネスで、スロットルされたモデルのリクエストが、ターンを終えずに再試行される
+- iTerm2 で、マウスホイールを速く回したとき、fullscreen のチャットが通常の速さでスクロールする
+
+**📖 詳細解説**: [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md)
+
+**出典**: [公式 Changelog v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)、[公式 Changelog v3.11（Patches 節）](https://kiro.dev/changelog/cli/3-11/)
+
+**注記**: 公式は 8 項目（主要節 1／Improvements 2／Fixes 5）です。v3.11.1 は、専用ページ `https://kiro.dev/changelog/cli/3-11-1/` を持ち、v3.11 の系列ページ `https://kiro.dev/changelog/cli/3-11/` の Patches 節にも掲載されています（Patches 節の項目は、見出しの「MCP App Views in Your Browser」だけです）。日付は専用ページの表示（December 16, 2026）です。この版は、公式のみを出典としています（CLI 内蔵 changelog は利用できない前提で参照していません）。診断の項目の公式の「Learn more」の移動先は `/docs/cli/reference/cli-commands/#kiro-cli-diagnostic` ですが、本サイトの既存のリンクに合わせて `https://kiro.dev/docs/reference/cli-commands/` を示しています。本文で V2 または V3 と明記していない修正が V2 専用か両対応かは changelog に記載がなく**未確認**です。
+
+---
+
+### v3.11.0 CLI（2026-12-15）
+
+**主要な変更**: ブラウザのないマシンで、組織の ID プロバイダー経由のサインインができるようになり、ヘッドレスの chat がフォルダ自身の設定を読み込まずに動くようになった。ACP クライアントにサンドボックスの設定が適用され、トランスクリプト・入力・クリップボード・Windows のシェルの修正を含む。
+
+**機能追加（2件）**:
+- 🔐 **どの端末からも組織経由でサインインする**: `kiro-cli login --use-device-flow` が、Microsoft Entra ID や Okta などの組織の ID プロバイダーで使える。職場のメールアドレスまたは Kiro の開始 URL を入力し、任意のデバイスで ID プロバイダーのページでのサインインを完了する。SSH のセッション、コンテナ、ブラウザのないマシンで役に立つ。先に、ID プロバイダーの管理者が、Kiro アプリのデバイスサインインを許可する必要がある。詳細: [公式 Authentication](https://kiro.dev/docs/getting-started/authentication/#sign-in-through-your-organizations-identity-provider)
+- 🛡 **フォルダを信頼せずにヘッドレスの chat を動かす**: CI、またはレビューしていないリポジトリで動かすヘッドレスの `kiro-cli chat` に `--workspace-trust=untrusted` を付ける。Kiro は、そのフォルダ自身の MCP サーバー・エージェント・Hook・そのほかのワークスペースの設定を読み込まない。ユーザーレベルの設定は読み込まれ、自分の Hook を含め、Hook は実行されない。このフラグは、実行をサンドボックスで囲まない。詳細: [公式 Permissions](https://kiro.dev/docs/permissions/#run-headless-in-an-untrusted-folder)
+
+**改善（2件）**:
+- ⚠ **更新後のエラーを分かりやすくする**: セッションの実行中に `kiro-cli` が置き換えられたとき、エラーが、見つからないプログラムの名前を示し、Kiro CLI を再起動するよう案内する。
+- 🏖 **ACP クライアントのサンドボックス**: `sandbox.json` でサンドボックスをオンにしているとき、JetBrains の IDE や Zed などの ACP クライアントが、V3 の `kiro-cli acp` 経由で動かすシェルコマンドが、サンドボックスの中で動く。詳細: [公式 Sandbox](https://kiro.dev/docs/sandbox/)
+
+**バグ修正（9件）**:
+- 20 回の短いやり取りの後に、以前のターンがトランスクリプトから消えなくなった
+- コマンドを入力してすぐに `Enter` を押すと、`/reply` のような強調表示されたコマンドではなく、入力した `/recap` のようなコマンドが実行される
+- `/usage` などのパネルを `Esc` で閉じたとき、返答が届いてもパネルが開き直らなくなった
+- tmux の中で SSH 越しに入力しても、キーを押すたびに tmux がペイン全体を再描画しなくなった
+- tmux の外で、ワークフローのモニターのような全画面のビューを離れたとき、古い画面が一瞬表示されなくなった
+- `/paste` が、BMP の画像だけを提供する WSL2 などの Linux のクリップボードで、画像がないと報告しなくなった
+- Windows で、ネットワーク共有のフォルダで cmd が実行する `!` コマンドが、`C:\Windows` ではなくそのフォルダで動く
+- 遅いネットワークの検索で Kiro CLI の終了が固まらなくなった（`--resume` も遅くしていた）
+- 行の途中で切れた履歴ファイルから、プロンプトの履歴が不完全なエントリを読まなくなった
+
+**📖 詳細解説**: [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md)
+
+**出典**: [公式 Changelog v3.11](https://kiro.dev/changelog/cli/3-11/)
+
+**注記**: 公式は 13 項目（主要節 2／Improvements 2／Fixes 9）です。同じページの Patches 節にある v3.11.1 は別の版として掲載しています。この版は、公式のみを出典としています（CLI 内蔵 changelog は利用できない前提で参照していません）。本文で V2 または V3 と明記していない修正が V2 専用か両対応かは changelog に記載がなく**未確認**です。
+
+---
 
 ### v3.10.0 CLI（2026-12-08）
 
@@ -37,7 +194,7 @@
 
 **改善（8件）**:
 - 🔒 **シェルの変数も権限ルールに従う**: `export A=1; ls` のように `export` を実行する、または変数を設定するシェルの行は、ルールが許可していない限り承認を求める。詳細: [公式 Permissions](https://kiro.dev/docs/permissions/#shell-command-parsing)
-- 🔐 **MCP サーバーごとのサインイン**: 宣言した MCP サーバーごとに OAuth のサインインを持ち、別のサーバーが同じ URL を使っていても共有しない。更新後、ワークスペース・ワークスペースのエージェント・Power で宣言した OAuth の MCP サーバーは、もう一度サインインを求める。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/)
+- 🔐 **MCP サーバーごとのサインイン**: 宣言した MCP サーバーごとに OAuth のサインインを持ち、別のサーバーが同じ URL を使っていても共有しない。更新後、ワークスペース・ワークスペースのエージェント・Power で宣言した OAuth の MCP サーバーは、もう一度サインインを求める（→ [v3.12.0](#v3120-cli2026-12-17) で Microsoft Entra ID のサーバーと `oauthScopes`、[v3.13.0](#v3130-cli2026-12-18) で `oauth.resource` が加わった）。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/)
 - 🔄 **アップグレードしたエージェントのファイルパス規則**: `/upgrade-agent` で V2 からアップグレードしたエージェントが、V2 と同じ方法でファイルパスを照合する。アップグレードしたエージェントが読み取りまたは書き込みのツールを失ったときは、`/upgrade-agent diagnostics` を実行し、拒否ルールの変数または親のパス（例: `$TMPDIR/**`）を絶対パスに置き換えてから、`/upgrade-agent` を実行する。詳細: [公式 Upgrade agent configs](https://kiro.dev/docs/cli/v3/upgrade-agent/#file-path-rules)
 - 🔒 **PowerShell の引用符の確認**: PowerShell で、bash の書き方（`\"`）で引用符をエスケープしたコマンドは、許可ルールに一致しても Kiro が拒否し、エージェントに書き直しを求める
 - 🔒 **`/review` の間のリポジトリのプログラム**: `/review` の間、リポジトリの git の設定が指定するファイル監視のプログラムとコミット署名の確認を、Kiro が実行しない
@@ -65,6 +222,8 @@
 
 ---
 
+## バージョン履歴
+
 ### v3.9.0 CLI（2026-12-07）
 
 **主要な変更**: V3 のセッションで、長いシェルコマンドと多くのサブエージェントがバックグラウンドジョブとして動き、Power が独自の Hook を持てるようになった。`/model` のピッカーの再設計、ACP クライアント向けのワークスペースの信頼のフラグと、入力・サインイン・端末・セッションの修正を含む。
@@ -82,7 +241,7 @@
 - 🧩 **Power の MCP サーバーの Kiro のオプション**: Agent Plugins で作った Power が、MCP サーバーに Kiro のオプション（サーバーを読み込まないなど）を設定できる。詳細: [公式 Powers create](https://kiro.dev/docs/powers/create/)
 - ⚠ **Power の manifest の厳格化**: Agent Plugins 1.1 の `plugin.json` で、対応するフィールドに不正な値がある Power は読み込まれない。詳細: [公式 Powers create](https://kiro.dev/docs/powers/create/)
 - 🔐 **MCP サーバーのブラウザでのサインインを固定する**: `mcp.json` に `oauth.issuer` を設定すると、MCP サーバーのブラウザでのサインインがその認可サーバーだけを使う。詳細: [公式 MCP configuration](https://kiro.dev/docs/mcp/configuration/)
-- 🛡 **ACP クライアントのワークスペースの信頼**: ACP クライアントが `--workspace-trust=untrusted` でワークスペースを信頼しない状態で開け、Kiro は Hook を実行せず、そのワークスペースのエージェントと MCP サーバーを読み飛ばす。詳細: [公式 ACP](https://kiro.dev/docs/cli/acp/#choose-workspace-trust)
+- 🛡 **ACP クライアントのワークスペースの信頼**: ACP クライアントが `--workspace-trust=untrusted` でワークスペースを信頼しない状態で開け、Kiro は Hook を実行せず、そのワークスペースのエージェントと MCP サーバーを読み飛ばす（→ ヘッドレスの `kiro-cli chat` への同じフラグは [v3.11.0](#v3110-cli2026-12-15)、信頼しない ACP のワークスペースと MCP サーバーの修正は [v3.12.0](#v3120-cli2026-12-17)・[v3.13.0](#v3130-cli2026-12-18)）。詳細: [公式 ACP](https://kiro.dev/docs/cli/acp/#choose-workspace-trust)
 
 **バグ修正（20件）**:
 - Windows で、完了できない更新はインストール済みの版を保ち、更新が待機中または失敗したことをセッションが示す
@@ -259,14 +418,12 @@
 
 ---
 
-## バージョン履歴
-
 ### v3.6.2 CLI（2026-11-25）
 
 **主要な変更**: 権限のプロンプトから Approve for me をオンにできる。V3 のヘッドレス実行が V2 に近づき、Lean プリセットでツール呼び出しの理由が表示される。通知・起動・サインインの修正を含む。
 
 **改善（5件）**:
-- ✅ **プロンプトから Approve for me をオンにする**: Approve for me が使えるローカルの V3 セッションで、「1 回だけ許可」を出す権限のプロンプトが「Allow once and enable Approve for me」も出す。ワークスペースを確認すると、Kiro がその操作を許可し、そのワークスペースで Approve for me をオンにする。詳細: [公式 Permissions](https://kiro.dev/docs/permissions/#approve-for-me)
+- ✅ **プロンプトから Approve for me をオンにする**: Approve for me が使えるローカルの V3 セッションで、「1 回だけ許可」を出す権限のプロンプトが「Allow once and enable Approve for me」も出す。ワークスペースを確認すると、Kiro がその操作を許可し、そのワークスペースで Approve for me をオンにする（→ 確認を求めるまでのブロックの回数は [v3.13.0](#v3130-cli2026-12-18) で選べる）。詳細: [公式 Permissions](https://kiro.dev/docs/permissions/#approve-for-me)
 - 🤖 **V3 のヘッドレス実行の既定のエージェント**: V3 の `--no-interactive` で、`--agent kiro_default` と `--agent kiro_planner` が V3 の既定のエージェントとプランのエージェントを起動する。どのエージェントのファイルも提供しない `chat.defaultAgent` は、止まらず警告して続ける 詳細: [公式 Headless mode](https://kiro.dev/docs/cli/headless/)
 - 🌐 **`--trust-tools` と Web 検索**: V3 の `--no-interactive` で、`--trust-tools=web_search` が Web 検索を信頼する。`use_aws` の指定は、効果がないと警告する
 - 💡 **Lean でのツール呼び出しの理由**: `/settings output-details` の `lean` プリセットが、各ツール呼び出しを実行する理由を示す 詳細: [公式 In-session settings](https://kiro.dev/docs/cli/chat/settings/#settings-output-details)
@@ -3212,4 +3369,4 @@ kiro-cli chat "Hello, world!"
 - セキュリティアップデートのリリース時
 - コミュニティからの重要なフィードバック時
 
-**最終更新**: 2026-12-10（v3.8.1・v3.8.2・v3.9.0・v3.10.0 対応追加。最新掲載範囲を v3.10.0〜v3.7.0 の 7 件（3.7〜3.10 の 4 系列）にし、v3.6.2〜v3.4.0 の 5 件をバージョン履歴の先頭へ移動。公式の項目数（v3.8.1=9、v3.8.2=1、v3.9.0=31、v3.10.0=20）に合わせ、内蔵 changelog（v3.9.0・v3.10.0）との件数・分類の差を注記。v3.8.0 の出典を CLI 内蔵 changelog から公式の名前付きページ Memory Across Devices（5 項目）に差し替え。v3.1.0 の compaction Hook と v2.36.0 のアップグレードの警告に相互参照を追加）／ 前回 2026-12-01（v3.4.0・v3.5.0・v3.6.0・v3.6.1・v3.6.2・v3.7.0・v3.7.1・v3.8.0 対応追加。最新掲載範囲を v3.8.0〜v3.4.0 の 8 件にし、v3.3.0〜v3.0.0 の 5 件をバージョン履歴の先頭へ移動。公式の項目数（v3.4.0=35、v3.5.0=35、v3.6.0=21、v3.6.1=1、v3.6.2=13、v3.7.0=41、v3.7.1=7）に合わせ、v3.8.0 は公式未掲載のため CLI 内蔵 changelog（3 項目）のみ）／ 前回 2026-11-17（v3.0.0・v3.1.0・v3.2.0・v3.2.1・v3.3.0 対応追加。最新掲載範囲を v3.3.0〜v3.0.0 の 5 件にし、v2.37.1〜v2.34.1 の 8 件をバージョン履歴の先頭へ移動。公式の項目数（v3.0.0=2、v3.1.0=53、v3.2.0=21、v3.2.1=17、v3.3.0=17）に合わせ、内蔵 changelog（v3.2.1・v3.3.0）との件数・分類の差を注記）／ 前回 2026-10-25（v2.33.1・v2.34.0対応追加、最新掲載範囲を v2.34.0 / v2.33.1 / v2.33.0 / v2.32.0 の 4 件に更新し、v2.31.1・v2.31.0 をバージョン履歴の先頭に移動。v2.33.0 の出典を CLI 内蔵 changelog から公式 Changelog（29 項目）に差し替え、分類・文言を公式に合わせ、V2／V3 の適用範囲の未確認事項を更新。v2.29.0 Memory・v2.32.0 Workflow の計画プレビュー・v2.31.0 Workflows の起動へ相互参照を追加）
+**最終更新**: 2026-12-22（v3.11.0・v3.11.1・v3.12.0・v3.12.1・v3.13.0 対応追加。最新掲載範囲を v3.13.0〜v3.10.0 の 6 件（3.10〜3.13 の 4 系列）にし、v3.9.0〜v3.7.0 の 6 件をバージョン履歴の先頭へ移動。公式の項目数（v3.11.0=13、v3.11.1=8、v3.12.0=28、v3.12.1=1、v3.13.0=20）に合わせ、CLI 内蔵 changelog は利用できない前提で参照していない。v3.10.1〜v3.10.3 は公式にあるが未反映と注記）／ 前回 2026-12-10（v3.8.1・v3.8.2・v3.9.0・v3.10.0 対応追加。最新掲載範囲を v3.10.0〜v3.7.0 の 7 件（3.7〜3.10 の 4 系列）にし、v3.6.2〜v3.4.0 の 5 件をバージョン履歴の先頭へ移動。公式の項目数（v3.8.1=9、v3.8.2=1、v3.9.0=31、v3.10.0=20）に合わせ、内蔵 changelog（v3.9.0・v3.10.0）との件数・分類の差を注記。v3.8.0 の出典を CLI 内蔵 changelog から公式の名前付きページ Memory Across Devices（5 項目）に差し替え。v3.1.0 の compaction Hook と v2.36.0 のアップグレードの警告に相互参照を追加）／ 前回 2026-12-01（v3.4.0・v3.5.0・v3.6.0・v3.6.1・v3.6.2・v3.7.0・v3.7.1・v3.8.0 対応追加。最新掲載範囲を v3.8.0〜v3.4.0 の 8 件にし、v3.3.0〜v3.0.0 の 5 件をバージョン履歴の先頭へ移動。公式の項目数（v3.4.0=35、v3.5.0=35、v3.6.0=21、v3.6.1=1、v3.6.2=13、v3.7.0=41、v3.7.1=7）に合わせ、v3.8.0 は公式未掲載のため CLI 内蔵 changelog（3 項目）のみ）／ 前回 2026-11-17（v3.0.0・v3.1.0・v3.2.0・v3.2.1・v3.3.0 対応追加。最新掲載範囲を v3.3.0〜v3.0.0 の 5 件にし、v2.37.1〜v2.34.1 の 8 件をバージョン履歴の先頭へ移動。公式の項目数（v3.0.0=2、v3.1.0=53、v3.2.0=21、v3.2.1=17、v3.3.0=17）に合わせ、内蔵 changelog（v3.2.1・v3.3.0）との件数・分類の差を注記）／ 前回 2026-10-25（v2.33.1・v2.34.0対応追加、最新掲載範囲を v2.34.0 / v2.33.1 / v2.33.0 / v2.32.0 の 4 件に更新し、v2.31.1・v2.31.0 をバージョン履歴の先頭に移動。v2.33.0 の出典を CLI 内蔵 changelog から公式 Changelog（29 項目）に差し替え、分類・文言を公式に合わせ、V2／V3 の適用範囲の未確認事項を更新。v2.29.0 Memory・v2.32.0 Workflow の計画プレビュー・v2.31.0 Workflows の起動へ相互参照を追加）

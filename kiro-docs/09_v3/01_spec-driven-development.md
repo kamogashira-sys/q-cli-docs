@@ -69,6 +69,8 @@ kiro-cli --v3
 
 > 🆕 **v3.9.0 の Spec mode の変更**: Spec mode は spec 文書ごとに別のサブエージェントを起動しなくなり、タスクのツールはワークスペースの中の `tasks.md` だけを扱います（公式 [Changelog v3.9](https://kiro.dev/changelog/cli/3-9/) の Improvements「Spec mode uses fewer subagents」）。CLI 内蔵 changelog 3.9.0 は、後半を security の項目「Spec task tools refuse a `tasks.md` outside the workspace instead of reading or writing it」としています。あわせて v3.9.0 以降の V3 のセッションでは多くのサブエージェントがバックグラウンドで始まりますが、spec の作業は会話の中に残ります（公式 [Terminal UI の Background jobs](https://kiro.dev/docs/cli/terminal-ui/#background-jobs)、Page updated: December 8, 2026。→ [58. v3.8.1〜v3.10 新機能](../01_features/58_v310NewFeatures.md)）。
 
+> 🆕 **v3.12.0 の `/spec` の修正**: `/spec` の親タスクが、必須のサブタスクが残っている間は完了しなくなりました（公式 [Changelog v3.12](https://kiro.dev/changelog/cli/3-12/) の Fixes）。
+
 > 💡 **タスク実行は並列 wave 方式（IDE/CLI/Web 共通）**: 公式 [Specs](https://kiro.dev/docs/specs/) の「Running tasks in parallel」節は、Kiro が `tasks.md` の依存関係グラフを構築し、依存のないタスクを **wave（波）** としてまとめて並列実行すると説明しています（"Waves execute sequentially; tasks within a wave execute concurrently"）。この記述は IDE/CLI/Web の区別なく提示されており、Capability 比較表でも「Parallel task execution」は IDE/CLI/Web/Mobile すべてに ✓ が付いています。CLI 固有の実行順序（サーフェス限定の逐次実行）を裏付ける公式記述は見当たりません。
 
 > 📝 **旧記述の訂正（2026-08-16）**: 本ページは以前「公式 CLI specs は `/spec run` を『tasks run sequentially with verification between steps』と記載」「IDE 版の並列 wave 実行との違いがある」としていましたが、現行の公式 [Specs](https://kiro.dev/docs/specs/) ページには当該引用文は存在せず、並列 wave 実行は IDE/CLI/Web 共通の記述に変わっています。CLI 固有のタスク実行順序に関する詳細ページ（例: 2.x reference 等）は別途確認できていないため、断定的な「CLIは逐次」という記述を削除し、確認できた事実のみを記載しています。
@@ -157,5 +159,5 @@ Hooks には spec のタスクの実行の前後で発火するトリガーが�
 
 ---
 
-**最終更新**: 2026-12-10（本文全体を引用している公式ページの現行の内容と照合し、`/spec` のサブコマンド・Spec mode の種類の選択・チェックポイントのレビュー・v3.9.0 の Spec mode の変更を追記。Quick Spec・ポータビリティ・Spec agent の権限の記述を現行の公式に合わせて訂正）／ 2026-12-01（`/spec` のクラウドセッションでの扱いを公式の現行ページと照合して追記）／ 2026-11-17（V3 が既定になったことに合わせて冒頭の注記を更新）／ 2026-08-29（v2.20.0 の `/spec run` 全画面タスク実行、リアルタイム進捗、実行前スコープ選択を反映）
-**対象バージョン**: Kiro CLI v3.10.0（v3.0.0 で V3 が対話型の既定）
+**最終更新**: 2026-12-22（v3.12.0 の `/spec` の親タスクの修正を追記）／ 2026-12-10（本文全体を引用している公式ページの現行の内容と照合し、`/spec` のサブコマンド・Spec mode の種類の選択・チェックポイントのレビュー・v3.9.0 の Spec mode の変更を追記。Quick Spec・ポータビリティ・Spec agent の権限の記述を現行の公式に合わせて訂正）／ 2026-12-01（`/spec` のクラウドセッションでの扱いを公式の現行ページと照合して追記）／ 2026-11-17（V3 が既定になったことに合わせて冒頭の注記を更新）／ 2026-08-29（v2.20.0 の `/spec run` 全画面タスク実行、リアルタイム進捗、実行前スコープ選択を反映）
+**対象バージョン**: Kiro CLI v3.13.0（v3.0.0 で V3 が対話型の既定）

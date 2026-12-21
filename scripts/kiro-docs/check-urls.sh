@@ -53,6 +53,10 @@ check_moved_stub() {
 if [ "$MODE" = "important" ]; then
     IMPORTANT_URLS=(
         "https://kiro.dev/changelog/cli/"
+        "https://kiro.dev/changelog/cli/3-13/"
+        "https://kiro.dev/changelog/cli/3-12/"
+        "https://kiro.dev/changelog/cli/3-11-1/"
+        "https://kiro.dev/changelog/cli/3-11/"
         "https://kiro.dev/changelog/cli/3-10/"
         "https://kiro.dev/changelog/cli/3-9/"
         "https://kiro.dev/changelog/cli/3-8-1/"
