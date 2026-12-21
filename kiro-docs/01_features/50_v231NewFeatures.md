@@ -274,6 +274,17 @@ Windows の `/sandbox setup` が一時フォルダの外で実行されるよう
 
 v3.8.1〜v3.10.0 の変更の全体は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#権限とサンドボックスv390v3100) を参照してください。
 
+## v3.11.0〜v3.13.0での進化（2026-12-15〜2026-12-18リリース）
+
+出典: 公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)・[v3.12](https://kiro.dev/changelog/cli/3-12/)・[v3.13](https://kiro.dev/changelog/cli/3-13/)、公式 [Sandbox](https://kiro.dev/docs/sandbox/)（Changelog の「Learn more」が示すリンク）
+
+- **ACP クライアント（v3.11.0）**: `sandbox.json` でサンドボックスをオンにしているとき、JetBrains の IDE や Zed などの ACP クライアントが、V3 の `kiro-cli acp` 経由で動かすシェルコマンドが、サンドボックスの中で動く
+- **Windows（v3.12.0・v3.13.0）**: サンドボックスのコマンドが、ホームフォルダの下への書き込みを求めても止まらない（v3.12.0）。ネットワークへのアクセスをブロックまたは制限したサンドボックスのコマンドが、コンピューター上のほかのサービスへ届かない（v3.13.0）。**管理者として `/sandbox setup` を再実行し、ほかの Kiro クライアントも更新する**
+- **macOS（v3.13.0）**: ワークスペースがホームフォルダのとき、サンドボックスのコマンドが、ホームフォルダのドットファイルと LaunchAgents に書き込めない
+- **MCP サーバー（v3.13.0）**: サンドボックスをオフにするとき、サンドボックスの中で動いたことがない MCP サーバーの再起動を待たない
+
+詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#サンドボックスv3110v3120v3130) にあります。
+
 ## 関連リンク
 
 ### 本サイト
@@ -304,5 +315,5 @@ v3.8.1〜v3.10.0 の変更の全体は [58. v3.8.1〜v3.10 新機能](58_v310New
 - [CLI commands リファレンス](https://kiro.dev/docs/reference/cli-commands/)
 - `kiro-cli settings list --all` / `kiro-cli chat --help`（実機 2.33.0）
 
-**最終更新**: 2026-12-10
-**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access。v3.9.0・v3.10.0 のサンドボックスの変更を含む）
+**最終更新**: 2026-12-22
+**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access。v3.9.0・v3.10.0・v3.11.0〜v3.13.0 のサンドボックスの変更を含む）

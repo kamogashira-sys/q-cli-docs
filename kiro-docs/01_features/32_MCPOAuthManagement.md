@@ -129,6 +129,16 @@ kiro-cli mcp idp remove
 
 ワークスペースのサーバーは、同じ URL のホームのサーバーのサインインを使わなくなり、自分のサインインが要ります。サーバーの名前を変えたときもサインインし直します（公式 MCP configuration）。詳細は [58. v3.8.1〜v3.10 新機能](58_v310NewFeatures.md#mcp-のサインインv390v3100) を参照してください。
 
+## v3.12.0・v3.13.0での進化（2026-12-17・2026-12-18リリース）
+
+出典: 公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)・[v3.13](https://kiro.dev/changelog/cli/3-13/)、公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/)（Changelog の「Learn more」が示すリンク）
+
+- **マルチテナントの Microsoft Entra ID（v3.12.0）**: Kiro が、マルチテナントの Microsoft Entra ID のサーバーに、毎回同意画面を出さずにサインインします。設定した `oauthScopes` を要求し、更新が拒否されたときにサインインを促し、2 回目のサインインが始まったとき、待機中の同意ページを開き直します
+- **`oauth.resource`（v3.13.0）**: Entra ID のサインインが失敗するとき、MCP サーバーに `oauth.resource` を設定します
+- **403 のスコープエラー（v3.13.0）**: 期限切れのサインインに 403 のスコープエラーで答える MCP サーバーが、失敗せずにサインインを更新します
+
+`oauth.resource` の値の書き方は公式 Changelog に書かれておらず、本サイトでは未確認です。詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#mcpv3111v3120v3130) にあります。
+
 ## 関連リンク
 
 - [MCP OAuth 設定（公式リファレンス）](https://kiro.dev/docs/mcp/configuration/#oauth-configuration)
@@ -139,5 +149,5 @@ kiro-cli mcp idp remove
 
 ---
 
-**最終更新**: 2026-12-10  
-**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更と、v3.4.0〜v3.7.1 の組織サインイン・OAuth の変更、v3.9.0・v3.10.0 の `oauth.issuer`・サーバーごとのサインインを追記）
+**最終更新**: 2026-12-22  
+**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更と、v3.4.0〜v3.7.1 の組織サインイン・OAuth の変更、v3.9.0・v3.10.0 の `oauth.issuer`・サーバーごとのサインイン、v3.12.0・v3.13.0 の Microsoft Entra ID・`oauthScopes`・`oauth.resource` を追記）

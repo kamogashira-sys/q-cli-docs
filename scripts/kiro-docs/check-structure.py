@@ -49,6 +49,11 @@ CROSS_REF = {
 # リンクが必要な 01_features 配下のファイル名。新バージョンで機能文書を追加したら
 # ここにも対応を追加すること。
 CHANGELOG_FEATURE_LINKS = {
+    "v3.13.0": ["59_v313NewFeatures.md"],
+    "v3.12.1": ["59_v313NewFeatures.md"],
+    "v3.12.0": ["59_v313NewFeatures.md"],
+    "v3.11.1": ["59_v313NewFeatures.md"],
+    "v3.11.0": ["59_v313NewFeatures.md"],
     "v3.10.0": ["58_v310NewFeatures.md"],
     "v3.9.0": ["58_v310NewFeatures.md"],
     "v3.8.1": ["58_v310NewFeatures.md"],

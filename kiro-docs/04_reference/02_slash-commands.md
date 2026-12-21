@@ -2,13 +2,13 @@
 
 # Kiro CLI Slash Commands リファレンス
 
-**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026。見出しの一覧、全節、キーボードショートカットを December 8, 2026 版と照合済み）
+**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026。見出しの一覧、全節、キーボードショートカットを December 8, 2026 版と照合済み。v3.11.0〜v3.13.0 の反映では公式 Slash commands を再取得していません）
 
 Kiro CLI のインタラクティブチャットセッション内で使用できるすべてのスラッシュコマンドを網羅する辞書的リファレンスです。
 
 > 📌 **V3 コマンドについて**: 本リファレンスは、`### /` 見出しの数をコマンド数の正準値とします（現在 **54**）。V2 でも使えるコマンドに加え、公式 Slash commands に節がある V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）も本ページに節を持ちます。各節の冒頭に「**V3 のみ**」と導入版を書いています（導入版が公式 Changelog・本サイトの changelog で確認できないコマンドは、その旨を節に書いています）。v3.8.1 で加わった `/review` は、公式 Slash commands が V2／V3 を明記していないため、この 11 件に数えず、節の冒頭に導入版と「公式は V2／V3 を明記していない」を書いています。V3 の追加・変更の一覧は [09_v3/](../09_v3/README.md) を参照してください。
 >
-> ⚠ **本ページの数に含めないもの**: 公式の Slash commands に見出しがない `/memories`（v2.29.0 追加。公式 [Memory](https://kiro.dev/docs/memory/)（Page updated: December 9, 2026）に記載。v3.8.0 で端末間の同期・取り込み・書き出しと 3 つの選択肢が加わり、v3.9.0 で取り込みと書き出しがすべての利用者に開かれた。→ [48. v2.29 新機能](../01_features/48_v229NewFeatures.md)・[57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md)）は、本ページの数に含めていません。また、`/feedback`・`/stats`・`/voice`（`/voice` は公式 Voice ページが出典）は、公式の Slash commands に見出しがなく、本サイトだけが節を持ちます（出典は各節の注記）。
+> ⚠ **本ページの数に含めないもの**: 公式の Slash commands に見出しがない `/memories`（v2.29.0 追加。公式 [Memory](https://kiro.dev/docs/memory/)（Page updated: December 9, 2026）に記載。v3.8.0 で端末間の同期・取り込み・書き出しと 3 つの選択肢が加わり、v3.9.0 で取り込みと書き出しがすべての利用者に開かれた。→ [48. v2.29 新機能](../01_features/48_v229NewFeatures.md)・[57. v3.4〜v3.8 新機能](../01_features/57_v34NewFeatures.md)）は、本ページの数に含めていません。また、`/feedback`・`/stats`・`/voice`（`/voice` は公式 Voice ページが出典）は、公式の Slash commands に見出しがなく、本サイトだけが節を持ちます（出典は各節の注記）。`/kmux`（kmux を開くスラッシュコマンド）は、公式 Changelog v3.12.1 の Patches 節が「the `/kmux` description」に触れているだけで、公式 Slash commands の節を確認していないため、本ページに節を作らず、数に含めていません（kmux は → [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md#kmux--複数のセッションを並べて動かすv3120v3121v3130)）。
 >
 > 3.0.0 で V3 が対話型の既定になりました。公式 [Slash commands](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026）は V3 のコマンドも同じ一覧に載せています。
 ---
@@ -453,6 +453,8 @@ MCP サーバーとレジストリ状態を表示・管理。
 
 v3.7.1 で、`/theme` がオートコンプリートに出るようになり、`/theme auto`・`/theme dark`・`/theme light` がそのテーマを直接適用するようになりました（公式 Changelog v3.7.1、Patches 節）。公式 Slash commands の `/theme` の節（Page updated: December 8, 2026）に、この引数の記載はありません。
 
+**v3.12.0 の変更**: `/theme` で、フルターミナル UI の Default または Classic の見た目を選び、カラーパレットと組み合わせられます。自分の色と見た目の選択のためのテーマファイルを作ること、有効なテーマや外観の設定を Kiro に頼んで変えることもできます（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)。公式 [Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/)）。`/theme` の引数と上の `auto`・`dark`・`light` の関係、Default と Classic の選び方は、公式 Changelog に書かれておらず、本サイトでは未確認です。→ [18. Terminal UI](../01_features/18_TerminalUI.md)
+
 ### `/copy`
 
 > **V2 TUI で追加**: このコマンドは V2 TUI モード（v2.0.0+ デフォルト）で追加されました。macOS・Windows（PowerShell）・Linux で動作します。Legacy UI（`--classic`）では利用できません。
@@ -485,7 +487,7 @@ v3.7.1 で、`/theme` がオートコンプリートに出るようになり、`
 - タイトルを設定していないときは、セッションのタイトルを表示し、セッションにタイトルがないときはワークスペースのフォルダ名を表示する。V3 のセッションは、Kiro CLI 2.33 以降はセッションのタイトルを表示する（2.33 より前はワークスペースのフォルダ名）（公式 Slash commands）
 - 手動設定したタイトルは sticky（`--clear` まで保持）
 - 60 文字で truncate。OSC 0 エスケープシーケンスを使用（無視する端末あり）。tmux は `set-titles on` が必要
-- **有効化**: `/settings display` → Terminal title、または `kiro-cli settings chat.terminalTitle true`（v2.7.0+。無効時は `/title` が有効化方法を案内）
+- **有効化**: `/settings display` → Terminal title、または `kiro-cli settings chat.terminalTitle true`（v2.7.0+。無効時は `/title` が有効化方法を案内）。v3.12.0 以降は既定でオンで、ウィンドウとタブのタイトルがセッション名を示す。端末自身のタイトルを保つには、`/settings` の Appearance の Terminal title をオフにする（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)）
 
 > **注**: v2.6.0 時点ではターミナルタイトルは `/settings display` でトグルする機能のみで CLI 設定としては提供されていませんでしたが、**v2.7.0 で `chat.terminalTitle` 設定が追加**されました（boolean、既定 `false`。実機 kiro-cli 2.10.0 の `kiro-cli settings list --all` で確認）。→ [01_settings.md](01_settings.md)、[29. v2.7 新コマンド](../01_features/29_v27NewCommands.md)
 
@@ -1088,12 +1090,14 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 | `Ctrl+G` | subagent 実行モニターを開く（v3.9.0+ の V3 で、シェルのジョブだけが動いているときは Jobs monitor）※2 |
 | `Ctrl+J` | 改行挿入（tmux 含む全ターミナル） |
 | `Ctrl+O` | 折り畳まれたシェル出力を展開 |
+| `Ctrl+Q` | チャットで 2 回押すと kmux を開く（v3.12.0+。公式 Changelog v3.12）※3 |
 | `Ctrl+R` | リバースインクリメンタル履歴検索 |
 | `Ctrl+S` | コマンドとコンテキストファイルのファジー検索（Tab で複数選択） / **Queue Steering の steer/queue モード切替（v2.7.0+）** ※ |
 | `Ctrl+T` | tangent モード切替（有効時） |
 | `Ctrl+]` | 端末に収まらない最新の幅広い Mermaid 図を専用の画面で開く（v3.2.0+。キーは `chat.keybindings.viewDiagram` で変更） |
 | `Ctrl+\` | `!` コマンドのライブターミナルカードとチャットの間でキーボードを移す（v3.10.0+、macOS・Linux の fullscreen）※2 |
 | `Alt+Enter` | 改行挿入（Terminal.app、Ghostty） |
+| `Alt+O` | 最新の MCP App のビューをブラウザで開く（v3.11.1+。対話型の V3 セッションで、ビューを持つ MCP ツールのツールカードにビューの行があるとき。公式 Changelog v3.11.1）※3 |
 | `Alt+Backspace` | 直前の単語削除 |
 | `Shift+Enter` | 改行挿入（iTerm2、Ghostty、Kitty、Warp、Zed） |
 | `Shift+Tab` | プランモードに入る |
@@ -1108,6 +1112,8 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 > - 本サイトは、v2.7.0 の Queue Steering の切り替えを CLI 内蔵 changelog で確認しているため、両方の機能を併記しています。実機 3.10.0 での `Ctrl+S` の実際の挙動は**未確認**です。
 >
 > ※2 **`Ctrl+B`・`Ctrl+G`・`Ctrl+\` は公式 Slash commands の表と公式 Terminal UI で記述が違います**。`Ctrl+B` と `Ctrl+\` は、公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#background-jobs)（Page updated: December 8, 2026）のショートカットの表にあり、公式 Slash commands の Keyboard shortcuts にはありません。`Ctrl+G` を、公式 Slash commands の Keyboard shortcuts は「Open subagent execution monitor」とだけ書き（同じページの `/spawn` の節は「crew monitor」と書く）、公式 Terminal UI は「Open crew monitor, or the Jobs monitor while only shell jobs run」と書いています。本表は両方を併記しています。補遺の `chat.keybindings.moveToBackground`（→ [設定リファレンス](01_settings.md)）と `Ctrl+B` の対応は、公式に記載がないため書いていません。
+> ※3 **`Ctrl+Q`（2 回）と `Alt+O` は、公式 Changelog（v3.12.0・v3.11.1）だけが出典です**。公式 Slash commands の Keyboard shortcuts の表（Page updated: December 8, 2026）にはなく、v3.11.0〜v3.13.0 の反映では公式 Slash commands・Terminal UI を再取得していないため、表との整合は未確認です。
+
 ---
 
 ## 関連リンク
@@ -1141,11 +1147,12 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 
 ---
 
-**Page updated**: 2026-12-10（v3.8.1〜v3.10.0 対応: コマンド数を 53 → 54 に更新し、`/review`（v3.8.1）の節を追加。全節とキーボードショートカットを公式 Slash commands（Page updated: December 8, 2026）と照合し、`/model` のモデルフォールバック、`/clear`（会話履歴を消す）、`/copy` の OSC 52 の条件、`/title` の既定のタイトル、`/settings display` の項目、`/effort` の永続的な既定の例と優先順位（公式 Reasoning effort、Page updated: November 11, 2026）の記述を現行の公式に合わせて訂正、`/prompts` に V3 の直接呼び出し、`/model` に v3.9.0 のピッカー、`/upgrade-agent` に v3.10.0 のファイルパス規則、`/compact` に v3.9.0 の Hook、`/rewind` に v3.10.0、`/fullscreen` に v3.10.0 の Mouse、`/sessions` に v3.8.1、`/usage` に v3.1.0 の表示を追記。キーボードショートカットに `Ctrl+B`・`Ctrl+\` を追加し、`Ctrl+G` の公式どうしの記述の差を注記）
-**前回更新**: 2026-12-01（v3.4.0〜v3.8.0 対応: コマンド数を 42 → 53 に更新。公式 Slash commands（公式更新日 2026-11-24）に節があり本サイトになかった V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）の節を「V3 のみ」と導入版つきで追加し、冒頭の注記を改めた。`/compact` の指示（v3.6.0）、`/chat save` の V3 の zip、`/mcp` の組織のサインイン（v3.5.0）、`/theme` の引数（v3.7.1）、`/settings` の `output-details`・`features`・Notifications、`/fullscreen` の設定（`chat.startFullscreen` は公式に掲載済み）、Ctrl+S の公式どうしの記述の併記、`Ctrl+]` を追記）
-**前々回更新**: 2026-11-17（v3.0.0〜v3.3.0 対応: コマンド数は 42 のまま変更なし。`/copy` に `/copy N`・`/copy last N`（v3.3.0）を追記し、V3 コマンドの注記を 3.0.0 の既定化に合わせて更新、`/diagram`（v3.2.0）の参照を追加。公式 Slash commands（公式更新日 2026-11-16）の見出し一覧と照合）
-**3 回前の更新**: 2026-11-03（v2.34.1〜v2.37.1 対応: コマンド数は 42 のまま変更なし。V3 専用の `/permissions`（v2.36.0）への参照を V3 専用コマンドの注記に追加。公式 Slash commands の `/permissions` の節（公式更新日 2026-10-30）と照合。ほかの節は 2026-10-20 版との照合のまま）
-**4 回前の更新**: 2026-10-25（v2.33.1・v2.34.0 対応: コマンド数は 42 のまま変更なし。`/model` に `edit`（v2.34.0）と V3 のモデルフォールバック（v2.33.0。公式 Slash commands の更新日 2026-10-24）を追記し、`/model ` の Tab 補完（v2.33.0）の出典を公式 Changelog に更新）
-**5 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: コマンド数は 42 のまま変更なし。`/model` に V1・V2 の `fallback` サブコマンドと公式のフォールバックの説明、`/knowledge` に V3 の既定有効と Classic・V2 の検索修正、`/fullscreen` に Copy on select、V3 の `/tangent` に `merge`（v2.27.1。公式 Slash commands・Tangent に掲載済み）を追記。V3 専用の `/autonomous`・`/sandbox`・`/memories` を除外注記に追加）
-**6 回前の更新**: 2026-10-04（v2.22.0 の `/fullscreen` を追加しコマンド数を 42 に更新。v2.23.0 の `/model` の推論設定と `/effort` のレガシー化、v2.24.0 の `/tools trust-all` の確認、v2.27.0 の V3 `todo_list` 廃止、v2.27.1 の `/model fallback`（CLI 内蔵 changelog のみ）を反映。V3 専用コマンド `/sessions`・`/config`・`/workflow` の案内を冒頭注記に追加）。2026-08-29（V3 専用 `/powers`（v2.20.1）を除外注記から案内し、安定版41コマンドの SSoT を維持。`/settings display` の Preserve scrollback（v2.20.0）を反映。前回 2026-08-16: `/voice` を追加しコマンド数を41に更新）
+**Page updated**: 2026-12-22（v3.11.0〜v3.13.0 対応: コマンド数は 54 のまま変更なし。`/theme` に v3.12.0 のテーマの変更、`/title` に v3.12.0 の既定の変更を追記し、キーボードショートカットに `Ctrl+Q`（2 回、kmux）と `Alt+O`（MCP App のビュー）を追加。`/kmux` は公式 Slash commands の節を確認していないため数に含めず、注記に記載。公式 Slash commands は再取得していない）
+**前回更新**: 2026-12-10（v3.8.1〜v3.10.0 対応: コマンド数を 53 → 54 に更新し、`/review`（v3.8.1）の節を追加。全節とキーボードショートカットを公式 Slash commands（Page updated: December 8, 2026）と照合し、`/model` のモデルフォールバック、`/clear`（会話履歴を消す）、`/copy` の OSC 52 の条件、`/title` の既定のタイトル、`/settings display` の項目、`/effort` の永続的な既定の例と優先順位（公式 Reasoning effort、Page updated: November 11, 2026）の記述を現行の公式に合わせて訂正、`/prompts` に V3 の直接呼び出し、`/model` に v3.9.0 のピッカー、`/upgrade-agent` に v3.10.0 のファイルパス規則、`/compact` に v3.9.0 の Hook、`/rewind` に v3.10.0、`/fullscreen` に v3.10.0 の Mouse、`/sessions` に v3.8.1、`/usage` に v3.1.0 の表示を追記。キーボードショートカットに `Ctrl+B`・`Ctrl+\` を追加し、`Ctrl+G` の公式どうしの記述の差を注記）
+**前々回更新**: 2026-12-01（v3.4.0〜v3.8.0 対応: コマンド数を 42 → 53 に更新。公式 Slash commands（公式更新日 2026-11-24）に節があり本サイトになかった V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）の節を「V3 のみ」と導入版つきで追加し、冒頭の注記を改めた。`/compact` の指示（v3.6.0）、`/chat save` の V3 の zip、`/mcp` の組織のサインイン（v3.5.0）、`/theme` の引数（v3.7.1）、`/settings` の `output-details`・`features`・Notifications、`/fullscreen` の設定（`chat.startFullscreen` は公式に掲載済み）、Ctrl+S の公式どうしの記述の併記、`Ctrl+]` を追記）
+**3 回前の更新**: 2026-11-17（v3.0.0〜v3.3.0 対応: コマンド数は 42 のまま変更なし。`/copy` に `/copy N`・`/copy last N`（v3.3.0）を追記し、V3 コマンドの注記を 3.0.0 の既定化に合わせて更新、`/diagram`（v3.2.0）の参照を追加。公式 Slash commands（公式更新日 2026-11-16）の見出し一覧と照合）
+**4 回前の更新**: 2026-11-03（v2.34.1〜v2.37.1 対応: コマンド数は 42 のまま変更なし。V3 専用の `/permissions`（v2.36.0）への参照を V3 専用コマンドの注記に追加。公式 Slash commands の `/permissions` の節（公式更新日 2026-10-30）と照合。ほかの節は 2026-10-20 版との照合のまま）
+**5 回前の更新**: 2026-10-25（v2.33.1・v2.34.0 対応: コマンド数は 42 のまま変更なし。`/model` に `edit`（v2.34.0）と V3 のモデルフォールバック（v2.33.0。公式 Slash commands の更新日 2026-10-24）を追記し、`/model ` の Tab 補完（v2.33.0）の出典を公式 Changelog に更新）
+**6 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: コマンド数は 42 のまま変更なし。`/model` に V1・V2 の `fallback` サブコマンドと公式のフォールバックの説明、`/knowledge` に V3 の既定有効と Classic・V2 の検索修正、`/fullscreen` に Copy on select、V3 の `/tangent` に `merge`（v2.27.1。公式 Slash commands・Tangent に掲載済み）を追記。V3 専用の `/autonomous`・`/sandbox`・`/memories` を除外注記に追加）
+**7 回前の更新**: 2026-10-04（v2.22.0 の `/fullscreen` を追加しコマンド数を 42 に更新。v2.23.0 の `/model` の推論設定と `/effort` のレガシー化、v2.24.0 の `/tools trust-all` の確認、v2.27.0 の V3 `todo_list` 廃止、v2.27.1 の `/model fallback`（CLI 内蔵 changelog のみ）を反映。V3 専用コマンド `/sessions`・`/config`・`/workflow` の案内を冒頭注記に追加）。2026-08-29（V3 専用 `/powers`（v2.20.1）を除外注記から案内し、安定版41コマンドの SSoT を維持。`/settings display` の Preserve scrollback（v2.20.0）を反映。前回 2026-08-16: `/voice` を追加しコマンド数を41に更新）
 **公式ページ最終更新**: 2026-12-08（全節とキーボードショートカットを December 8, 2026 版と照合）

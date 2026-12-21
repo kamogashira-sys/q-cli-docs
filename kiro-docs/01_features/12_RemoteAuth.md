@@ -827,6 +827,16 @@ External IdP（Okta、Microsoft Entra ID等の外部IDプロバイダー）経�
 
 ---
 
+## v3.11.0 での進化（組織の ID プロバイダーでのデバイスサインイン）
+
+`kiro-cli login --use-device-flow` が、Microsoft Entra ID や Okta などの組織の ID プロバイダーで使えるようになりました（公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)。公式 [Authentication](https://kiro.dev/docs/getting-started/authentication/#sign-in-through-your-organizations-identity-provider)）。
+
+- 職場のメールアドレスまたは Kiro の開始 URL を入力し、任意のデバイスで ID プロバイダーのページでのサインインを完了する。SSH のセッション、コンテナ、ブラウザのないマシンで役に立つ
+- 先に、ID プロバイダーの管理者が、Kiro アプリのデバイスサインインを許可する必要がある
+- 実機 3.13.0 の `kiro-cli login --help` は、`--identity-provider` の説明に「use your work email or Kiro start URL to find your organization's identity provider」と書いている
+
+詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#組織の-id-プロバイダーでのデバイスサインインv3110) にあります。
+
 ## 関連リンク
 
 ### リファレンス（辞書）
@@ -837,5 +847,5 @@ External IdP（Okta、Microsoft Entra ID等の外部IDプロバイダー）経�
 
 ---
 
-**最終更新**: 2026-10-21
-**対象バージョン**: Kiro CLI v1.24.0+（v1.25.1 External IdP・v2.1.0 Device Flow・v2.29.0 プロファイルごとの Device flow 制御を含む）
+**最終更新**: 2026-12-22（v3.11.0 の組織の ID プロバイダーでのデバイスサインインを追記）／ 前回 2026-10-21
+**対象バージョン**: Kiro CLI v1.24.0+（v1.25.1 External IdP・v2.1.0 Device Flow・v2.29.0 プロファイルごとの Device flow 制御・v3.11.0 組織の ID プロバイダーでのデバイスサインインを含む）

@@ -18,7 +18,7 @@ kiro-cli version --changelog=all
 
 ### [01_changelog.md](01_changelog.md)
 - **内容**: Kiro CLIの包括的な変更履歴
-- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.10.0（本サイト反映済。v3.0.0 で V3 が対話型の既定）
+- **対象バージョン**: v1.20.0（Kiro CLI初回リリース）〜 v3.13.0（本サイト反映済。v3.0.0 で V3 が対話型の既定。v3.10.1〜v3.10.3 は未反映）
 - **更新頻度**: 新バージョンリリース時
 - **情報源**: 公式changelog、Zenn記事、`kiro-cli version --changelog=all`
 
@@ -26,6 +26,11 @@ kiro-cli version --changelog=all
 
 | バージョン | リリース日 | 主要機能 | 概要 |
 |-----------|-----------|----------|------|
+| **v3.13.0** | 2026-12-18 | Approve for me の確認条件・fullscreen の SSH／tmux 対応 | Approve for me が 1 回のブロックで確認を求める（回数を変更可）、fullscreen の差分の再描画、Kiro からのお知らせ、`oauth.resource`（Microsoft Entra ID）、`welcome.tips`、macOS・Windows のサンドボックスの強化、MCP・ACP・V2 の修正 |
+| **v3.12.1** | 2026-12-17 | kmux の文言のパッチ | kmux のメッセージ・`/kmux` の説明・セッションのサイドバー・`/settings` の文言（公式 v3.12 のページの Patches 節の 1 項目） |
+| **v3.12.0** | 2026-12-17 | kmux・テーマ | `kiro-cli kmux`（`Ctrl+Q` 2 回）、`/theme` とテーマファイル、端末のタイトルにセッション名、MCP の `requestTimeout`・`oauthScopes`・スキルの付属ファイル・Power の入力、`SessionStart`／`SessionEnd` Hook のセッションの種類、ワークフローの `include` |
+| **v3.11.1** | 2026-12-16 | MCP App のビュー | `Alt+O` でブラウザに開く MCP App のビュー、Post Tool Use Hook の `systemMessage` のチャット表示、`kiro-cli diagnostic`・`kiro-cli issue` の認証情報の伏せ字化、`database is locked`・Linux の CPU 負荷の修正 |
+| **v3.11.0** | 2026-12-15 | 組織経由のデバイスサインイン・信頼しないヘッドレス実行 | `kiro-cli login --use-device-flow` の組織の ID プロバイダー対応、`--workspace-trust=untrusted`、ACP クライアントへのサンドボックスの適用、トランスクリプト・入力・クリップボード・Windows のシェルの修正 |
 | **v3.10.0** | 2026-12-08 | `!` のライブターミナルカード・`chat.mouseCapture` | fullscreen の `!` コマンドの対話型のプログラム（`Ctrl+\`）、ダブルクリック／トリプルクリックのコピー、シェルの変数の権限ルール、MCP サーバーごとのサインイン、アップグレードしたエージェントのファイルパス規則、V2 の `use_aws` の制限 |
 | **v3.9.0** | 2026-12-07 | バックグラウンドジョブ・Power の Hook | `Ctrl+B`・Jobs monitor・Auto background、Agent Plugins 1.1 の `hooks.json`、`/model` のピッカーの再設計、Spec mode のサブエージェントの削減、compaction の Hook の `matcher`、ACP の `--workspace-trust`、`oauth.issuer` |
 | **v3.8.2** | 2026-12-03 | バグ修正と安定性の改善 | 公式 v3.8.1 のページの Patches 節の 1 項目 |
@@ -568,6 +573,15 @@ timeline
                    : バックグラウンドジョブ・Power の Hook
         2026-12-08 : v3.10.0
                    : ライブターミナルカード・chat.mouseCapture
+    section v3.11〜v3.13 kmux・テーマ・Approve for me
+        2026-12-15 : v3.11.0
+                   : 組織経由のデバイスサイン・信頼しないヘッドレス実行
+        2026-12-16 : v3.11.1
+                   : MCP App のビュー
+        2026-12-17 : v3.12.0・v3.12.1
+                   : kmux・テーマ
+        2026-12-18 : v3.13.0
+                   : Approve for me の確認条件・fullscreen の SSH 対応
 ```
 
 ## 🔗 移行情報
@@ -648,6 +662,7 @@ timeline
 - [v3.1〜v3.3 新機能（compaction の Hook・Output details・`/copy N`）](../01_features/56_v33NewFeatures.md) 🆕 - `PreCompact`・`PostCompact` Hook、セッションのクレジット、Output details、`/diagram`、`/copy N`、自動 compaction の閾値
 - [v3.4〜v3.8 新機能（Hook の拡張・MCP の組織サインイン・VPC のクラウドセッション）](../01_features/57_v34NewFeatures.md) 🆕 - `updatedInput`・`PermissionRequest`・`SubagentStop`・`UserPromptSubmit` Hook、`kiro-cli mcp idp`、VPC のクラウドセッション、MCP サーバーのスキル、`/recap`
 - [v3.8.1〜v3.10 新機能（Kiro reviewer・バックグラウンドジョブ・Power の Hook・ライブターミナルカード）](../01_features/58_v310NewFeatures.md) 🆕 - `/review`、`Ctrl+B` と Jobs monitor、Agent Plugins 1.1 の `hooks.json`、`!` のライブターミナルカード、`chat.mouseCapture`、MCP サーバーごとのサインイン、ACP の `--workspace-trust`
+- [v3.11〜v3.13 新機能（kmux・テーマ・組織サインイン・信頼しないヘッドレス実行・Approve for me の確認条件）](../01_features/59_v313NewFeatures.md) 🆕 - `kiro-cli kmux`、`/theme`、`kiro-cli login --use-device-flow` の組織対応、`--workspace-trust=untrusted`、`approveForMe.*`、MCP App のビュー、fullscreen の SSH／tmux 対応（v3.11.0〜v3.13.0）
 
 ### リファレンス（辞書） 🆕
 - [04_reference/](../04_reference/README.md) — Settings / Slash Commands / CLI Commands / Built-in Tools の網羅的辞書
@@ -678,5 +693,5 @@ timeline
 
 ---
 
-**最終更新**: 2026-12-10
-**対象バージョン**: Kiro CLI v3.10.0
+**最終更新**: 2026-12-22
+**対象バージョン**: Kiro CLI v3.13.0

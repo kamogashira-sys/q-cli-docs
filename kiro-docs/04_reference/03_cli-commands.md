@@ -2,7 +2,7 @@
 
 # Kiro CLI Commands リファレンス
 
-**出典**: [CLI commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/cli-commands/)（Page updated: December 8, 2026。コマンドとフラグ・環境変数の名前の一覧と、全節の説明文を December 8, 2026 版と照合済み。実機は 3.10.0 の `--help` と照合）
+**出典**: [CLI commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/cli-commands/)（Page updated: December 8, 2026。コマンドとフラグ・環境変数の名前の一覧と、全節の説明文を December 8, 2026 版と照合済み。実機は 3.10.0 の `--help` と照合。v3.11.0〜v3.13.0 の追加分は実機 3.13.0 の `--help` で名前を確認。公式 CLI commands は再取得していません）
 
 Kiro CLI の `kiro-cli` コマンドおよびその引数を網羅する辞書的リファレンスです。
 
@@ -13,7 +13,7 @@ Kiro CLI の `kiro-cli` コマンドおよびその引数を網羅する辞書�
 ## 📋 目次
 
 - [グローバル引数](#グローバル引数)
-- [コマンド一覧（公式16コマンド + 4件）](#コマンド一覧公式16コマンド--4件)
+- [コマンド一覧（公式16コマンド + 5件）](#コマンド一覧公式16コマンド--5件)
 - [セッション管理](#セッション管理)
 - [ログファイル](#ログファイル)
 - [環境変数](#環境変数)
@@ -48,11 +48,11 @@ Kiro CLI の `kiro-cli` コマンドおよびその引数を網羅する辞書�
 
 ---
 
-## コマンド一覧（公式16コマンド + 4件）
+## コマンド一覧（公式16コマンド + 5件）
 
 > ⚠ **3.0.0 以降の注記**: 下の 3（`translate`）・4（`doctor`）・6（`theme`）・8（`inline`）は 3.0.0 で廃止されました。公式 [CLI commands](https://kiro.dev/docs/reference/cli-commands/)（Page updated: December 8, 2026）の現行の一覧は、`crew`・`agent`・`chat`・`acp`・`update`・`integrations`・`login`・`logout`・`whoami`・`settings`・`diagnostic`・`issue`・`version`・`mcp` です。実機 3.10.0 の `kiro-cli --help` の一覧には、`acp`（公式 CLI commands が隠しサブコマンドと記載）と `version` が出ません（どちらも `kiro-cli acp --help`・`kiro-cli version --help` は動きます）。一方、公式の一覧にない `profile`・`powers` が出ます。`profile` は公式 CLI commands に記載がなく（21 を参照）、**公式未掲載・実機で確認**です。実機 3.3.0 の `kiro-cli --help` に出ていた `serve` は、**実機 3.8.0・3.10.0 では削除済み**です。`kiro-cli serve --help` が「`kiro-cli serve` has been removed. Run `kiro-cli acp` to drive the agent from another program over stdio.」と答えます。`serve` は公式 CLI commands に記載がなく、公式 Changelog v3.5.0 の Fixes に「`kiro-cli serve` requires the bearer token it prints at startup on every connection」とあるため、3.5.0 には存在しました。公式 Changelog（3.4〜3.10。v3.8.0 の名前付きページを含む）と実機 3.8.0・3.10.0 の内蔵 changelog（`kiro-cli version --changelog=all`）に削除の記載はなく、**3.5.0 より後のどの版で削除されたかは未確認**です。`dashboard` と `autocomplete` も 3.0.0 で廃止されました（下の見出しはありません）。
 
-> 1〜16 は公式 [CLI commands](https://kiro.dev/docs/reference/cli-commands/) リファレンスに記載のあったコマンドです（3・4・6・8 は 3.0.0 で廃止。現行の一覧は上の注記のとおり）。17 の `crew` は各バージョンの公式 Changelog で確認したサブコマンドで、現行の公式 CLI commands（Page updated: December 8, 2026）の一覧にも掲載されています。18〜19（`voice-serve`／`voice-cloud-setup`）は公式 Changelog と公式 Voice mode で確認できるサブコマンドで、公式 CLI commands の一覧には掲載がありません。20（`powers`）と 21（`profile`）も公式 CLI commands に記載がなく、実機の `--help` で確認しています。**`voice-serve`・`voice-cloud-setup` は、実機 3.8.0・3.10.0（Linux）では `error: unrecognized subcommand` になります**（`kiro-cli voice-serve --help` で確認）。公式 [Voice mode](https://kiro.dev/docs/cli/voice/) は現行のコマンドとして記載しており、`voice` 機能を組み込んだビルドの `kiro-cli` が必要と書いています。実機でこれらが認識されない原因（ビルドの違いか、削除か）は未確認です。
+> 1〜16 は公式 [CLI commands](https://kiro.dev/docs/reference/cli-commands/) リファレンスに記載のあったコマンドです（3・4・6・8 は 3.0.0 で廃止。現行の一覧は上の注記のとおり）。17 の `crew` は各バージョンの公式 Changelog で確認したサブコマンドで、現行の公式 CLI commands（Page updated: December 8, 2026）の一覧にも掲載されています。18〜19（`voice-serve`／`voice-cloud-setup`）は公式 Changelog と公式 Voice mode で確認できるサブコマンドで、公式 CLI commands の一覧には掲載がありません。20（`powers`）と 21（`profile`）も公式 CLI commands に記載がなく、実機の `--help` で確認しています。**`voice-serve`・`voice-cloud-setup` は、実機 3.8.0・3.10.0（Linux）では `error: unrecognized subcommand` になります**（`kiro-cli voice-serve --help` で確認）。公式 [Voice mode](https://kiro.dev/docs/cli/voice/) は現行のコマンドとして記載しており、`voice` 機能を組み込んだビルドの `kiro-cli` が必要と書いています。実機でこれらが認識されない原因（ビルドの違いか、削除か）は未確認です。22（`kmux`）は、公式 Changelog v3.12 で確認したサブコマンドで、公式 CLI commands の一覧への掲載は確認していません。実機 3.13.0（macOS）の `kiro-cli --help` の一覧には出ませんが、`kiro-cli kmux --help` は応答します。
 
 ### 1. `kiro-cli agent`
 
@@ -116,8 +116,9 @@ kiro-cli chat [OPTIONS] [INPUT]
 | `--trust-all-tools` | 全ツールを確認なしで使用 |
 | `--trust-tools` | 特定ツールのみ信頼（カンマ区切り）。**v3.6.0+**: V3 の `--no-interactive` 実行で `--trust-tools=web_search` が Web 検索を信頼し、`use_aws` を指定すると「効果なし」の警告が出る（公式 Changelog v3.6.0）。v3.3.0+: V3 の非対話実行では V2 のツール名、`@server`、`*`/`?` のパターンも指定できる（公式 CLI commands・[Headless mode](https://kiro.dev/docs/cli/headless/)） |
 | `--trust-workspace` | **[V3] ワークスペースの信頼確認を 1 回の起動だけ省略（v2.34.0+）**: **Trust this workspace?** 画面を表示せず、フォルダの hooks・agents・MCP サーバー・workflows を確認なしに読み込む。決定は保存されないため、以前に信頼を保存していないフォルダでは、次の起動で再び確認される。公式 CLI commands（Page updated: December 8, 2026）の `chat` の表、公式 [Permissions](https://kiro.dev/docs/permissions/#trust-a-workspace-in-kiro-cli)、実機 3.10.0 の `kiro-cli chat --help` で確認（以前の公式 CLI commands の表には未掲載だった。導入時は実機 2.34.0 で確認。→ [53. v2.34 新機能](../01_features/53_v234NewFeatures.md)） |
+| `--workspace-trust <TRUST>` | **非対話実行のワークスペースの信頼（v3.11.0+）**: `trusted` はそのフォルダの MCP サーバー・Hook・エージェント・そのほかのワークスペースの設定を読み込み、`untrusted` は何も読み込まず、V3 のエンジンでだけ動く。指定しないと、従来どおり信頼する扱い。`untrusted` のとき、ユーザーレベルの設定は読み込まれ、自分の Hook を含め Hook は実行されない。**実行をサンドボックスで囲むものではない**（公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)。公式 [Permissions](https://kiro.dev/docs/permissions/#run-headless-in-an-untrusted-folder)。実機 3.13.0 の `chat --help` で確認）。`--trust-workspace`（その起動だけフォルダを信頼する）とは別のフラグ |
 | `--require-mcp-startup` | MCP サーバー起動失敗時に exit code 3 で終了。v2.22.0 以降、非対話の V3 実行では開始前に MCP サーバーの起動を待つ（公式 Exit codes は、失敗・起動状態が判定できない場合・30 秒以内に状態の報告がない場合も exit code 3 と説明） |
-| `--effort <LEVEL>` | セッションの初期の推論 effort（`low`/`medium`/`high`/`xhigh`/`max`、v2.6.0+）。v2.27.0 以降は非対話実行にも適用。V3 では起動時のセッションにだけ適用され、既定としては保存されない（公式 Reasoning effort） |
+| `--effort <LEVEL>` | セッションの初期の推論 effort（`low`/`medium`/`high`/`xhigh`/`max`、v2.6.0+）。v2.27.0 以降は非対話実行にも適用。V3 では起動時のセッションにだけ適用され、既定としては保存されない（公式 Reasoning effort）。v3.13.0 で、`--no-interactive` の実行の `--effort` が、無視されずにモデルの一覧を待つようになった（公式 Changelog [v3.13](https://kiro.dev/changelog/cli/3-13/)） |
 | `--model <MODEL>` | 使用するモデル。v2.26.1 以降は V2 の `--no-interactive` 実行にも適用され、空でない値を明示するとエージェントのモデルと再開したセッションの保存済みモデルを上書きする |
 | `--mode <MODE>` | **[V3]** セッションのモード: `default` または `spec`（`vibe` は `default` の別名）。エージェントがモードを選ぶときは無視される。v3.5.0+ では、利用できないモードを指定したヘッドレス実行が終了コード 4 で終わり、エージェントを指定しない V3 の `--no-interactive` にも適用される（`--agent` と `chat.defaultAgent` が優先）。公式 [CLI commands](https://kiro.dev/docs/reference/cli-commands/) で確認 |
 | `--wrap` | 行折返しモード: `always`/`never`/`auto`（既定） |
@@ -343,10 +344,10 @@ kiro-cli login [OPTIONS]
 | オプション | 説明 |
 |---------|------|
 | `--license <TYPE>` | ライセンス種別: `pro`（Identity Center）または `free`（Builder ID/Google/GitHub） |
-| `--identity-provider <URL>` | Identity Provider URL（Identity Center 用） |
+| `--identity-provider <URL>` | Identity Provider URL（Identity Center 用）。デバイスコードでのサインインでは、IAM Identity Center の開始 URL、または職場のメールアドレス・Kiro の開始 URL（例: `user@example.com`・`kiro.dev/start/K-AAEXAMPLE`）で組織の ID プロバイダーを探す（実機 3.13.0 の `login --help`。公式 CLI commands の表との照合は未実施） |
 | `--region <REGION>` | AWS リージョン（Identity Center 用） |
 | `--social <PROVIDER>` | ソーシャルプロバイダー: `google` または `github` |
-| `--use-device-flow` | デバイスフロー強制（リモート/SSH 環境用） |
+| `--use-device-flow` | デバイスフロー強制（リモート/SSH 環境用）。**v3.11.0+**: Microsoft Entra ID や Okta などの組織の ID プロバイダーでも使える。職場のメールアドレスまたは Kiro の開始 URL を入力し、任意のデバイスで ID プロバイダーのページでサインインを完了する。先に、ID プロバイダーの管理者が、Kiro アプリのデバイスサインインを許可する必要がある（公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)。公式 [Authentication](https://kiro.dev/docs/getting-started/authentication/#sign-in-through-your-organizations-identity-provider)） |
 | `--verbose` | ログ詳細度（繰返し可） |
 | `--help` | ヘルプ表示 |
 
@@ -461,7 +462,7 @@ kiro-cli diagnostic [OPTIONS]
 | `--force` | — | 公式 CLI commands: 互換のために受け付けるだけで、効果はない（「Accepted for compatibility. Has no effect」）。実機 3.10.0 の `--help` の説明は「Force limited diagnostic output」 |
 | `--verbose` | `-v` | ログ詳細度 |
 
-`plain` 形式は TOML を出力します。
+`plain` 形式は TOML を出力します。**v3.11.1+**: API キーなどの認証情報の値は、`<redacted>` と表示されます（`kiro-cli issue` も同じ。公式 Changelog [v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)）。
 
 > **訂正**: 以前の本ページは「`--force` なしでは Kiro CLI アプリの起動が必要（先に `kiro-cli launch`）」と書いていました。実機 3.10.0 で `kiro-cli launch` は `error: unrecognized subcommand 'launch'` になり、公式 CLI commands にも `launch` はありません。3.0.0 でデスクトップアプリが廃止されてから古くなっていた記述のため削除しました。
 
@@ -490,6 +491,8 @@ kiro-cli issue [OPTIONS] [DESCRIPTION...]
 kiro-cli issue
 kiro-cli issue "Chat session fails to resume after restart"
 ```
+
+**v3.11.1+**: `kiro-cli issue` も、API キーなどの認証情報の値の代わりに `<redacted>` を表示します（公式 Changelog [v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)）。
 
 ### 15. `kiro-cli version`
 
@@ -537,7 +540,7 @@ MCP サーバーを追加・置換。
 | `--timeout` | 起動タイムアウト（ミリ秒） |
 | `--disabled` | 無効の状態でサーバーを追加 |
 | `--force` | 既存サーバーを上書き |
-| `--agent` | 追加先のエージェント名。指定しないときは、グローバルの `mcp.json` に追加する。v2.33.1 で、`tools` リストに新しいサーバーを含まないエージェントにもそのサーバーを付与し、`chat.enableAutoAgentUpgrade` が on のとき V3 向けにエージェントファイルをアップグレードするようになった。公式 CLI commands（Page updated: December 8, 2026）の `mcp add` の表に掲載済みで（説明は「Add the server to the named agent's configuration. Without it, the server goes to the `mcp.json` selected by `--scope`」）、公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/#adding-servers-to-a-specific-agent) と実機 3.10.0 の `kiro-cli mcp add --help` でも確認した（以前は公式の表に未掲載だった） |
+| `--agent` | 追加先のエージェント名。v3.13.0 で、MCP の設定の確認に失敗したとき、`kiro-cli mcp add` がサービスのエラーコードを示す（公式 Changelog [v3.13](https://kiro.dev/changelog/cli/3-13/)）。指定しないときは、グローバルの `mcp.json` に追加する。v2.33.1 で、`tools` リストに新しいサーバーを含まないエージェントにもそのサーバーを付与し、`chat.enableAutoAgentUpgrade` が on のとき V3 向けにエージェントファイルをアップグレードするようになった。公式 CLI commands（Page updated: December 8, 2026）の `mcp add` の表に掲載済みで（説明は「Add the server to the named agent's configuration. Without it, the server goes to the `mcp.json` selected by `--scope`」）、公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/#adding-servers-to-a-specific-agent) と実機 3.10.0 の `kiro-cli mcp add --help` でも確認した（以前は公式の表に未掲載だった） |
 
 ```bash
 kiro-cli mcp add --name my-server --command "node server.js" --scope workspace
@@ -721,6 +724,24 @@ kiro-cli profile
 
 > 実機 3.10.0 で `kiro-cli profile` を端末なしで実行すると「error: IO error: not a terminal」で終了します（端末が必要）。
 
+### 22. `kiro-cli kmux`（v3.12.0+）
+
+ローカルの Kiro CLI のセッションを、保存したプロジェクトの中のタブと分割ペインに整理して動かすサブコマンド（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)。公式 [kmux](https://kiro.dev/docs/cli/kmux/)）。**公式 CLI commands の一覧には掲載を確認していません**（v3.11.0〜v3.13.0 の反映では公式 CLI commands を再取得していません）。実機 3.13.0 の `kiro-cli --help` の一覧には出ませんが、`kiro-cli kmux --help` は次を示します。
+
+```bash
+kiro-cli kmux [OPTIONS]
+```
+
+| オプション | 説明（実機 3.13.0 の `kmux --help`） |
+|---------|------|
+| `--resume` | すべてのディレクトリを通じて、最後に使ったプロジェクトを開き直す |
+| `--resume-id <PROJECT_ID>` | このプロジェクト ID を、すべてのディレクトリを通じて開き直す |
+| `--resume-picker`（別名 `--list`） | プロジェクトを作らずに、全画面のピッカーで選ぶ |
+| `--agent <AGENT>` | このプロジェクトの新しいセッションを、指定したエージェントで始める |
+| `-a, --trust-all-tools` | プロジェクトのすべてのセッションを、ツールを実行する前に確認せずに動かす（kmux の設定の Trust all tools と同じ） |
+
+説明文は「Open a KMUX Project. Requires the KMUX feature to be enabled」です。有効化の方法は公式に記載がなく**未確認**です。チャットから `Ctrl+Q` を 2 回押しても kmux を開けます。→ [59. v3.11〜v3.13 新機能](../01_features/59_v313NewFeatures.md#kmux--複数のセッションを並べて動かすv3120v3121v3130)
+
 ---
 
 ## セッション管理
@@ -877,11 +898,12 @@ set -x KIRO_LOG_NO_COLOR 1
 
 ---
 
-**Page updated**: 2026-12-10（v3.8.1〜v3.10.0 対応: 全節を公式 CLI commands（Page updated: December 8, 2026）と、フラグを実機 3.10.0 の `--help` と照合。`acp` の `--workspace-trust`（v3.9.0）、`chat` の `INPUT` の MCP サーバーの待ち（v3.10.0）を追記。公式の表にない既存の漏れとして、実機 3.10.0 の `--help` を出典に、`chat` の `-f, --format`・`--output-format`、グローバル引数の `-r, --resume`・`--resume-id`・`--resume-picker`（別名 `--list`）・`--cloud`・`--repo`、`--help-all` の実機の挙動、`mcp remove` の引数、`mcp list`・`mcp import` の SCOPE の `default`、`agent migrate --force` を追加。`diagnostic` の `kiro-cli launch` の記述（実機 3.10.0 で `unrecognized subcommand`）と `--force` の説明、`chat --trust-workspace` と `crew` の公式掲載の扱い、`login` のローカルの挙動と v3.2.1 のデバイスフロー、`integrations` の構文、チャット内の `/chat save`・`/chat load` の形式、`issue` の例を公式に合わせて訂正。`--sandbox` を「構文として受け付ける（動作は未実行）」に更新。再確認した記述の「実機 3.8.0」を「実機 3.10.0」に更新）
-**前回更新**: 2026-12-01（v3.4.0〜v3.8.0 対応: 公式 CLI commands（公式更新日 2026-11-18）と実機 3.8.0 の `--help` に照らし、`mcp add` の `--url`・`--args`・`--disabled`・`--oauth-mode`・`--oauth-client-id`、`kiro-cli mcp idp`、`chat` の `--mode`・`--all-cwds`・`--session-source`・`--tui`・`--legacy-ui`（別名 `--classic`）、ヘッドレスとクラウドの `--agent kiro_default`／`kiro_planner`・`--trust-tools=web_search`・`--cloud --resume`・VPC の stderr 行、`settings` の `--global`／`--workspace`、`acp` の `--login`、`profile`、グローバル引数の `--v3`／`--v2` を追加。`update` を `--check`／`--force` に直し（`--non-interactive`・`--relaunch-dashboard` は実機 3.8.0 にない）、`agent validate` を `--path` に直し、`serve` が実機 3.8.0 で削除済み、`voice-serve`・`voice-cloud-setup` が実機 3.8.0 で認識されないことを併記。環境変数 `KIRO_AUTH_PORTAL_URL` は 01_settings.md に追加）
-**前々回更新**: 2026-11-17（v3.0.0 対応: `translate`・`doctor`・`theme`・`inline`・`dashboard`・`autocomplete` の廃止、`--v3`・`--agent-engine` の説明を 3.0.0 の既定に更新、`KIRO_CHAT_UI`。公式 CLI commands（公式更新日 2026-11-12）の現行の一覧と実機 3.3.0 の `kiro-cli --help` を照合し、公式に記載のない `kiro-cli serve` を注記）
-**3 回前の更新**: 2026-11-03（v2.37.0 対応: 環境変数 `KIRO_RUNTIME_DIR` を追加、`agent upgrade` に v2.36.0 の権限の警告を追記。公式 CLI commands（更新日 2026-11-02）の全フラグと環境変数の名前を本ページと突き合わせ、本ページにないのは `kiro-cli update` の `--check`・`--force`・`--rollout` のみ。公式は `--relaunch-dashboard` の既定を false と書くが、本ページは true と記載しており、食い違いが残る。いずれも今回の版の範囲外の既存の差で、実機での確認と合わせて別途対応する）
-**4 回前の更新**: 2026-10-25（v2.34.0 対応: `chat` の `--trust-workspace`（V3）を追加。`mcp add` の `--agent`（v2.33.1 の修正）を追加）
-**5 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: `agent upgrade <dir>`（v2.29.0。公式 CLI commands 未掲載のため公式 Upgrading agent configs と実機 2.33.0 を出典と明記）、`chat` の `--sandbox`（v2.31.0）と `--cloud`／`--repo` の V3 非対話実行（v2.32.0）、`KIRO_HOME` の V3 全体への拡張（v2.31.0）、環境変数 `KIRO_SCREEN_READER`・`KIRO_NO_PROGRAM_STATUS` を追加。`--agent` の exit 4 と `KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS` の出典を公式 Exit codes・Headless mode に更新。公式 CLI commands の `chat` 引数表・`agent` のサブコマンド表と照合した）
-**6 回前の更新**: 2026-10-04（v2.22.0〜v2.27.1対応: `kiro-cli powers`（v2.25.0）を追加、`chat` の `--effort`・`--model` を表に追加、`--require-mcp-startup`（v2.22.0）・`--cloud`（v2.23.0／v2.24.1）・`--resume`（v2.27.0）・`--agent`（v2.27.1、CLI 内蔵 changelog のみ）の変更を反映、環境変数 `KIRO_CHAT_UI`・`KIRO_SKIP_BINARY_PINNING`・`KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS` を追加）  。2026-09-13（v2.21.x対応: `chat --sessions`（v2.21.0、V3/KAS 限定のセッションダッシュボード直接起動）・`--v2`（v2.21.4、単一実行のハーネス選択）を追加、既存の `--v3`／`--agent-engine` を表に明記。公式が言及する `chat.agentEngine` は実機 2.21.4 に存在しないため設定キーとしては記載しない。前回 2026-08-16（v2.16.1〜v2.18.1対応: 新規サブコマンド `kiro-cli crew`（v2.16.1）・`kiro-cli voice-serve`／`kiro-cli voice-cloud-setup`（いずれもv2.18.0）を追加、`chat --cloud`／`--repo`（v2.17.0、Cloud Sessions）を追加、`--resume-id` の説明をクラウドセッション対応に拡張）。本サイト初版 2026-05-24）  
+**Page updated**: 2026-12-22（v3.11.0〜v3.13.0 対応: `chat` に `--workspace-trust`（v3.11.0）と `--effort` の v3.13.0 の修正、`login` の `--use-device-flow`・`--identity-provider` の組織の ID プロバイダー対応、`diagnostic`・`issue` の認証情報の伏せ字化（v3.11.1）、`mcp add` のエラーコード（v3.13.0）を追記し、`kiro-cli kmux`（v3.12.0）を 22 番として追加（実機 3.13.0 の `--help`）。公式 CLI commands は再取得していない）
+**前回更新**: 2026-12-10（v3.8.1〜v3.10.0 対応: 全節を公式 CLI commands（Page updated: December 8, 2026）と、フラグを実機 3.10.0 の `--help` と照合。`acp` の `--workspace-trust`（v3.9.0）、`chat` の `INPUT` の MCP サーバーの待ち（v3.10.0）を追記。公式の表にない既存の漏れとして、実機 3.10.0 の `--help` を出典に、`chat` の `-f, --format`・`--output-format`、グローバル引数の `-r, --resume`・`--resume-id`・`--resume-picker`（別名 `--list`）・`--cloud`・`--repo`、`--help-all` の実機の挙動、`mcp remove` の引数、`mcp list`・`mcp import` の SCOPE の `default`、`agent migrate --force` を追加。`diagnostic` の `kiro-cli launch` の記述（実機 3.10.0 で `unrecognized subcommand`）と `--force` の説明、`chat --trust-workspace` と `crew` の公式掲載の扱い、`login` のローカルの挙動と v3.2.1 のデバイスフロー、`integrations` の構文、チャット内の `/chat save`・`/chat load` の形式、`issue` の例を公式に合わせて訂正。`--sandbox` を「構文として受け付ける（動作は未実行）」に更新。再確認した記述の「実機 3.8.0」を「実機 3.10.0」に更新）
+**前々回更新**: 2026-12-01（v3.4.0〜v3.8.0 対応: 公式 CLI commands（公式更新日 2026-11-18）と実機 3.8.0 の `--help` に照らし、`mcp add` の `--url`・`--args`・`--disabled`・`--oauth-mode`・`--oauth-client-id`、`kiro-cli mcp idp`、`chat` の `--mode`・`--all-cwds`・`--session-source`・`--tui`・`--legacy-ui`（別名 `--classic`）、ヘッドレスとクラウドの `--agent kiro_default`／`kiro_planner`・`--trust-tools=web_search`・`--cloud --resume`・VPC の stderr 行、`settings` の `--global`／`--workspace`、`acp` の `--login`、`profile`、グローバル引数の `--v3`／`--v2` を追加。`update` を `--check`／`--force` に直し（`--non-interactive`・`--relaunch-dashboard` は実機 3.8.0 にない）、`agent validate` を `--path` に直し、`serve` が実機 3.8.0 で削除済み、`voice-serve`・`voice-cloud-setup` が実機 3.8.0 で認識されないことを併記。環境変数 `KIRO_AUTH_PORTAL_URL` は 01_settings.md に追加）
+**3 回前の更新**: 2026-11-17（v3.0.0 対応: `translate`・`doctor`・`theme`・`inline`・`dashboard`・`autocomplete` の廃止、`--v3`・`--agent-engine` の説明を 3.0.0 の既定に更新、`KIRO_CHAT_UI`。公式 CLI commands（公式更新日 2026-11-12）の現行の一覧と実機 3.3.0 の `kiro-cli --help` を照合し、公式に記載のない `kiro-cli serve` を注記）
+**4 回前の更新**: 2026-11-03（v2.37.0 対応: 環境変数 `KIRO_RUNTIME_DIR` を追加、`agent upgrade` に v2.36.0 の権限の警告を追記。公式 CLI commands（更新日 2026-11-02）の全フラグと環境変数の名前を本ページと突き合わせ、本ページにないのは `kiro-cli update` の `--check`・`--force`・`--rollout` のみ。公式は `--relaunch-dashboard` の既定を false と書くが、本ページは true と記載しており、食い違いが残る。いずれも今回の版の範囲外の既存の差で、実機での確認と合わせて別途対応する）
+**5 回前の更新**: 2026-10-25（v2.34.0 対応: `chat` の `--trust-workspace`（V3）を追加。`mcp add` の `--agent`（v2.33.1 の修正）を追加）
+**6 回前の更新**: 2026-10-21（v2.28.0〜v2.33.0 対応: `agent upgrade <dir>`（v2.29.0。公式 CLI commands 未掲載のため公式 Upgrading agent configs と実機 2.33.0 を出典と明記）、`chat` の `--sandbox`（v2.31.0）と `--cloud`／`--repo` の V3 非対話実行（v2.32.0）、`KIRO_HOME` の V3 全体への拡張（v2.31.0）、環境変数 `KIRO_SCREEN_READER`・`KIRO_NO_PROGRAM_STATUS` を追加。`--agent` の exit 4 と `KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS` の出典を公式 Exit codes・Headless mode に更新。公式 CLI commands の `chat` 引数表・`agent` のサブコマンド表と照合した）
+**7 回前の更新**: 2026-10-04（v2.22.0〜v2.27.1対応: `kiro-cli powers`（v2.25.0）を追加、`chat` の `--effort`・`--model` を表に追加、`--require-mcp-startup`（v2.22.0）・`--cloud`（v2.23.0／v2.24.1）・`--resume`（v2.27.0）・`--agent`（v2.27.1、CLI 内蔵 changelog のみ）の変更を反映、環境変数 `KIRO_CHAT_UI`・`KIRO_SKIP_BINARY_PINNING`・`KIRO_HEADLESS_WORKFLOW_TIMEOUT_SECS` を追加）  。2026-09-13（v2.21.x対応: `chat --sessions`（v2.21.0、V3/KAS 限定のセッションダッシュボード直接起動）・`--v2`（v2.21.4、単一実行のハーネス選択）を追加、既存の `--v3`／`--agent-engine` を表に明記。公式が言及する `chat.agentEngine` は実機 2.21.4 に存在しないため設定キーとしては記載しない。前回 2026-08-16（v2.16.1〜v2.18.1対応: 新規サブコマンド `kiro-cli crew`（v2.16.1）・`kiro-cli voice-serve`／`kiro-cli voice-cloud-setup`（いずれもv2.18.0）を追加、`chat --cloud`／`--repo`（v2.17.0、Cloud Sessions）を追加、`--resume-id` の説明をクラウドセッション対応に拡張）。本サイト初版 2026-05-24）  
 **公式ページ最終更新**: 2026-12-08（コマンド・フラグ・環境変数の名前の一覧と、全節の説明文を December 8, 2026 版と照合）

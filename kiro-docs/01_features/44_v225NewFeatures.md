@@ -97,6 +97,10 @@ V3 の Hooks 全体（`.kiro/hooks/<name>.json`、トリガー一覧）は [09_v
 
 修正項目の完全な一覧は [変更履歴の v2.25.0](../02_update/01_changelog.md) を正とします。
 
+## v3.12.0 での進化（Power の入力の要求）
+
+Power が、MCP のツール呼び出しの間に、呼び出しを取り消す代わりに、完了するための MCP のフォームまたはリンクを表示できるようになりました（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)。公式 [MCP usage](https://kiro.dev/docs/mcp/usage/#mcp-elicitation)）。MCP の elicitation の基本は [53. v2.34 新機能](53_v234NewFeatures.md) にあります。→ [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#mcpv3111v3120v3130)
+
 ## 関連リンク
 
 ### 本サイト
@@ -117,5 +121,5 @@ V3 の Hooks 全体（`.kiro/hooks/<name>.json`、トリガー一覧）は [09_v
 - [Fullscreen mode](https://kiro.dev/docs/cli/fullscreen/)
 - [Hook types](https://kiro.dev/docs/hooks/types/)
 
-**最終更新**: 2026-12-10
-**対象バージョン**: Kiro CLI v2.25.0+（`/powers install|uninstall`・Output style・`SessionEnd` は V3 Early Access。v3.9.0 の Power の manifest・Hook の変更を含む）
+**最終更新**: 2026-12-22
+**対象バージョン**: Kiro CLI v2.25.0+（`/powers install|uninstall`・Output style・`SessionEnd` は V3 Early Access。v3.9.0 の Power の manifest・Hook の変更、v3.12.0 の入力の要求を含む）

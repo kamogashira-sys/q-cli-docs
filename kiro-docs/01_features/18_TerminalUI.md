@@ -532,6 +532,18 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 
 ---
 
+## v3.11.0〜v3.13.0 での進化（テーマ・タイトル・リンク・SSH／tmux・kmux）
+
+- **fullscreen の SSH・tmux 向けの再描画（v3.13.0）**: 行全体ではなく、変わった部分だけを再描画することが多くなり、SSH 接続と tmux のセッションに流れる出力が大きく減ります。tmux の中では、再描画中にカーソルが画面を飛び回りません（公式 [Fullscreen](https://kiro.dev/docs/cli/fullscreen/)）
+- **`/theme` とテーマファイル（v3.12.0）**: フルターミナル UI の Default または Classic の見た目を選び、カラーパレットと組み合わせる。自分の色と見た目の選択のためのテーマファイルも作れる（公式 [Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/)）。v3.13.0 の `welcome.tips` は、ようこそ画面の「Did you know?」のヒントをオフにする
+- **端末のタイトル（v3.12.0）**: ウィンドウとタブのタイトルが、既定でセッション名を示す。端末自身のタイトルを保つには、`/settings` の Appearance の Terminal title をオフにする
+- **クリックできるリンク（v3.12.0）**: コードの中で折り返す URL・`!` の出力・ツールの出力のリンクがクリックできるまま残る。オフにするには `KIRO_NO_HYPERLINKS=1` を設定する（公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#disabling-individual-features)）
+- **入力と描画の修正（v3.11.0）**: コマンドを入力してすぐに `Enter` を押すと入力したコマンドが実行される。tmux の中で SSH 越しに入力しても、キーごとにペイン全体を再描画しない。tmux の外で全画面のビューを離れたとき、古い画面が一瞬出ない
+- **MCP App のビュー（v3.11.1）**: ビューを持つ MCP ツールのツールカードにビューの行が出て、`Alt+O` で最新のビューをブラウザで開く
+- **kmux（v3.12.0）**: `kiro-cli kmux` で複数のセッションをタブと分割ペインに並べる（→ [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#kmux--複数のセッションを並べて動かすv3120v3121v3130)）
+
+出典は公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)・[v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)・[v3.12](https://kiro.dev/changelog/cli/3-12/)・[v3.13](https://kiro.dev/changelog/cli/3-13/) です。
+
 ## 関連リンク
 
 - [Terminal UI 公式ドキュメント](https://kiro.dev/docs/cli/terminal-ui/)
@@ -553,5 +565,5 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 
 ---
 
-**最終更新**: 2026-12-10（v3.8.1〜v3.10.0 のバックグラウンドジョブ・ライブターミナルカード・マウスの扱い・ショートカットを追記）
-**対象バージョン**: Kiro CLI v1.28.0+（v3.9.0 バックグラウンドジョブ、v3.10.0 ライブターミナルカード・`chat.mouseCapture`、v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）
+**最終更新**: 2026-12-22（v3.11.0〜v3.13.0 のテーマ・タイトル・リンク・SSH／tmux の再描画・kmux を追記）／ 前回 2026-12-10（v3.8.1〜v3.10.0 のバックグラウンドジョブ・ライブターミナルカード・マウスの扱い・ショートカットを追記）
+**対象バージョン**: Kiro CLI v1.28.0+（v3.13.0 fullscreen の差分の再描画、v3.12.0 テーマ・端末のタイトル・リンク、v3.9.0 バックグラウンドジョブ、v3.10.0 ライブターミナルカード・`chat.mouseCapture`、v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）
