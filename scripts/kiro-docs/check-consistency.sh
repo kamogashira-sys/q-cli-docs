@@ -93,7 +93,8 @@ fi
 # URL 文字クラスは ASCII 印字文字から ) > ] ` を除外（明示リンク・<URL>・コードは末尾が
 # これらの ASCII 文字で終わるため誤検知しない）。
 echo "🔍 (e) 裸 URL 直後の全角文字（autolink 境界）を検証中..."
-autolink=$(grep -rnP 'https?://[\x21-\x28\x2A-\x3D\x3F-\x5C\x5E\x5F\x61-\x7E]*[^\x00-\x7F]' kiro-docs/ README.md --include="*.md" \
+# BSD grep には -P がないため ERE で書く。[^[:print:][:cntrl:]] は C ロケールでのみ「非 ASCII バイト」になるので LC_ALL=C を付ける
+autolink=$(LC_ALL=C grep -rnE 'https?://[!-(*-=?-\\^_a-~]*[^[:print:][:cntrl:]]' kiro-docs/ README.md --include="*.md" \
     | exclude_paths || true)
 if [ -n "$autolink" ]; then
     echo "❌ 裸 URL の直後に全角文字（GitHub 上で全角文字まで URL 扱いになりリンク切れ）:"

@@ -75,7 +75,8 @@ fi
 
 # ---- 4. 見出しの重複 ----
 echo "🔍 見出しの重複（## 見出し・### vX.Y.Z）を検証中..."
-dup=$( { grep -E '^## ' "$CHANGELOG"; grep -oE '^### v[0-9]+\.[0-9]+\.[0-9]+' "$CHANGELOG"; } | sort | uniq -d || true)
+# macOS の uniq は en_US.UTF-8 で日本語・絵文字を同一視し別行を重複と誤判定するため、sort/uniq は LC_ALL=C（バイト比較）に固定する
+dup=$( { grep -E '^## ' "$CHANGELOG"; grep -oE '^### v[0-9]+\.[0-9]+\.[0-9]+' "$CHANGELOG"; } | LC_ALL=C sort | LC_ALL=C uniq -d || true)
 if [ -n "$dup" ]; then
     echo "❌ 重複している見出し:"
     while IFS= read -r h; do
