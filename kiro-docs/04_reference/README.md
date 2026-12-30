@@ -84,7 +84,7 @@
 
 ### 本サイト
 
-- [機能詳細ガイド (01_features/)](../01_features/README.md) — 59機能の詳細解説
+- [機能詳細ガイド (01_features/)](../01_features/README.md) — 60機能の詳細解説
 - [アップデート情報 (02_update/)](../02_update/README.md) — バージョン履歴と主要変更
 - [デプロイ・環境構築 (03_deployment/)](../03_deployment/README.md) — インストール手順
 - [メタドキュメント (05_meta/)](../05_meta/) — 品質保証関連
@@ -97,7 +97,8 @@
 
 ---
 
-**Page updated**: 2026-12-22（v3.11.0〜v3.13.0対応: 機能数 59 に同期。スラッシュコマンドは 54 種のまま変更なし。CLI Commands に `kiro-cli kmux` を追加。公式の Settings・Slash commands・CLI commands・Built-in tools は再取得していない）
+**Page updated**: 2026-12-30（v3.14.0対応: 機能数 60 に同期。スラッシュコマンドは 54 種のまま変更なし。CLI Commands の `kiro-cli kmux` に v3.14.0 のサブコマンドを追記。公式の Settings・Slash commands・CLI commands・Built-in tools は再取得していない）
+**2026-12-22 の更新**: v3.11.0〜v3.13.0対応: 機能数 59 に同期。スラッシュコマンドは 54 種のまま変更なし。CLI Commands に `kiro-cli kmux` を追加。公式の Settings・Slash commands・CLI commands・Built-in tools は再取得していない）
 **前回更新**: 2026-12-10（v3.8.1〜v3.10.0対応: 機能数 58 に同期、スラッシュコマンドを 53 種から 54 種に（`/review` の節を追加）。Settings の構成の記述を公式 Settings の構成（Page updated: December 8, 2026 で「Settings reference」の H3 は 12）に合わせて直した。公式更新日の表は、各ファイルで公式（Settings・Slash Commands・CLI Commands は全体、Built-in Tools は冒頭の注記と `aws` の節）と照合したうえで、HTML の Page updated（各ページ個別。いずれも December 8, 2026）に更新）
 **前々回更新**: 2026-12-01（v3.4.0〜v3.8.0対応: 機能数 57 に同期、スラッシュコマンドを 42 種から 53 種に（V3 のコマンド 11 件の節を追加）。Settings に実機 3.8.0 の 150 キーすべて（補遺 34 件、存在のみの 11 件を含む）と `auth.portalUrl`・`chat.notificationSound`・telemetry の値の制約、CLI Commands に `kiro-cli mcp idp`・`kiro-cli profile`・`chat` の新しいフラグを追加。公式更新日の表を HTML の Page updated（各ページ個別）に更新）
 **3 回前の更新**: 2026-11-17（v3.0.0〜v3.3.0対応: 機能数 56 に同期（スラッシュコマンドは 42 種のまま）。Settings に `chat.agentEngine`・`compaction.autoCompactionThreshold`・`chat.enableSessionRecap`・`chat.keybindings.viewDiagram`・`KIRO_DEFAULT_SETTINGS`、CLI Commands に `translate`・`doctor`・`theme`・`inline` の廃止、Slash Commands に `/copy N` を反映）

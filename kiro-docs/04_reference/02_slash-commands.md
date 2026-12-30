@@ -2,7 +2,7 @@
 
 # Kiro CLI Slash Commands リファレンス
 
-**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026。見出しの一覧、全節、キーボードショートカットを December 8, 2026 版と照合済み。v3.11.0〜v3.13.0 の反映では公式 Slash commands を再取得していません）
+**出典**: [Slash commands - Kiro CLI Documentation](https://kiro.dev/docs/reference/slash-commands/)（Page updated: December 8, 2026。見出しの一覧、全節、キーボードショートカットを December 8, 2026 版と照合済み。v3.11.0〜v3.14.0 の反映では公式 Slash commands を再取得していません）
 
 Kiro CLI のインタラクティブチャットセッション内で使用できるすべてのスラッシュコマンドを網羅する辞書的リファレンスです。
 
@@ -140,6 +140,8 @@ Help Agent に切り替えて Kiro CLI 機能について質問、または clas
 - ファジーマッチング
 - 大文字小文字を区別しないマッチング
 
+**v3.14.0 の変更**: モデルのフォールバックがモデルの一覧にもうないとき、`/model` が警告します。編集のページまたはフォールバックの選択を開いた直後に押したキーが、捨てられず、そのページに届きます（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes）。
+
 ### `/agent`
 
 エージェントの管理と切替。
@@ -163,6 +165,8 @@ Help Agent に切り替えて Kiro CLI 機能について質問、または clas
 > - ワークスペース: `.kiro/agents/`
 >
 > **編集中の安全性**: 一時ファイルで編集 → 検証 → 失敗時に再編集を促す。元のファイルは失敗時に上書きされない。
+
+**v3.14.0 の変更**: `~/.kiro/agents/` の下に置いたスキルが、`/agent` と `/agent swap` にエージェントとして出なくなりました（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes）。
 
 ### `/spawn`
 
@@ -438,6 +442,8 @@ MCP サーバーとレジストリ状態を表示・管理。
 
 **組織のサインイン（v3.5.0+）**: `kiro-cli mcp idp setup` で組織のサインインを設定すると、V3 のセッションの MCP パネルの先頭に `org sign-in` の行が出ます。行にはプロバイダー名が表示され、サインイン後はかっこ内にアカウントが表示されます。サインイン前は `not signed in`・`session expired`・`signing in` のいずれかです。行を選んでいる間、サインアウトまたは期限切れのときは `Enter to sign in` が加わります。`Enter` でサインインし（Kiro がサインインの URL を表示してクリップボードにコピーする）、`^R` でサインアウトします（サインインの途中ではキャンセル）。サインアウトすると、それを使ったすべてのサーバーが再接続してもう一度サインインを求めます。`oauth.mode` が `enterprise` または `auto` のサーバーは、サーバーの状態の文言（`via <provider>`・`Needs organization sign-in`・`Organization sign-in expired`・`Not granted by your organization`・`Does not accept organization sign-in`・`Organization sign-in failed` など）で、組織のサインインをどう使っているかを示します。設定しただけでは何も接続されず、`enterprise` または `auto` のサーバーは、ここでサインインするまで切断されたままです（公式 Slash commands の `/mcp` の節、Page updated: December 8, 2026。設定の手順は [CLI コマンド `mcp idp`](03_cli-commands.md)、→ [32. MCP OAuth 管理](../01_features/32_MCPOAuthManagement.md)）。
 
+**v3.14.0 の変更**: `/mcp` のサインインが、サーバーが接続した後またはサインインが終わった後に、「Starting OAuth」を画面に残さなくなりました。Microsoft Entra ID の背後の MCP サーバーは、`oauthScopes` だけでサインインできます（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes）。
+
 ### `/theme`
 
 > **V2 TUI で追加**: このコマンドは V2 TUI モード（v2.0.0+ デフォルト）で追加されました。macOS・Windows（PowerShell）・Linux で動作します。Legacy UI（`--classic`）では利用できません。
@@ -454,6 +460,8 @@ MCP サーバーとレジストリ状態を表示・管理。
 v3.7.1 で、`/theme` がオートコンプリートに出るようになり、`/theme auto`・`/theme dark`・`/theme light` がそのテーマを直接適用するようになりました（公式 Changelog v3.7.1、Patches 節）。公式 Slash commands の `/theme` の節（Page updated: December 8, 2026）に、この引数の記載はありません。
 
 **v3.12.0 の変更**: `/theme` で、フルターミナル UI の Default または Classic の見た目を選び、カラーパレットと組み合わせられます。自分の色と見た目の選択のためのテーマファイルを作ること、有効なテーマや外観の設定を Kiro に頼んで変えることもできます（公式 Changelog [v3.12](https://kiro.dev/changelog/cli/3-12/)。公式 [Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/)）。`/theme` の引数と上の `auto`・`dark`・`light` の関係、Default と Classic の選び方は、公式 Changelog に書かれておらず、本サイトでは未確認です。→ [18. Terminal UI](../01_features/18_TerminalUI.md)
+
+**v3.14.0 の変更**: 12 月に `/theme` で `christmas` テーマを選ぶと、赤と緑の見た目になります（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/)。公式 [Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/#use-the-seasonal-christmas-theme)）。12 月以外の挙動は公式 Changelog に書かれておらず、本サイトでは未確認です。
 
 ### `/copy`
 
@@ -874,6 +882,8 @@ pull request を開く前に、ブランチの変更を Kiro にレビューさ�
 
 保護の規則と回復の挙動は公式 [Local command sandbox](https://kiro.dev/docs/sandbox/) を参照。→ [50. v2.31 新機能](../01_features/50_v231NewFeatures.md)
 
+**v3.14.0 の変更**: `/autonomous on` が、セッションの再開でエージェントの切り替えが中断されたとき、通知を出して止まります（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes）。
+
 ### `/config`
 
 > **V3 のみ（ローカル・クラウドのセッション）**。導入版: **v2.21.0**（公式 Changelog v2.21「Configuration panel (V3)」）。
@@ -886,6 +896,8 @@ pull request を開く前に、ブランチの変更を Kiro にレビューさ�
 ```
 
 ローカルとクラウドのどちらの V3 セッションでも使えます。出所の情報があるとき、パネルは設定がローカルかクラウドかを示します（公式 [Configuration scopes](https://kiro.dev/docs/configuration/)）。→ [40. v2.21 新機能](../01_features/40_v221NewFeatures.md)
+
+**v3.14.0 の変更**: 説明が折り返されるとき、ページのすべての行を、スクロールして表示できます（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes）。
 
 ### `/diagram`
 
@@ -962,6 +974,8 @@ Powers の一覧表示、インストール、アンインストール。
 ```
 
 変更は `sandbox.json` に保存され、実行中のセッションに適用されます。設定・ネットワークモード・回復は公式 [Local command sandbox](https://kiro.dev/docs/sandbox/) を参照。→ [50. v2.31 新機能](../01_features/50_v231NewFeatures.md)
+
+**v3.14.0 の変更**: 最初の `/sandbox off` の適用中に 2 回目の `/sandbox off` を入力しても、最初の適用中の状態を早く終えなくなりました。Linux で、サンドボックスがネットワークのホストの規則を適用できないとき（systemd のない WSL2 など）、「Internal error」の代わりに直し方を示します（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/)。公式 [Sandbox](https://kiro.dev/docs/sandbox/#errors-and-recovery)）。
 
 ### `/sessions`
 
@@ -1083,14 +1097,14 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 
 | キー | 動作 |
 |-----|------|
-| `Ctrl+C` | 現在の入力をキャンセル / セッション終了 |
+| `Ctrl+C` | 現在の入力をキャンセル / セッション終了。テキストを選択しているときは、プロンプトを消したり返答を止めたりせず、選択したテキストをコピーする（v3.14.0+。公式 Changelog v3.14）※3 |
 | `Ctrl+D` | セッション終了 |
 | `Ctrl+D` / `Ctrl+U` | モニター内の subagents 間ナビゲーション |
 | `Ctrl+B` | 実行中のシェルコマンドをバックグラウンドへ移す（v3.9.0+、V3。プロンプトが空のとき。サブエージェントは移さない）※2 |
 | `Ctrl+G` | subagent 実行モニターを開く（v3.9.0+ の V3 で、シェルのジョブだけが動いているときは Jobs monitor）※2 |
 | `Ctrl+J` | 改行挿入（tmux 含む全ターミナル） |
 | `Ctrl+O` | 折り畳まれたシェル出力を展開 |
-| `Ctrl+Q` | チャットで 2 回押すと kmux を開く（v3.12.0+。公式 Changelog v3.12）※3 |
+| `Ctrl+Q` | チャットで 2 回押すと kmux を開く（v3.12.0+。公式 Changelog v3.12）。kmux の中では、`Ctrl+Q` の次に `e`（または最も左のペインで `Left`）でサイドバーへ、`Right` でペインへ、`s` でセッションの検索（v3.14.0+。公式 Changelog v3.14）※3 |
 | `Ctrl+R` | リバースインクリメンタル履歴検索 |
 | `Ctrl+S` | コマンドとコンテキストファイルのファジー検索（Tab で複数選択） / **Queue Steering の steer/queue モード切替（v2.7.0+）** ※ |
 | `Ctrl+T` | tangent モード切替（有効時） |
@@ -1112,7 +1126,7 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 > - 本サイトは、v2.7.0 の Queue Steering の切り替えを CLI 内蔵 changelog で確認しているため、両方の機能を併記しています。実機 3.10.0 での `Ctrl+S` の実際の挙動は**未確認**です。
 >
 > ※2 **`Ctrl+B`・`Ctrl+G`・`Ctrl+\` は公式 Slash commands の表と公式 Terminal UI で記述が違います**。`Ctrl+B` と `Ctrl+\` は、公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#background-jobs)（Page updated: December 8, 2026）のショートカットの表にあり、公式 Slash commands の Keyboard shortcuts にはありません。`Ctrl+G` を、公式 Slash commands の Keyboard shortcuts は「Open subagent execution monitor」とだけ書き（同じページの `/spawn` の節は「crew monitor」と書く）、公式 Terminal UI は「Open crew monitor, or the Jobs monitor while only shell jobs run」と書いています。本表は両方を併記しています。補遺の `chat.keybindings.moveToBackground`（→ [設定リファレンス](01_settings.md)）と `Ctrl+B` の対応は、公式に記載がないため書いていません。
-> ※3 **`Ctrl+Q`（2 回）と `Alt+O` は、公式 Changelog（v3.12.0・v3.11.1）だけが出典です**。公式 Slash commands の Keyboard shortcuts の表（Page updated: December 8, 2026）にはなく、v3.11.0〜v3.13.0 の反映では公式 Slash commands・Terminal UI を再取得していないため、表との整合は未確認です。
+> ※3 **`Ctrl+Q`（2 回と、kmux の中の `e`・`Left`・`Right`・`s`）・`Alt+O`・選択中の `Ctrl+C` は、公式 Changelog（v3.14.0・v3.12.0・v3.11.1）だけが出典です**。公式 Slash commands の Keyboard shortcuts の表（Page updated: December 8, 2026）にはなく、v3.11.0〜v3.14.0 の反映では公式 Slash commands・Terminal UI を再取得していないため、表との整合は未確認です。
 
 ---
 
@@ -1147,7 +1161,8 @@ Workflow の履歴を開く、または宣言的な Workflow の実行を開始�
 
 ---
 
-**Page updated**: 2026-12-22（v3.11.0〜v3.13.0 対応: コマンド数は 54 のまま変更なし。`/theme` に v3.12.0 のテーマの変更、`/title` に v3.12.0 の既定の変更を追記し、キーボードショートカットに `Ctrl+Q`（2 回、kmux）と `Alt+O`（MCP App のビュー）を追加。`/kmux` は公式 Slash commands の節を確認していないため数に含めず、注記に記載。公式 Slash commands は再取得していない）
+**Page updated**: 2026-12-30（v3.11.0〜v3.14.0 対応: コマンド数は 54 のまま変更なし。`/theme`（`christmas` テーマ）・`/model`・`/mcp`・`/config`・`/sandbox`・`/autonomous`・`/agent` に v3.14.0 の変更を追記し、キーボードショートカットの `Ctrl+C`（選択中のコピー）と `Ctrl+Q`（kmux の中の操作）を追記。公式 Slash commands は再取得していない）
+**2026-12-22 の更新**: v3.11.0〜v3.13.0 対応: コマンド数は 54 のまま変更なし。`/theme` に v3.12.0 のテーマの変更、`/title` に v3.12.0 の既定の変更を追記し、キーボードショートカットに `Ctrl+Q`（2 回、kmux）と `Alt+O`（MCP App のビュー）を追加。`/kmux` は公式 Slash commands の節を確認していないため数に含めず、注記に記載。公式 Slash commands は再取得していない）
 **前回更新**: 2026-12-10（v3.8.1〜v3.10.0 対応: コマンド数を 53 → 54 に更新し、`/review`（v3.8.1）の節を追加。全節とキーボードショートカットを公式 Slash commands（Page updated: December 8, 2026）と照合し、`/model` のモデルフォールバック、`/clear`（会話履歴を消す）、`/copy` の OSC 52 の条件、`/title` の既定のタイトル、`/settings display` の項目、`/effort` の永続的な既定の例と優先順位（公式 Reasoning effort、Page updated: November 11, 2026）の記述を現行の公式に合わせて訂正、`/prompts` に V3 の直接呼び出し、`/model` に v3.9.0 のピッカー、`/upgrade-agent` に v3.10.0 のファイルパス規則、`/compact` に v3.9.0 の Hook、`/rewind` に v3.10.0、`/fullscreen` に v3.10.0 の Mouse、`/sessions` に v3.8.1、`/usage` に v3.1.0 の表示を追記。キーボードショートカットに `Ctrl+B`・`Ctrl+\` を追加し、`Ctrl+G` の公式どうしの記述の差を注記）
 **前々回更新**: 2026-12-01（v3.4.0〜v3.8.0 対応: コマンド数を 42 → 53 に更新。公式 Slash commands（公式更新日 2026-11-24）に節があり本サイトになかった V3 のコマンド 11 件（`/autonomous`・`/config`・`/diagram`・`/permissions`・`/powers`・`/recap`・`/sandbox`・`/sessions`・`/spec`・`/upgrade-agent`・`/workflow`）の節を「V3 のみ」と導入版つきで追加し、冒頭の注記を改めた。`/compact` の指示（v3.6.0）、`/chat save` の V3 の zip、`/mcp` の組織のサインイン（v3.5.0）、`/theme` の引数（v3.7.1）、`/settings` の `output-details`・`features`・Notifications、`/fullscreen` の設定（`chat.startFullscreen` は公式に掲載済み）、Ctrl+S の公式どうしの記述の併記、`Ctrl+]` を追記）
 **3 回前の更新**: 2026-11-17（v3.0.0〜v3.3.0 対応: コマンド数は 42 のまま変更なし。`/copy` に `/copy N`・`/copy last N`（v3.3.0）を追記し、V3 コマンドの注記を 3.0.0 の既定化に合わせて更新、`/diagram`（v3.2.0）の参照を追加。公式 Slash commands（公式更新日 2026-11-16）の見出し一覧と照合）
