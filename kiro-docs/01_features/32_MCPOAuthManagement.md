@@ -139,6 +139,16 @@ kiro-cli mcp idp remove
 
 `oauth.resource` の値の書き方は公式 Changelog に書かれておらず、本サイトでは未確認です。詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#mcpv3111v3120v3130) にあります。
 
+## v3.14.0での進化（2026-12-22リリース）
+
+出典: 公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/)、公式 [MCP configuration](https://kiro.dev/docs/mcp/configuration/#scopes)（Changelog の「Learn more」が示すリンク）
+
+- **`oauthScopes` だけでのサインイン**: Microsoft Entra ID の背後の MCP サーバーが、`oauthScopes` だけでサインインできます。サインインが拒否されたときは、直すべき点を表示します
+- **`/mcp` のサインイン**: サーバーが接続した後またはサインインが終わった後に、「Starting OAuth」を画面に残さなくなりました
+- **再接続**: イベントストリームが閉じ続ける MCP サーバーに、Kiro が再接続を大量に送らなくなりました
+
+詳細は [60. v3.14 新機能](60_v314NewFeatures.md#mcphookスキルサブエージェントv3140) にあります。
+
 ## 関連リンク
 
 - [MCP OAuth 設定（公式リファレンス）](https://kiro.dev/docs/mcp/configuration/#oauth-configuration)
@@ -149,5 +159,5 @@ kiro-cli mcp idp remove
 
 ---
 
-**最終更新**: 2026-12-22  
-**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更と、v3.4.0〜v3.7.1 の組織サインイン・OAuth の変更、v3.9.0・v3.10.0 の `oauth.issuer`・サーバーごとのサインイン、v3.12.0・v3.13.0 の Microsoft Entra ID・`oauthScopes`・`oauth.resource` を追記）
+**最終更新**: 2026-12-30（v3.14.0 の `oauthScopes` だけでのサインインを追加）／ 前回 2026-12-22  
+**対象バージョン**: Kiro CLI v2.12.0（認証管理コマンドは v2.11.0。v2.29.0〜v2.34.0 の変更と、v3.4.0〜v3.7.1 の組織サインイン・OAuth の変更、v3.9.0・v3.10.0 の `oauth.issuer`・サーバーごとのサインイン、v3.12.0・v3.13.0 の Microsoft Entra ID・`oauthScopes`・`oauth.resource`、v3.14.0 の `oauthScopes` だけでのサインインを追記）

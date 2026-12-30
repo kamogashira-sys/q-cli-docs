@@ -196,6 +196,13 @@ Approve for me は、フラグ付きの操作について、3 回ではなく **
 
 実機 3.13.0 の `kiro-cli settings list --all` に、`approveForMe.breakerConsecutiveSteps`（続くステップの数。既定 1）と `approveForMe.breakerTotalBlocks`（合計。既定 20）があります（公式 Changelog に設定名の記載はなく、対応は説明文との照合です）。→ [設定リファレンス](../04_reference/01_settings.md)、[59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#approve-for-me-の確認条件v3130)
 
+## v3.14.0 での変更（Approve for me・セッション間のメッセージ）
+
+- **Approve for me**: すぐには判断できなかった操作について、確認を求める回数が減りました（公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) の Fixes。公式 Changelog に設定名や条件の詳細はなく、本サイトでは未確認です）
+- **セッション間のメッセージ**: あるセッションが別のローカルセッションへメッセージを送る前に、権限ルールが許可していない限り、Kiro が確認します。1 つのワークフローの実行の中のメッセージは確認なしで通り、Always allow を選ぶとルールを保存します（公式 [kmux](https://kiro.dev/docs/cli/kmux/#security-and-trust)）。確認を許可するルールの書き方は公式 Changelog に書かれておらず、**未確認**です
+
+詳細は [60. v3.14 新機能](60_v314NewFeatures.md#セッション間のメッセージの承認と-windows-の-kmuxv3140) にあります。
+
 ## 関連リンク
 
 - [CLI 2.x reference - Permissions and tool trust](https://kiro.dev/docs/cli/2x-reference/#permissions-and-tool-trust)（公式ページ最終更新: 2026-08-04。本ページが解説するCLI 2.x仕様の要約が残る唯一の公式ページ）
@@ -213,5 +220,5 @@ Approve for me は、フラグ付きの操作について、3 回ではなく **
 
 ---
 
-**最終更新**: 2026-12-22（v3.13.0 の Approve for me の確認条件を追記）
-**対象バージョン**: Kiro CLI v1.27.0+（v3.13.0 の Approve for me の確認条件を含む）
+**最終更新**: 2026-12-30（v3.14.0 のセッション間のメッセージの承認と Approve for me の修正を追記）／ 前回 2026-12-22（v3.13.0 の Approve for me の確認条件を追記）
+**対象バージョン**: Kiro CLI v1.27.0+（v3.13.0 の Approve for me の確認条件、v3.14.0 のセッション間のメッセージの承認を含む）
