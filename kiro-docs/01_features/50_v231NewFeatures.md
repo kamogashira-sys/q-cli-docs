@@ -285,6 +285,16 @@ v3.8.1〜v3.10.0 の変更の全体は [58. v3.8.1〜v3.10 新機能](58_v310New
 
 詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#サンドボックスv3110v3120v3130) にあります。
 
+## v3.14.0での進化（2026-12-22リリース）
+
+出典: 公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/)、公式 [Sandbox](https://kiro.dev/docs/sandbox/#errors-and-recovery)（Changelog の「Learn more」が示すリンク）
+
+- **Linux のネットワークのホストの規則**: サンドボックスがネットワークのホストの規則を適用できないとき（systemd のない WSL2 など）、「Internal error」と報告する代わりに、直し方を示します
+- **`/sandbox off`**: 最初の適用中に 2 回目の `/sandbox off` を入力しても、最初の適用中の状態を早く終えなくなりました
+- **kmux**: プロジェクトのピッカーから開いた kmux のセッションが、サンドボックスの設定が一致しているとき、「Sandbox protection paused」で止まらなくなりました
+
+詳細は [60. v3.14 新機能](60_v314NewFeatures.md#サンドボックスと権限v3140) にあります。
+
 ## 関連リンク
 
 ### 本サイト
@@ -315,5 +325,5 @@ v3.8.1〜v3.10.0 の変更の全体は [58. v3.8.1〜v3.10 新機能](58_v310New
 - [CLI commands リファレンス](https://kiro.dev/docs/reference/cli-commands/)
 - `kiro-cli settings list --all` / `kiro-cli chat --help`（実機 2.33.0）
 
-**最終更新**: 2026-12-22
-**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access。v3.9.0・v3.10.0・v3.11.0〜v3.13.0 のサンドボックスの変更を含む）
+**最終更新**: 2026-12-30（v3.14.0 のサンドボックスの修正を追加）／ 前回 2026-12-22
+**対象バージョン**: Kiro CLI v2.31.0+（サンドボックス・autonomous モード・オンデマンドの MCP ツール・保存済み `sandbox.json` の適用は V3 Early Access。v3.9.0・v3.10.0・v3.11.0〜v3.14.0 のサンドボックスの変更を含む）

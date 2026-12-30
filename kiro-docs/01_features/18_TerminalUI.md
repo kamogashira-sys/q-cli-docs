@@ -544,6 +544,16 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 
 出典は公式 Changelog [v3.11](https://kiro.dev/changelog/cli/3-11/)・[v3.11.1](https://kiro.dev/changelog/cli/3-11-1/)・[v3.12](https://kiro.dev/changelog/cli/3-12/)・[v3.13](https://kiro.dev/changelog/cli/3-13/) です。
 
+## v3.14.0 での進化（起動・クリスマステーマ・`Ctrl+C`・kmux の操作）
+
+- **起動の高速化**: 端末 UI の起動が速くなりました。そのために、Pascal や AsciiDoc など、まれな言語のコードブロックと diff は、構文の色を表示しなくなりました
+- **`christmas` テーマ**: 12 月に `/theme` で `christmas` テーマを選ぶと、赤と緑の見た目になります（公式 [Terminal UI テーマ](https://kiro.dev/docs/cli/terminal-ui/themes/#use-the-seasonal-christmas-theme)）
+- **`Ctrl+C`**: テキストを選択した状態の `Ctrl+C` が、プロンプトを消したり返答を止めたりせず、選択したテキストをコピーします（公式 [Terminal UI](https://kiro.dev/docs/cli/terminal-ui/#agent-interaction)）
+- **画面の修正**: `/model` のフォールバックの警告と、開いた直後のキー入力の修正、`/mcp` のサインイン後に「Starting OAuth」が残らない修正、`/config` の折り返した行のスクロール、Spec のタスクの ID と名前のプレーンテキスト表示
+- **kmux**: サイドバーへのキー操作（`Ctrl+Q` → `e`）、中クリック、New agent session...、背景のタブなど（→ [60. v3.14 新機能](60_v314NewFeatures.md#kmux--レイアウトを-kiro-に頼むv3140)）
+
+出典は公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/) です。
+
 ## 関連リンク
 
 - [Terminal UI 公式ドキュメント](https://kiro.dev/docs/cli/terminal-ui/)
@@ -565,5 +575,5 @@ KIRO_NO_PROGRAM_STATUS=1 kiro-cli chat
 
 ---
 
-**最終更新**: 2026-12-22（v3.11.0〜v3.13.0 のテーマ・タイトル・リンク・SSH／tmux の再描画・kmux を追記）／ 前回 2026-12-10（v3.8.1〜v3.10.0 のバックグラウンドジョブ・ライブターミナルカード・マウスの扱い・ショートカットを追記）
-**対象バージョン**: Kiro CLI v1.28.0+（v3.13.0 fullscreen の差分の再描画、v3.12.0 テーマ・端末のタイトル・リンク、v3.9.0 バックグラウンドジョブ、v3.10.0 ライブターミナルカード・`chat.mouseCapture`、v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）
+**最終更新**: 2026-12-30（v3.14.0 の起動・`christmas` テーマ・`Ctrl+C`・kmux の操作を追記）／ 前回 2026-12-22（v3.11.0〜v3.13.0 のテーマ・タイトル・リンク・SSH／tmux の再描画・kmux を追記）／ 前回 2026-12-10（v3.8.1〜v3.10.0 のバックグラウンドジョブ・ライブターミナルカード・マウスの扱い・ショートカットを追記）
+**対象バージョン**: Kiro CLI v1.28.0+（v3.14.0 起動の高速化・`christmas` テーマ・テキスト選択中の `Ctrl+C`、v3.13.0 fullscreen の差分の再描画、v3.12.0 テーマ・端末のタイトル・リンク、v3.9.0 バックグラウンドジョブ、v3.10.0 ライブターミナルカード・`chat.mouseCapture`、v3.6.0 ツール呼び出しの台帳・通知の設定、v3.7.0 OSC 7577、v2.0.0 でデフォルト UI 化、v2.18.0 Spec review screen導入、v2.19.0 マウス対応、v2.20.0 Preserve scrollbackトグル追加、v2.22.0 `/fullscreen`、v2.26.0 Classic 非推奨、v2.28.0 Classic からの 3.0 切替提案、v2.30.0 スクリーンリーダー、v2.31.1 Mermaid 図、v2.32.0 OSC 7501、v2.33.0 Mermaid のサブグラフ、v2.34.0 Mermaid の描画の修正）

@@ -816,6 +816,14 @@ Agent Plugins 1.1 で作った Power が、ルートの `hooks.json` で独自�
 
 詳細は [59. v3.11〜v3.13 新機能](59_v313NewFeatures.md#hookv3110v3111v3120) にあります。
 
+## v3.14.0での進化（2026-12-22リリース）
+
+出典: 公式 Changelog [v3.14](https://kiro.dev/changelog/cli/3-14/)、公式 [Subagents](https://kiro.dev/docs/custom-agents/subagents/#what-sub-agents-inherit)（Changelog の「Learn more」が示すリンク）
+
+- **サブエージェントの Hook**: 自分で書いたサブエージェントが、ツール呼び出しで、呼び出し元のエージェントの Hook ではなく、自分の Hook を実行します。サブエージェントに Hook を持たせる書き方は公式 Changelog に書かれておらず、本サイトでは未確認です
+
+詳細は [60. v3.14 新機能](60_v314NewFeatures.md#mcphookスキルサブエージェントv3140) にあります。
+
 ## 関連リンク
 
 ### 関連機能（本サイト）
@@ -858,5 +866,5 @@ Agent Plugins 1.1 で作った Power が、ルートの `hooks.json` で独自�
 
 ---
 
-**Page updated**: 2026-12-22（v3.11.0〜v3.12.0 の進化（信頼しないヘッドレス実行・`systemMessage`・`SessionStart`／`SessionEnd` のセッションの種類）を追加。前回 2026-12-10: v3.9.0・v3.10.0 の進化（compaction の `matcher`、Power の Hook、`UserPromptSubmit`）を追加。前回 2026-12-01: v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
+**Page updated**: 2026-12-30（v3.14.0 のサブエージェントの Hook を追加）／ 前回 2026-12-22（v3.11.0〜v3.12.0 の進化（信頼しないヘッドレス実行・`systemMessage`・`SessionStart`／`SessionEnd` のセッションの種類）を追加。前回 2026-12-10: v3.9.0・v3.10.0 の進化（compaction の `matcher`、Power の Hook、`UserPromptSubmit`）を追加。前回 2026-12-01: v3.4.0〜v3.8.0 の進化を追加。V3 のトリガー一覧・`permissionDecision`・`Stop` の継続の判断を追記し、CLI 2.x の表を版で限定。前回 2026-10-21: v2.28.0・v2.29.0 の進化を追加。2026-07-04 にライフサイクル全体像の図解と STDIN/STDOUT の補足を追加。本サイト初版 2026-05-24）  
 **公式ページ最終更新**: 2026-04-13（本ページが解説する CLI 2.x の出典の日付。末尾の V3 の節の出典 Hook types は v3.4.0〜v3.8.0 の節が 2026-11-30、v3.9.0・v3.10.0 の節が 2026-12-08、CLI 2.x reference は 2026-08-04）
