@@ -31,7 +31,7 @@ echo "=== Kiro CLI 新バージョン検知（フィード vs ドキュメント
 echo ""
 
 # ---- ドキュメント側の最新版（SSoT: changelog 先頭の ### vX.Y.Z） ----
-doc_ver=$(grep -m1 -oP '^### v\K[0-9]+\.[0-9]+\.[0-9]+' "$CHANGELOG" || true)
+doc_ver=$(grep -m1 -oE '^### v[0-9]+\.[0-9]+\.[0-9]+' "$CHANGELOG" | sed 's/^### v//' || true)
 if [ -z "$doc_ver" ]; then
     echo "❌ $CHANGELOG から最新版（### vX.Y.Z）を抽出できません"
     exit 1
@@ -41,10 +41,10 @@ doc_mm=$(echo "$doc_ver" | cut -d. -f1-2)
 # ---- フィード側の最新 CLI エントリ（changelog/cli/X-Y の最初の出現） ----
 echo "🔍 公式フィードを取得中... ($FEED_URL)"
 feed=$(curl -s --max-time 15 "$FEED_URL" || true)
-feed_mm=$(echo "$feed" | grep -m1 -oP 'changelog/cli/\K[0-9]+-[0-9]+' | tr '-' '.' || true)
+feed_mm=$(echo "$feed" | grep -m1 -oE 'changelog/cli/[0-9]+-[0-9]+' | head -1 | sed 's#.*/##' | tr '-' '.' || true)
 if [ -z "$feed_mm" ]; then
     echo "⚠️ フィードを取得できませんでした（ネットワーク or フィード形式変更）"
-    echo "   手動確認: curl -s $FEED_URL | grep -oP 'changelog/cli/[0-9-]+' | head -3"
+    echo "   手動確認: curl -s $FEED_URL | grep -oE 'changelog/cli/[0-9-]+' | head -3"
     exit 0
 fi
 
